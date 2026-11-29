@@ -1,14 +1,12 @@
 #pragma once
 #include "../../Collider/Hurtbox.h"
 
-class ColliderCapsule;
-
 class PlayerHurtbox : public Hurtbox
 {
 public:
 
 	// コンストラクタ
-	PlayerHurtbox(ActorBase* owner, const ColliderCapsule* bodyCapsule);
+	PlayerHurtbox(int modelId, ActorBase* owner);
 
 	// デストラクタ
 	~PlayerHurtbox(void) override;
@@ -18,6 +16,15 @@ public:
 
 private:
 
-	// 体のカプセル
-	const ColliderCapsule* bodyCapsule_;
+	// モデルID
+	int modelId_;
+
+	// 頭のフレーム
+	int headFrameIndex_;
+
+	// 左足のフレーム
+	int leftFootFrameIndex_;
+
+	// 右足のフレーム
+	int rightFootFrameIndex_;
 };

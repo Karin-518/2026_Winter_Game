@@ -301,7 +301,7 @@ void Player::InitCollider(void)
 		ColliderBase::TAG::PLAYER, &pos_, START_CAPSULE_POS, END_CAPSULE_POS, CAPSULE_RADIUS);
 
 	// êHÇÁÇ¢îªíË
-	hurtbox_ = std::make_unique<PlayerHurtbox>(this, bodyCapsule_);
+	hurtbox_ = std::make_unique<PlayerHurtbox>(modelId_, this);
 }
 
 void Player::InitAnimation(void)
