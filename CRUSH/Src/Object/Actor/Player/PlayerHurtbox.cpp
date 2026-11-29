@@ -34,6 +34,9 @@ PlayerHurtbox::~PlayerHurtbox(void)
 
 void PlayerHurtbox::Update(void)
 {
+	// ‚Ç‚ê‚©ˆê‚Â‚ª-1‚È‚çA‰½‚à‚µ‚È‚¢
+	if (headFrameIndex_ == -1 || leftFootFrameIndex_ == -1 || rightFootFrameIndex_ == -1) return;
+
 	// “ª‚ÌˆÊ’u
 	VECTOR headPos = MV1GetFramePosition(modelId_, headFrameIndex_);
 	
