@@ -29,7 +29,7 @@
     <ClCompile Include="Src\Effect\EffectTable.cpp" />
     <ClCompile Include="Src\Object\Actor\Player\State\PlayerKnockbackState.cpp" />
     <ClCompile Include="Src\Object\Common\Bone\BoneSegment.cpp" />
-    <ClCompile Include="Src\Object\Actor\Enemy\Action\BossTailSpinAction.cpp" />
+    <ClCompile Include="Src\Object\Actor\Enemy\Action\BossTailSwipeAction.cpp" />
     <ClCompile Include="Src\Object\Actor\Enemy\Action\BossRushAction.cpp" />
     <ClCompile Include="Src\Object\Actor\Enemy\Action\BossBiteAction.cpp" />
     <ClCompile Include="Src\Object\Actor\Enemy\State\BossDeadState.cpp" />
@@ -99,7 +99,7 @@
     <ClInclude Include="Src\Object\Common\Attack\HitInfo.h" />
     <ClInclude Include="Src\Object\Common\Attack\HitReaction.h" />
     <ClInclude Include="Src\Object\Common\Bone\BoneSegment.h" />
-    <ClInclude Include="Src\Object\Actor\Enemy\Action\BossTailSpinAction.h" />
+    <ClInclude Include="Src\Object\Actor\Enemy\Action\BossTailSwipeAction.h" />
     <ClInclude Include="Src\Object\Actor\Enemy\Action\BossRushAction.h" />
     <ClInclude Include="Src\Object\Actor\Enemy\Action\BossBiteAction.h" />
     <ClInclude Include="Src\Object\Actor\Enemy\Action\BossAttackAction.h" />

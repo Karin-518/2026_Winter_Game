@@ -18,7 +18,7 @@
 #include "State/BossDeadState.h"
 #include "Action/BossBiteAction.h"
 #include "Action/BossRushAction.h"
-#include "Action/BossTailSpinAction.h"
+#include "Action/BossTailSwipeAction.h"
 #include "Action/BossFireballAction.h"
 #include "Action/BossFlyFireAction.h"
 #include "Action/BossLeapBiteAction.h"
@@ -541,8 +541,8 @@ void Boss::InitAttackParam(void)
 	// çUåÇÇ≤Ç∆ÇÃìÆÇ´
 	attackActions_[static_cast<int>(BOSS_ATTACK_ID::BITE)] = std::make_unique<BossBiteAction>();
 	attackActions_[static_cast<int>(BOSS_ATTACK_ID::RUSH)] = std::make_unique<BossRushAction>();
-	attackActions_[static_cast<int>(BOSS_ATTACK_ID::TAIL_RIGHT)] = std::make_unique<BossTailSpinAction>();
-	attackActions_[static_cast<int>(BOSS_ATTACK_ID::TAIL_LEFT)] = std::make_unique<BossTailSpinAction>();
+	attackActions_[static_cast<int>(BOSS_ATTACK_ID::TAIL_RIGHT)] = std::make_unique<BossTailSwipeAction>();
+	attackActions_[static_cast<int>(BOSS_ATTACK_ID::TAIL_LEFT)] = std::make_unique<BossTailSwipeAction>();
 	attackActions_[static_cast<int>(BOSS_ATTACK_ID::FIRE_BALL)] = std::make_unique<BossFireballAction>();
 	attackActions_[static_cast<int>(BOSS_ATTACK_ID::FLY_FIRE)] = std::make_unique<BossFlyFireAction>();
 	attackActions_[static_cast<int>(BOSS_ATTACK_ID::LEAP_BITE)] = std::make_unique<BossLeapBiteAction>();

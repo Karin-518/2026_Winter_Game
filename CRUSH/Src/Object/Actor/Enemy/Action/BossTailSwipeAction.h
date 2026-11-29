@@ -1,15 +1,15 @@
 #pragma once
 #include "BossAttackAction.h"
 
-class BossTailSpinAction : public BossAttackAction
+class BossTailSwipeAction : public BossAttackAction
 {
 public:
 
 	// コンストラクタ
-	BossTailSpinAction(void);
+	BossTailSwipeAction(void);
 
 	// デストラクタ
-	~BossTailSpinAction(void) override;
+	~BossTailSwipeAction(void) override;
 
 	// 攻撃本体の間
 	bool UpdateActive(Boss& owner) override;

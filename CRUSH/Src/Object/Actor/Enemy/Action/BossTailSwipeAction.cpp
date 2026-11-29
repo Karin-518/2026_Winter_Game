@@ -1,0 +1,28 @@
+#include "../../../Common/AnimationController/AnimationController.h"
+#include "../Boss.h"
+
+#include "BossTailSwipeAction.h"
+
+BossTailSwipeAction::BossTailSwipeAction(void)
+{
+}
+
+BossTailSwipeAction::~BossTailSwipeAction(void)
+{
+}
+
+bool BossTailSwipeAction::UpdateActive(Boss& owner)
+{
+	// アニメが最後まで再生されたら、攻撃本体を終える
+	return owner.GetAnimationController()->IsEnd();
+}
+
+SOUND_ID BossTailSwipeAction::GetSignSoundID(void) const
+{
+	return SOUND_ID::SE_BOSS_TAILSPIN_SIGN;
+}
+
+SOUND_ID BossTailSwipeAction::GetAttackSoundID(void) const
+{
+	return SOUND_ID::SE_BOSS_TAILSPIN;
+}
