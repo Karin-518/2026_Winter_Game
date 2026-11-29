@@ -47,6 +47,16 @@ public:
 		MAX,
 	};
 
+	// ボスから見たターゲットの位置
+	enum class TARGET_SIDE
+	{
+		NONE = -1,
+		FRONT,
+		LEFT,
+		RIGHT,
+		BACK,
+	};
+
 	// コンストラクタ
 	Boss(Player* player, HitStop* hitStop);
 
@@ -106,6 +116,9 @@ public:
 
 	// プレイヤーとボスとの距離を測る
 	float CalcDistanceToPlayer(void) const;
+
+	// ボスから見て、プレイヤーがどちら側にいるか
+	TARGET_SIDE CalcSideToPlayer(void) const;
 
 	// 回転
 	void RotateMoveDir(float addRad);
@@ -176,6 +189,9 @@ private:
 
 	// 火の玉
 	std::vector<std::unique_ptr<BossFireball>> fireballs_;
+
+	// ボスから見たターゲットの位置
+	TARGET_SIDE targetSide_;
 
 	// 火の玉を出す口のフレーム番号
 	int mouthFrameIndex_;

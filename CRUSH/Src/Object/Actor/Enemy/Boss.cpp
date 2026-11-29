@@ -79,6 +79,12 @@ namespace
 	// 長距離とみなす半径
 	constexpr float FAR_RADIUS = 2000.0f;
 
+	// 正面とみなす角度（正面から左右それぞれ・度）
+	constexpr float FRONT_ANGLE_DEG = 45.0f;
+
+	// 後ろとみなす角度
+	constexpr float BACK_ANGLE_DEG = 135.0f;
+
 	// 火の玉を出す口のフレーム名
 	constexpr const char* MOUTH_FRAME_NAME = "Jaw";
 
@@ -97,6 +103,7 @@ Boss::Boss(Player* player, HitStop* hitStop)
 	attackSelector_(),
 	nextAttackId_(BOSS_ATTACK_ID::NONE),
 	fireballs_(),
+	targetSide_(TARGET_SIDE::NONE),
 	mouthFrameIndex_(-1)
 {
 }
@@ -642,6 +649,51 @@ float Boss::CalcDistanceToPlayer(void) const
 	playerPos.y = bossPos.y = 0.0f;
 
 	return Math::Distance(playerPos, bossPos);
+}
+
+Boss::TARGET_SIDE Boss::CalcSideToPlayer(void) const
+{
+	// 判定できないので、前にいる扱いにする
+	if (player_ == nullptr) return TARGET_SIDE::FRONT;
+
+	// ボスからプレイヤーへのベクトルを作る
+	VECTOR playerPos = player_->GetPos();
+	VECTOR dir = VSub(playerPos, pos_);
+
+	// 左右の角度だけ扱うため、上下の成分を0にする
+	dir.y = 0.0f;
+
+	// 方向が出せないので、前にいる扱いにする
+	if (Math::EqualsVZero(dir)) return TARGET_SIDE::FRONT;
+
+	// ボスからプレイヤーへの向き
+	VECTOR toPlayerDir = VNorm(dir);
+
+	// ボスが今向いている向き
+	VECTOR bossForward = VNorm(moveDir_);
+
+	// ボスの正面とプレイヤーへの向きがどれだけそろっているか
+	float forwardDot = VDot(toPlayerDir, bossForward);
+
+	// 正面とみなす内積の下限
+	float frontDotMin = cosf(Math::Deg2Rad(FRONT_ANGLE_DEG));
+	
+	// 正面から45°以内にいるので、正面
+	if (forwardDot >= frontDotMin) return TARGET_SIDE::FRONT;
+
+	// 後ろとみなす内積の上限
+	float backDotMax = cosf(Math::Deg2Rad(BACK_ANGLE_DEG));
+
+	// 正面から135°以上ずれているので、後ろ
+	if (forwardDot <= backDotMax) return TARGET_SIDE::BACK;
+
+	// ボスの正面とプレイヤーへの向きの外積
+	VECTOR sideCross = VCross(bossForward, toPlayerDir);
+
+	// Yがプラスなら、プレイヤーは右
+	if (sideCross.y > 0.0f) return TARGET_SIDE::RIGHT;
+
+	return TARGET_SIDE::LEFT;
 }
 
 void Boss::RotateMoveDir(float addRad)
