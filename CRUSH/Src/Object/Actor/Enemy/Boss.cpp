@@ -16,6 +16,7 @@
 #include "State/BossIdleState.h"
 #include "State/BossAttackState.h"
 #include "State/BossDeadState.h"
+#include "State/BossTurnState.h"
 #include "Action/BossBiteAction.h"
 #include "Action/BossRushAction.h"
 #include "Action/BossTailSwipeAction.h"
@@ -82,7 +83,7 @@ namespace
 	// 正面とみなす角度（正面から左右それぞれ・度）
 	constexpr float FRONT_ANGLE_DEG = 45.0f;
 
-	// 後ろとみなす角度
+	// 後ろとみなす角度（正面から左右それぞれ・度、これより大きくずれたら後ろ）
 	constexpr float BACK_ANGLE_DEG = 135.0f;
 
 	// 火の玉を出す口のフレーム名
@@ -268,6 +269,9 @@ bool Boss::SelectAttack(void)
 	// 攻撃を選択
 	nextAttackId_ = attackSelector_.Select(distance);
 
+	// プレイヤーがどちら側にいるか
+	targetSide_ = CalcSideToPlayer();
+
 	if (nextAttackId_ != BOSS_ATTACK_ID::NONE) return true;
 
 	return false;
@@ -365,6 +369,7 @@ void Boss::InitPost(void)
 	state_.Register(BOSS_STATE::IDLE, std::make_unique<BossIdleState>());
 	state_.Register(BOSS_STATE::ATTACK, std::make_unique<BossAttackState>());
 	state_.Register(BOSS_STATE::DEAD, std::make_unique<BossDeadState>());
+	state_.Register(BOSS_STATE::TURN, std::make_unique<BossTurnState>());
 
 	state_.Start(BOSS_STATE::IDLE);
 
@@ -617,6 +622,16 @@ void Boss::UpdateFireballs(void)
 
 	// 後ろに寄せた分を一覧から消す
 	fireballs_.erase(removeBegin, fireballs_.end());
+}
+
+bool Boss::ShouldTurnBeforeAttack(void) const
+{
+	if (nextAttackId_ == BOSS_ATTACK_ID::TAIL_RIGHT ||
+		nextAttackId_ == BOSS_ATTACK_ID::TAIL_LEFT) return false;
+
+	if (targetSide_ == TARGET_SIDE::FRONT) return false;
+
+	return true;
 }
 
 void Boss::FacePlayer(void)

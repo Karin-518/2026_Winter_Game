@@ -111,6 +111,12 @@ public:
 	// 今の攻撃の動き
 	BossAttackAction* GetCurrentAction(void) const { return attackActions_[static_cast<int>(nextAttackId_)].get(); }
 
+	// プレイヤーがいる側を取得
+	TARGET_SIDE GetTargetSide(void) const { return targetSide_; }
+
+	// 攻撃前に振り向くか
+	bool ShouldTurnBeforeAttack(void) const;
+
 	// プレイヤーの方向を見る
 	void FacePlayer(void);
 

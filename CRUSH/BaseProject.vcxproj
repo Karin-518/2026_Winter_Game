@@ -19,6 +19,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Src\Object\Actor\Enemy\State\BossTurnState.cpp" />
     <ClCompile Include="Src\Object\Actor\Enemy\Action\BossLeapBiteAction.cpp" />
     <ClCompile Include="Src\Object\Actor\Enemy\Action\BossFlyFireAction.cpp" />
     <ClCompile Include="Src\Object\Actor\Enemy\BossFireball.cpp" />
@@ -85,6 +86,7 @@
     <ClCompile Include="Src\Scene\TitleScene\TitleScene.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Src\Object\Actor\Enemy\State\BossTurnState.h" />
     <ClInclude Include="Src\Object\Actor\Enemy\Action\BossLeapBiteAction.h" />
     <ClInclude Include="Src\Object\Actor\Enemy\Action\BossFlyFireAction.h" />
     <ClInclude Include="Src\Object\Actor\Enemy\BossFireball.h" />

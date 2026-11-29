@@ -6,5 +6,6 @@ enum class BOSS_STATE
 	IDLE,
 	MOVE,
 	ATTACK,
+	TURN,
 	DEAD,
 };
