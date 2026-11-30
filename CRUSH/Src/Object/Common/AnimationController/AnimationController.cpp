@@ -3,6 +3,15 @@
 
 #include "AnimationController.h"
 
+namespace
+{
+	// 腰のローカルの前方向の軸
+	constexpr VECTOR ROOT_AXIS_Z = { 0.0f, 0.0f, 1.0f };
+
+	// 腰のローカルの横方向の軸
+	constexpr VECTOR ROOT_AXIS_X = { 1.0f, 0.0f, 0.0f };
+}
+
 AnimationController::AnimationController(int modelId)
 	:
 	modelId_(modelId),
@@ -103,6 +112,9 @@ void AnimationController::Play(int type, const PlayParam& param)
 
 	// 打消しの基準になる再生開始時の腰の位置を覚えておく
 	playAnim_.rootStartPos = GetRootLocalPos(playAnim_);
+
+	// 打消しの基準になる再生開始時の腰の向きを覚えておく
+	playAnim_.rootStartMat = GetRootLocalMat(playAnim_);
 
 	preStep_ = playAnim_.step;
 	isLooped_ = false;
@@ -280,6 +292,28 @@ VECTOR AnimationController::GetRootMove(void) const
 	return VAdd(playRootMove, prevRootMove);
 }
 
+void AnimationController::SetCancelRootRot(int type)
+{
+	auto it = animations_.find(type);
+	if (it == animations_.end()) return;
+
+	it->second.isCancelRootRot = true;
+}
+
+float AnimationController::GetRootYaw(const MATRIX& rootParentMat) const
+{
+	// GetRootMove と同じく、再生中のアニメと前のアニメを混ざり具合で合わせる
+	float playWeight = Math::Ease(blendEase_, blendRate_);
+
+	// 再生中のアニメが回した角度
+	float playRootYaw = CalcRootYaw(playAnim_, rootParentMat) * playWeight;
+
+	// フェードアウト中のアニメが回した角度
+	float prevRootYaw = CalcRootYaw(prevAnim_, rootParentMat) * (1.0f - playWeight);
+
+	return playRootYaw + prevRootYaw;
+}
+
 void AnimationController::DetachPrev(void)
 {
 	if (prevAnim_.attachNo == -1) return;
@@ -324,4 +358,59 @@ VECTOR AnimationController::CalcRootMove(const Animation& anim) const
 	if (anim.attachNo == -1) return VGet(0.0f, 0.0f, 0.0f);
 
 	return VSub(GetRootLocalPos(anim), anim.rootStartPos);
+}
+
+MATRIX AnimationController::GetRootLocalMat(const Animation& anim) const
+{
+	// 腰が未設定、またはアタッチされていない
+	if (rootFrameIndex_ == -1) return MGetIdent();
+	if (anim.attachNo == -1) return MGetIdent();
+
+	return MV1GetAttachAnimFrameLocalMatrix(modelId_, anim.attachNo, rootFrameIndex_);
+}
+
+float AnimationController::CalcRootYaw(const Animation& anim, const MATRIX& rootParentMat) const
+{
+	// 打ち消さないアニメ、腰が未設定、アタッチされていない
+	if (!anim.isCancelRootRot) return 0.0f;
+	if (rootFrameIndex_ == -1) return 0.0f;
+	if (anim.attachNo == -1) return 0.0f;
+
+	// 測る軸は再生開始時の姿勢で決める(途中で軸が入れ替わらないように)
+	VECTOR yawAxis = PickRootYawAxis(anim.rootStartMat, rootParentMat);
+
+	// 再生開始時の腰の左右の角度
+	float startYaw = CalcAxisWorldYaw(yawAxis, anim.rootStartMat, rootParentMat);
+
+	// 今の腰の左右の角度
+	float nowYaw = CalcAxisWorldYaw(yawAxis, GetRootLocalMat(anim), rootParentMat);
+
+	// 差を -πからπの範囲にそろえる
+	return Math::NormalizeAngle(nowYaw - startYaw);
+}
+
+VECTOR AnimationController::PickRootYawAxis(const MATRIX& rootLocalMat, const MATRIX& rootParentMat) const
+{
+	// 腰のZ軸とX軸を、ワールドの向きに直す
+	VECTOR axisZWorld = VTransformSR(VTransformSR(ROOT_AXIS_Z, rootLocalMat), rootParentMat);
+	VECTOR axisXWorld = VTransformSR(VTransformSR(ROOT_AXIS_X, rootLocalMat), rootParentMat);
+
+	// 上下を無視した長さ(真上・真下を向いている軸は短くなり、角度が測れない)
+	float axisZFlatLength = sqrtf(axisZWorld.x * axisZWorld.x + axisZWorld.z * axisZWorld.z);
+	float axisXFlatLength = sqrtf(axisXWorld.x * axisXWorld.x + axisXWorld.z * axisXWorld.z);
+
+	// 水平に近い方の軸を使う
+	if (axisZFlatLength >= axisXFlatLength) return ROOT_AXIS_Z;
+
+	return ROOT_AXIS_X;
+}
+
+float AnimationController::CalcAxisWorldYaw(const VECTOR& localAxis, const MATRIX& rootLocalMat, const MATRIX& rootParentMat) const
+{
+	// 腰のローカルの軸 → 親の空間 → ワールドの順に向きだけ変換する
+	VECTOR axisInParent = VTransformSR(localAxis, rootLocalMat);
+	VECTOR axisWorld = VTransformSR(axisInParent, rootParentMat);
+
+	// moveDir_ から angle_.y を出すときと同じ式で、左右の角度にする
+	return atan2f(axisWorld.x, axisWorld.z);
 }

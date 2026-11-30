@@ -141,6 +141,9 @@ protected:
 		AddAnimation(static_cast<int>(type), src, speed);
 	}
 
+	// 腰の親フレームの行列
+	MATRIX CalcRootParentMatrix(void) const;
+
 private:
 	
 	// 押し出し判定の相手から押し出される
@@ -161,9 +164,9 @@ private:
 	// 当たり判定の解放
 	void ReleaseCollider(void);
 
+	// モデルに回転を設定
+	void ApplyModelRot(void);
+
 	// モデルに座標を設定
 	void ApplyModelPos(void);
-
-	// 腰の親フレームの行列
-	MATRIX CalcRootParentMatrix(void) const;
 };

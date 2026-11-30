@@ -76,12 +76,6 @@ void ActorBase::Update(void)
 	// プレイヤーの遅延回転処理
 	DelayRotate();
 
-	// 行列の合成(子, 親と指定すると親⇒子の順に適用される)
-	MATRIX mat = Matrix::Multiplication(localAngle_, angle_);
-
-	// 回転行列をモデルに反映
-	MV1SetRotationMatrix(modelId_, mat);
-
 	// 重力(加速度を速度に加算していく)
 	jumpPow_ -= GRAVITY;
 
@@ -99,6 +93,9 @@ void ActorBase::Update(void)
 
 	// アニメーションの更新
 	animationController_->Update();
+
+	// モデルに回転を設定
+	ApplyModelRot();
 
 	// モデルに座標を設定
 	ApplyModelPos();
@@ -283,6 +280,22 @@ void ActorBase::ReleaseCollider(void)
 	groundModels_.clear();
 	wallModels_.clear();
 	pushTargets_.clear();
+}
+
+void ActorBase::ApplyModelRot(void)
+{
+	// 行列の合成(子, 親と指定すると親⇒子の順に適用される)
+	MATRIX mat = Matrix::Multiplication(localAngle_, angle_);
+
+	// アニメが腰を左右に回した角度
+	float rootYaw = animationController_->GetRootYaw(CalcRootParentMatrix());
+
+	// その角度だけ逆に回して、アニメの回転を打ち消す
+	MATRIX cancelRotMat = MGetRotY(-rootYaw);
+	mat = Matrix::Multiplication(mat, cancelRotMat);
+
+	// 回転行列をモデルに反映
+	MV1SetRotationMatrix(modelId_, mat);
 }
 
 void ActorBase::ApplyModelPos(void)

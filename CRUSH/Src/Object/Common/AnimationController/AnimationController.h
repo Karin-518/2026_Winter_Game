@@ -26,6 +26,9 @@ public:
 
 		bool isCancelRootMove = false;	// 腰の前進を打ち消すか
 		VECTOR rootStartPos = {};		// 再生をはじめたときの腰の位置
+
+		bool isCancelRootRot = false;	// 回転を打ち消すか
+		MATRIX rootStartMat = {};		// 再生をはじめたときの腰のローカル行列
 	};
 
 	// 再生時の設定
@@ -118,6 +121,12 @@ public:
 	// アニメが腰を動かした量
 	VECTOR GetRootMove(void) const;
 
+	// 腰の左右の回転を打ち消すアニメを設定
+	void SetCancelRootRot(int type);
+
+	// アニメが腰を左右に回した角度
+	float GetRootYaw(const MATRIX& rootParentMat) const;
+
 private:
 
 	// アニメーションするモデルのハンドルID
@@ -206,4 +215,16 @@ private:
 
 	// 1つのアニメが再生を始めてから腰を動かした量
 	VECTOR CalcRootMove(const Animation& anim) const;
+
+	// 今の再生位置での腰のローカル行列
+	MATRIX GetRootLocalMat(const Animation& anim) const;
+
+	// 1つのアニメが再生を始めてから腰を左右に回した角度
+	float CalcRootYaw(const Animation& anim, const MATRIX& rootParentMat) const;
+
+	// 腰の向きを測るのに使う軸を選ぶ
+	VECTOR PickRootYawAxis(const MATRIX& rootLocalMat, const MATRIX& rootParentMat) const;
+
+	// 腰のローカルの軸を、ワールドで見たときの左右の角度にする
+	float CalcAxisWorldYaw(const VECTOR& localAxis, const MATRIX& rootLocalMat, const MATRIX& rootParentMat) const;
 };
