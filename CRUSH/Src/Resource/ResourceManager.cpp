@@ -46,7 +46,6 @@ void ResourceManager::Init(void)
 	// ボスのアニメーション
 	Register(SRC::BOSS_ANIM_BITE_1, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/Bite01.mv1");
 	Register(SRC::BOSS_ANIM_BITE_2, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/Bite02.mv1");
-	Register(SRC::BOSS_ANIM_BITE_3, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/Bite03.mv1");
 	Register(SRC::BOSS_ANIM_DEATH, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/Death.mv1");
 	Register(SRC::BOSS_ANIM_FIRE_BALL, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/FireBall.mv1");
 	Register(SRC::BOSS_ANIM_FLY_FIRE, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/FlyFire.mv1");

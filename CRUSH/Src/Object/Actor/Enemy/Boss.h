@@ -25,7 +25,6 @@ public:
 	enum class ANIM_TYPE
 	{
 		BITE,
-		BITE_TRIPLE,
 		BITE_LEAP,
 		DEATH,
 		FIRE_BALL,

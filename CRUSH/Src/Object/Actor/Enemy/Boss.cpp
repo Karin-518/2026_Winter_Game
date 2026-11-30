@@ -338,8 +338,7 @@ void Boss::InitAnimation(void)
 	animationController_ = new AnimationController(modelId_);
 
 	AddAnimation(ANIM_TYPE::BITE, ResourceManager::SRC::BOSS_ANIM_BITE_1, ANIMATION_SPEED);
-	AddAnimation(ANIM_TYPE::BITE_TRIPLE, ResourceManager::SRC::BOSS_ANIM_BITE_2, ANIMATION_SPEED);
-	AddAnimation(ANIM_TYPE::BITE_LEAP, ResourceManager::SRC::BOSS_ANIM_BITE_3, ANIMATION_SPEED);
+	AddAnimation(ANIM_TYPE::BITE_LEAP, ResourceManager::SRC::BOSS_ANIM_BITE_2, ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::DEATH, ResourceManager::SRC::BOSS_ANIM_DEATH, ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::FIRE_BALL, ResourceManager::SRC::BOSS_ANIM_FIRE_BALL, ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::FLY_FIRE, ResourceManager::SRC::BOSS_ANIM_FLY_FIRE, ANIMATION_SPEED);
