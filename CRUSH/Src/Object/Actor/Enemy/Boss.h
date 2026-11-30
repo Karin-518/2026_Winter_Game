@@ -99,9 +99,6 @@ public:
 	// 今の攻撃の動き
 	BossAttackAction* GetCurrentAction(void) const { return attackActions_[static_cast<int>(nextAttackId_)].get(); }
 
-	// プレイヤーがいる側を取得
-	TARGET_SIDE GetTargetSide(void) const { return targetSide_; }
-
 	// プレイヤーの方へ振り向くか
 	bool ShouldTurnToPlayer(void) const;
 
@@ -125,6 +122,15 @@ public:
 
 	// 火の玉を取得
 	std::vector<std::unique_ptr<BossFireball>>& GetFireballs(void) { return fireballs_; }
+
+	// 今の正面からプレイヤーまでの角度
+	float CalcTurnRadToPlayer(void) const;
+
+	// 旋回アニメが腰を左右に回した角度
+	float GetAnimTurnRad(void) const;
+
+	// 体の向きを、補間せずに今の向きへすぐ合わせる
+	void SnapAngleToMoveDir(void);
 
 protected:
 

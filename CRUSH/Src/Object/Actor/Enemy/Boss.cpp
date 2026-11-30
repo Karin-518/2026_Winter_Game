@@ -49,8 +49,8 @@ namespace
 	// アニメーション速度
 	constexpr float ANIMATION_SPEED = 0.5f;
 
-	// 噛みつきアニメーション速度
-	constexpr float BITE_ANIMATION_SPEED = 0.7f;
+	// 旋回アニメーション速度
+	constexpr float TURN_ANIMATION_SPEED = 0.7f;
 
 	// 初期位置
 	constexpr VECTOR INIT_POS = { -138.0f, 0.0f, -830.0f };
@@ -70,8 +70,10 @@ namespace
 	// 押し出し用のカプセル
 	constexpr PushboxParam PUSHBOX_PARAMS[] =
 	{
-		{ "Tongue_3", "Neck_3",  60.0f },	// 頭
-		{ "Chest",    "Tail_01", 90.0f },	// 胴
+		{ "Tongue_3", "Neck_3", 80.0f },	// 頭
+		{ "Chest", "Tail_01", 110.0f },		// 胴
+		{ "Leg_L", "Knee_L", 50.0f },		// 左脚
+		{ "Leg_R", "Knee_R", 50.0f },		// 右脚
 	};
 
 	// 近距離とみなす半径
@@ -213,9 +215,6 @@ void Boss::StartAttack(void)
 	// 使う攻撃のデータ
 	const AttackParam& param = attackParams_[static_cast<int>(nextAttackId_)];
 
-	// プレイヤーの方向
-	//FacePlayer();
-
 	int windupAnim = param.animType;
 	if (param.windupAnimType != NO_ANIM)
 	{
@@ -288,6 +287,43 @@ void Boss::SetAttackActive(bool isActive)
 	attackController_.SetActive(isActive);
 }
 
+float Boss::CalcTurnRadToPlayer(void) const
+{
+	// プレイヤーがいなければ回さない
+	if (player_ == nullptr) return 0.0f;
+
+	// ボスからプレイヤーへのベクトル
+	VECTOR toPlayerVec = VSub(player_->GetPos(), pos_);
+	toPlayerVec.y = 0.0f;
+
+	// 同じ位置にいたら回さない
+	if (Math::EqualsVZero(toPlayerVec)) return 0.0f;
+
+	// ボスが今向いている向き
+	VECTOR bossForward = moveDir_;
+	bossForward.y = 0.0f;
+
+	// 向きが出せないなら回さない
+	if (Math::EqualsVZero(bossForward)) return 0.0f;
+
+	// 正面の角度とプレイヤーがいる方向の角度
+	float forwardRad = atan2f(bossForward.x, bossForward.z);
+	float toPlayerRad = atan2f(toPlayerVec.x, toPlayerVec.z);
+
+	// 差を -πからπの範囲にそろえる
+	return Math::NormalizeAngle(toPlayerRad - forwardRad);
+}
+
+float Boss::GetAnimTurnRad(void) const
+{
+	return animationController_->GetRootYaw(CalcRootParentMatrix());
+}
+
+void Boss::SnapAngleToMoveDir(void)
+{
+	angle_.y = atan2f(moveDir_.x, moveDir_.z);
+}
+
 void Boss::InitLoad(void)
 {
 	ResourceManager::GetInstance()->Load(ResourceManager::SRC::BOSS);
@@ -357,8 +393,8 @@ void Boss::InitAnimation(void)
 	AddAnimation(ANIM_TYPE::TAIL_2, ResourceManager::SRC::BOSS_ANIM_TAIL_2, ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::TAKEOFF, ResourceManager::SRC::BOSS_ANIM_TAKEOFF, ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::TOLAND, ResourceManager::SRC::BOSS_ANIM_TORAND, ANIMATION_SPEED);
-	AddAnimation(ANIM_TYPE::TURNLEFT, ResourceManager::SRC::BOSS_ANIM_TURNLEFT, ANIMATION_SPEED);
-	AddAnimation(ANIM_TYPE::TURNRIGHT, ResourceManager::SRC::BOSS_ANIM_TURNRIGHT, ANIMATION_SPEED);
+	AddAnimation(ANIM_TYPE::TURNLEFT, ResourceManager::SRC::BOSS_ANIM_TURNLEFT, TURN_ANIMATION_SPEED);
+	AddAnimation(ANIM_TYPE::TURNRIGHT, ResourceManager::SRC::BOSS_ANIM_TURNRIGHT, TURN_ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::WALK, ResourceManager::SRC::BOSS_ANIM_WALK, ANIMATION_SPEED);
 
 	animationController_->SetRootFrame(MV1SearchFrame(modelId_, "Root"));
@@ -366,6 +402,12 @@ void Boss::InitAnimation(void)
 	animationController_->SetCancelRootMove(static_cast<int>(ANIM_TYPE::WALK));
 	animationController_->SetCancelRootMove(static_cast<int>(ANIM_TYPE::BITE));
 	animationController_->SetCancelRootMove(static_cast<int>(ANIM_TYPE::BITE_LEAP));
+	animationController_->SetCancelRootMove(static_cast<int>(ANIM_TYPE::TURNLEFT));
+	animationController_->SetCancelRootMove(static_cast<int>(ANIM_TYPE::TURNRIGHT));
+
+	// 旋回アニメは腰の回転を打ち消し、向きはコードで回す
+	animationController_->SetCancelRootRot(static_cast<int>(ANIM_TYPE::TURNLEFT));
+	animationController_->SetCancelRootRot(static_cast<int>(ANIM_TYPE::TURNRIGHT));
 }
 
 void Boss::InitPost(void)
