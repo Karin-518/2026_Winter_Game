@@ -12,4 +12,5 @@ struct HitInfo
 	VECTOR attackerForward = {};					// 攻撃した側の向き
 	float knockbackSideRate = 0.0f;					// 横に飛ばす割合
 	VECTOR hitPos = {};								// 当たった位置
+	KNOCKBACK_SIDE knockbackSide = KNOCKBACK_SIDE::AUTO;	// 横に飛ばす向き
 };

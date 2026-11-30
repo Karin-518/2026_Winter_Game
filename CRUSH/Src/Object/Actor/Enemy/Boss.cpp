@@ -82,10 +82,10 @@ namespace
 	// 長距離とみなす半径
 	constexpr float FAR_RADIUS = 2000.0f;
 
-	// 正面とみなす角度（正面から左右それぞれ・度）
+	// 正面とみなす角度
 	constexpr float FRONT_ANGLE_DEG = 30.0f;
 
-	// 後ろとみなす角度（正面から左右それぞれ・度、これより大きくずれたら後ろ）
+	// 後ろとみなす角度
 	constexpr float BACK_ANGLE_DEG = 135.0f;
 
 	// 火の玉を出す口のフレーム名
@@ -520,6 +520,7 @@ void Boss::InitAttackParam(void)
 	AttackParam& tailRight = attackParams_[static_cast<int>(BOSS_ATTACK_ID::TAIL_RIGHT)];
 	tailRight.animType = static_cast<int>(ANIM_TYPE::TAIL_1);
 	tailRight.damage = 10;
+	tailRight.knockbackSide = KNOCKBACK_SIDE::LEFT;
 
 	// 尻尾全体のカプセル
 	AttackHitVolume tailVolume;
@@ -542,6 +543,8 @@ void Boss::InitAttackParam(void)
 	AttackParam& tailLeft = attackParams_[static_cast<int>(BOSS_ATTACK_ID::TAIL_LEFT)];
 	tailLeft.animType = static_cast<int>(ANIM_TYPE::TAIL_2);
 	tailLeft.damage = 10;
+	tailLeft.knockbackSide = KNOCKBACK_SIDE::RIGHT;
+
 	tailLeft.hitVolumes.push_back(tailVolume);
 
 	// 溜めと隙

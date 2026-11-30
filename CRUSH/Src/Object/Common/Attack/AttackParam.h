@@ -44,4 +44,7 @@ struct AttackParam
 
 	// ‰¡‚É”ò‚Î‚·Š„‡
 	float knockbackSideRate = 0.0f;
+
+	// ‰¡‚É”ò‚Î‚·Œü‚«
+	KNOCKBACK_SIDE knockbackSide = KNOCKBACK_SIDE::AUTO;
 };

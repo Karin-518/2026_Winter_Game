@@ -440,6 +440,10 @@ VECTOR Player::CalcKnockbackSideDir(const HitInfo& hitInfo) const
 	// UŒ‚‚µ‚½‘¤‚Ì‰E•ûŒü
 	VECTOR attackerRight = { hitInfo.attackerForward.z, 0.0f, -hitInfo.attackerForward.x };
 
+	// UŒ‚‚Å‰¡‚ÌŒü‚«‚ªŒˆ‚Ü‚Á‚Ä‚¢‚ê‚ÎA‚»‚ÌŒü‚«‚Ö”ò‚Î‚·
+	if (hitInfo.knockbackSide == KNOCKBACK_SIDE::RIGHT) return attackerRight;
+	if (hitInfo.knockbackSide == KNOCKBACK_SIDE::LEFT) return VScale(attackerRight, -1.0f);
+
 	// UŒ‚‚µ‚½‘¤‚©‚ç©•ª‚Ö‚ÌŒü‚«
 	VECTOR toSelf = VSub(pos_, hitInfo.attackerPos);
 
