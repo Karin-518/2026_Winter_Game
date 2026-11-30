@@ -419,7 +419,7 @@
     <ClInclude Include="Src\Object\Actor\Player\PlayerAttackType.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Object\Actor\Enemy\BossAttackType.h">
+    <ClInclude Include="Src\Object\Actor\Enemy\BossTypes.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="Src\Object\Actor\Enemy\Action\BossBiteAction.h">

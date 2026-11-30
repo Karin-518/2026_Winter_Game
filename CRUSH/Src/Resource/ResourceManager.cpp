@@ -60,7 +60,6 @@ void ResourceManager::Init(void)
 	Register(SRC::BOSS_ANIM_TAIL_2, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/Tail02.mv1");
 	Register(SRC::BOSS_ANIM_TAKEOFF, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/Takeoff.mv1");
 	Register(SRC::BOSS_ANIM_TORAND, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/ToLand.mv1");
-	Register(SRC::BOSS_ANIM_TURNBACK, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/TurnBack.mv1");
 	Register(SRC::BOSS_ANIM_TURNLEFT, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/TurnLeft.mv1");
 	Register(SRC::BOSS_ANIM_TURNRIGHT, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/TurnRight.mv1");
 	Register(SRC::BOSS_ANIM_WALK, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/Walk.mv1");

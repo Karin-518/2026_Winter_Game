@@ -81,7 +81,7 @@ namespace
 	constexpr float FAR_RADIUS = 2000.0f;
 
 	// 正面とみなす角度（正面から左右それぞれ・度）
-	constexpr float FRONT_ANGLE_DEG = 45.0f;
+	constexpr float FRONT_ANGLE_DEG = 30.0f;
 
 	// 後ろとみなす角度（正面から左右それぞれ・度、これより大きくずれたら後ろ）
 	constexpr float BACK_ANGLE_DEG = 135.0f;
@@ -181,6 +181,11 @@ void Boss::Draw(void)
 
 bool Boss::OnHit(const HitInfo& hitInfo)
 {
+	// ダメージが通らなければ、何もしない
+	bool isDamaged = health_.Damage(hitInfo.damage);
+	if (!isDamaged) return false;
+
+	// 当たった位置に火花を出す
 	EffectManager::GetInstance()->Play(EFFECT_ID::HIT_SPARK, hitInfo.hitPos);
 	
 	// SEを再生
@@ -188,7 +193,7 @@ bool Boss::OnHit(const HitInfo& hitInfo)
 	
 	hitStop_->Start(4);
 
-	return health_.Damage(hitInfo.damage);
+	return true;
 }
 
 bool Boss::IsDead(void) const
@@ -209,7 +214,7 @@ void Boss::StartAttack(void)
 	const AttackParam& param = attackParams_[static_cast<int>(nextAttackId_)];
 
 	// プレイヤーの方向
-	FacePlayer();
+	//FacePlayer();
 
 	int windupAnim = param.animType;
 	if (param.windupAnimType != NO_ANIM)
@@ -266,12 +271,13 @@ bool Boss::SelectAttack(void)
 	// 距離を測る
 	float distance = CalcDistanceToPlayer();
 
-	// 攻撃を選択
-	nextAttackId_ = attackSelector_.Select(distance);
-
 	// プレイヤーがどちら側にいるか
 	targetSide_ = CalcSideToPlayer();
 
+	// 攻撃を選択
+	nextAttackId_ = attackSelector_.Select(distance);
+
+	// 攻撃を選べたか
 	if (nextAttackId_ != BOSS_ATTACK_ID::NONE) return true;
 
 	return false;
@@ -351,7 +357,6 @@ void Boss::InitAnimation(void)
 	AddAnimation(ANIM_TYPE::TAIL_2, ResourceManager::SRC::BOSS_ANIM_TAIL_2, ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::TAKEOFF, ResourceManager::SRC::BOSS_ANIM_TAKEOFF, ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::TOLAND, ResourceManager::SRC::BOSS_ANIM_TORAND, ANIMATION_SPEED);
-	AddAnimation(ANIM_TYPE::TURNBACK, ResourceManager::SRC::BOSS_ANIM_TURNBACK, ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::TURNLEFT, ResourceManager::SRC::BOSS_ANIM_TURNLEFT, ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::TURNRIGHT, ResourceManager::SRC::BOSS_ANIM_TURNRIGHT, ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::WALK, ResourceManager::SRC::BOSS_ANIM_WALK, ANIMATION_SPEED);
@@ -359,6 +364,7 @@ void Boss::InitAnimation(void)
 	animationController_->SetRootFrame(MV1SearchFrame(modelId_, "Root"));
 	animationController_->SetCancelRootMove(static_cast<int>(ANIM_TYPE::RUN));
 	animationController_->SetCancelRootMove(static_cast<int>(ANIM_TYPE::WALK));
+	animationController_->SetCancelRootMove(static_cast<int>(ANIM_TYPE::BITE));
 	animationController_->SetCancelRootMove(static_cast<int>(ANIM_TYPE::BITE_LEAP));
 }
 
@@ -623,11 +629,13 @@ void Boss::UpdateFireballs(void)
 	fireballs_.erase(removeBegin, fireballs_.end());
 }
 
-bool Boss::ShouldTurnBeforeAttack(void) const
+bool Boss::ShouldTurnToPlayer(void) const
 {
-	if (nextAttackId_ == BOSS_ATTACK_ID::TAIL_RIGHT ||
-		nextAttackId_ == BOSS_ATTACK_ID::TAIL_LEFT) return false;
+	// 尻尾攻撃は、振り向かない
+	if (nextAttackId_ == BOSS_ATTACK_ID::TAIL_LEFT) return false;
+	if (nextAttackId_ == BOSS_ATTACK_ID::TAIL_RIGHT) return false;
 
+	// 正面にいるので、振り向かない
 	if (targetSide_ == TARGET_SIDE::FRONT) return false;
 
 	return true;
@@ -665,7 +673,7 @@ float Boss::CalcDistanceToPlayer(void) const
 	return Math::Distance(playerPos, bossPos);
 }
 
-Boss::TARGET_SIDE Boss::CalcSideToPlayer(void) const
+TARGET_SIDE Boss::CalcSideToPlayer(void) const
 {
 	// 判定できないので、前にいる扱いにする
 	if (player_ == nullptr) return TARGET_SIDE::FRONT;
@@ -684,7 +692,12 @@ Boss::TARGET_SIDE Boss::CalcSideToPlayer(void) const
 	VECTOR toPlayerDir = VNorm(dir);
 
 	// ボスが今向いている向き
-	VECTOR bossForward = VNorm(moveDir_);
+	VECTOR bossForwardFlat = moveDir_;
+	bossForwardFlat.y = 0.0f;
+
+	// 方向が出せないので、前にいる扱いにする
+	if (Math::EqualsVZero(bossForwardFlat)) return TARGET_SIDE::FRONT;
+	VECTOR bossForward = VNorm(bossForwardFlat);
 
 	// ボスの正面とプレイヤーへの向きがどれだけそろっているか
 	float forwardDot = VDot(toPlayerDir, bossForward);

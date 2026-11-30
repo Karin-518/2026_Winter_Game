@@ -1,7 +1,7 @@
 #pragma once
 #include <vector>
 #include <random>
-#include "BossAttackType.h"
+#include "BossTypes.h"
 
 class BossAttackSelector
 {

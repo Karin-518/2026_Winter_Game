@@ -107,7 +107,7 @@
     <ClInclude Include="Src\Object\Actor\Enemy\Action\BossAttackAction.h" />
     <ClInclude Include="Src\Object\Actor\Enemy\State\BossDeadState.h" />
     <ClInclude Include="Src\Object\Actor\Enemy\BossAttackSelector.h" />
-    <ClInclude Include="Src\Object\Actor\Enemy\BossAttackType.h" />
+    <ClInclude Include="Src\Object\Actor\Enemy\BossTypes.h" />
     <ClInclude Include="Src\Object\Actor\Player\PlayerAttackType.h" />
     <ClInclude Include="Src\Object\Actor\Player\PlayerWeapon.h" />
     <ClInclude Include="Src\Object\Actor\Player\State\PlayerHitState.h" />

@@ -6,21 +6,21 @@
 void BossTurnState::Enter(Boss& owner)
 {
 	isTurning_ = true;
-	Boss::TARGET_SIDE side = owner.GetTargetSide();
+	TARGET_SIDE side = owner.GetTargetSide();
 	int turnAnim = -1;
 	
 	switch (side)
 	{
-	case Boss::TARGET_SIDE::LEFT:
-		turnAnim = static_cast<int>(Boss::ANIM_TYPE::TURNLEFT);
-		break;
-
-	case Boss::TARGET_SIDE::RIGHT:
+	case TARGET_SIDE::LEFT:
 		turnAnim = static_cast<int>(Boss::ANIM_TYPE::TURNRIGHT);
 		break;
 
-	case Boss::TARGET_SIDE::BACK:
-		turnAnim = static_cast<int>(Boss::ANIM_TYPE::TURNBACK);
+	case TARGET_SIDE::RIGHT:
+		turnAnim = static_cast<int>(Boss::ANIM_TYPE::TURNLEFT);
+		break;
+
+	case TARGET_SIDE::BACK:
+		turnAnim = static_cast<int>(Boss::ANIM_TYPE::TURNRIGHT);
 		break;
 
 	default:

@@ -15,3 +15,13 @@ enum class BOSS_ATTACK_ID
 
 	MAX
 };
+
+// ボスから見たターゲットの位置
+enum class TARGET_SIDE
+{
+	NONE = -1,
+	FRONT,
+	LEFT,
+	RIGHT,
+	BACK,
+};

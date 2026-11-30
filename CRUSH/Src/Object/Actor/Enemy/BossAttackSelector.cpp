@@ -147,7 +147,7 @@ std::vector<BossAttackSelector::AttackCandidate> BossAttackSelector::CollectReac
 
 	for (const auto& candidate : candidates_)
 	{
-		// 最小値より近い、または最大値より遠いなら届かないので飛ばす
+		// 距離が範囲外なら届かないので飛ばす
 		if (candidate.minDistance > distance) continue;
 		if (candidate.maxDistance < distance) continue;
 

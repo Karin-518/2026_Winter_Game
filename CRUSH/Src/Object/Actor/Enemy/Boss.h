@@ -38,22 +38,11 @@ public:
 		TAIL_2,
 		TAKEOFF,
 		TOLAND,
-		TURNBACK,
 		TURNLEFT,
 		TURNRIGHT,
 		WALK,
 
 		MAX,
-	};
-
-	// ボスから見たターゲットの位置
-	enum class TARGET_SIDE
-	{
-		NONE = -1,
-		FRONT,
-		LEFT,
-		RIGHT,
-		BACK,
 	};
 
 	// コンストラクタ
@@ -113,8 +102,8 @@ public:
 	// プレイヤーがいる側を取得
 	TARGET_SIDE GetTargetSide(void) const { return targetSide_; }
 
-	// 攻撃前に振り向くか
-	bool ShouldTurnBeforeAttack(void) const;
+	// プレイヤーの方へ振り向くか
+	bool ShouldTurnToPlayer(void) const;
 
 	// プレイヤーの方向を見る
 	void FacePlayer(void);

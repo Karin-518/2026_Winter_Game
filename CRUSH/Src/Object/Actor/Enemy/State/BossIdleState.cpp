@@ -32,7 +32,6 @@ BOSS_STATE BossIdleState::Update(Boss& owner)
     // 待機時間に達していなければ、待ち続ける
     if (frame_ < WAIT_FRAME) return BOSS_STATE::NONE;
 
-    // 攻撃を選べなかったら
     if (!owner.SelectAttack())
     {
         // 届く攻撃がなければ、もう一度待つ
@@ -42,7 +41,9 @@ BOSS_STATE BossIdleState::Update(Boss& owner)
         return BOSS_STATE::NONE;
     }
 
-    if (owner.ShouldTurnBeforeAttack()) return BOSS_STATE::TURN;
+    // プレイヤーが正面にいなければ振り向く
+    if (owner.ShouldTurnToPlayer()) return BOSS_STATE::TURN;
 
+    // プレイヤーが正面にいるなら、攻撃
     return BOSS_STATE::ATTACK;
 }
