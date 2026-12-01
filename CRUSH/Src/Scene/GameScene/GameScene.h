@@ -8,6 +8,7 @@ class Stage;
 class Player;
 class Boss;
 class HitStop;
+class SkyDome;
 class BossHPGauge;
 
 class GameScene : public SceneBase
@@ -60,6 +61,9 @@ private:
 
 	// ヒットストップ
 	HitStop* hitStop_;
+
+	// スカイドーム
+	SkyDome* skyDome_;
 
 	// 攻撃と食らい判定の当たり
 	CollisionManager collisionManager_;

@@ -48,6 +48,9 @@ public:
 		// ステージ
 		STAGE,
 
+		// スカイドーム
+		SKYDOME,
+
 		// 画像系
 		TITLE_LOGO,
 

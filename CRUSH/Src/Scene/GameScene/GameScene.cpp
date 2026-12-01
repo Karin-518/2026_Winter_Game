@@ -9,6 +9,7 @@
 #include "../../Object/Actor/Stage/Stage.h"
 #include "../../Object/Common/HitStop/HitStop.h"
 #include "../../Object/Actor/Enemy/BossHPGauge.h"
+#include "../../Object/Actor/SkyDome/SkyDome.h"
 #include "../SceneManager.h"
 #include "../PauseScene/PauseScene.h"
 #include "../TitleScene/TitleScene.h"
@@ -24,7 +25,9 @@ GameScene::GameScene(void)
 	player_(nullptr),
 	boss_(nullptr),
 	playerHpBar_(20, 20, 300, 20, 0x00ff00),
-	bossHpBar_(nullptr)
+	bossHpBar_(nullptr),
+	hitStop_(nullptr),
+	skyDome_(nullptr)
 
 {
 }
@@ -47,6 +50,8 @@ void GameScene::Init(void)
 	// ボス初期化
 	boss_->Init();
 	bossHpBar_->Init();
+
+	skyDome_->Init();
 }
 
 void GameScene::Load(void)
@@ -61,6 +66,7 @@ void GameScene::Load(void)
 	player_ = new Player(camera_, hitStop_);		// プレイヤーの生成
 	boss_ = new Boss(player_, hitStop_);			// 敵の生成
 	bossHpBar_ = new BossHPGauge();
+	skyDome_ = new SkyDome();
 
 	// カメラモード変更
 	camera_->SetFollow(player_);
@@ -76,6 +82,8 @@ void GameScene::Load(void)
 	// ボスの読み込み
 	boss_->Load();
 	bossHpBar_->Load();
+
+	skyDome_->Load();
 }
 
 void GameScene::LoadEnd(void)
@@ -92,6 +100,8 @@ void GameScene::LoadEnd(void)
 	// ボス初期化
 	boss_->LoadEnd();
 	bossHpBar_->LoadEnd();
+
+	skyDome_->LoadEnd();
 
 	// ステージの当たり判定ができた後に登録する
 	RegisterStageCollider();
@@ -137,6 +147,8 @@ void GameScene::Update(void)
 	// ボス更新
 	boss_->Update();
 
+	skyDome_->Update();
+
 	// 攻撃の命中
 	collisionManager_.Update();
 
@@ -160,6 +172,8 @@ void GameScene::Draw(void)
 
 	// ボス描画
 	boss_->Draw();
+
+	skyDome_->Draw();
 
 	// エフェクトの描画
 	EffectManager::GetInstance()->Draw();
@@ -203,6 +217,10 @@ void GameScene::Release(void)
 	camera_->Release();
 	delete camera_;
 	camera_ = nullptr;
+
+	skyDome_->Release();
+	delete skyDome_;
+	skyDome_ = nullptr;
 
 	// 音の解放
 	AudioManager::GetInstance()->DeleteSceneSound(LoadScene::GAME);
