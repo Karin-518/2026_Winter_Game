@@ -8,6 +8,7 @@ class Stage;
 class Player;
 class Boss;
 class HitStop;
+class BossHPGauge;
 
 class GameScene : public SceneBase
 {
@@ -55,8 +56,9 @@ private:
 	HpBar playerHpBar_;
 
 	// ボスのHPバー
-	HpBar bossHpBar_;
+	BossHPGauge* bossHpBar_;
 
+	// ヒットストップ
 	HitStop* hitStop_;
 
 	// 攻撃と食らい判定の当たり

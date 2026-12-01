@@ -50,7 +50,7 @@ namespace
 	constexpr float ANIMATION_SPEED = 0.5f;
 
 	// 旋回アニメーション速度
-	constexpr float TURN_ANIMATION_SPEED = 0.8f;
+	constexpr float TURN_ANIMATION_SPEED = 0.4f;
 
 	// 初期位置
 	constexpr VECTOR INIT_POS = { -138.0f, 0.0f, -830.0f };
@@ -64,7 +64,7 @@ namespace
 		{ BOSS_PART::BODY, "Chest", "Tail_01", 110.0f, 1.0f },
 		{ BOSS_PART::LEFT_THIGH, "Leg_L", "Knee_L", 50.0f, 1.0f },
 		{ BOSS_PART::RIGHT_THIGH, "Leg_R", "Knee_R", 50.0f, 1.0f },
-		{ BOSS_PART::TAIL, "Tail_01", "Tail_09", 40.0f, 1.0f },
+		{ BOSS_PART::TAIL, "Hip", "Tail_09", 40.0f, 1.0f },
 	};
 
 	// 押し出し用のカプセル
@@ -77,13 +77,13 @@ namespace
 	};
 
 	// 近距離とみなす半径
-	constexpr float NEAR_RADIUS = 800.0f;
+	constexpr float NEAR_RADIUS = 700.0f;
 
 	// 長距離とみなす半径
 	constexpr float FAR_RADIUS = 2000.0f;
 
 	// 正面とみなす角度
-	constexpr float FRONT_ANGLE_DEG = 25.0f;
+	constexpr float FRONT_ANGLE_DEG = 10.0f;
 
 	// 後ろとみなす角度
 	constexpr float BACK_ANGLE_DEG = 135.0f;
@@ -93,6 +93,9 @@ namespace
 
 	// 火の玉が狙う高さ
 	constexpr float FIREBALL_AIM_HEIGHT = 100.0f;
+
+	// ヒットストップのフレーム数
+	constexpr int HIT_STOP_FRAME = 5;
 }
 
 Boss::Boss(Player* player, HitStop* hitStop)
@@ -236,7 +239,8 @@ bool Boss::OnHit(const HitInfo& hitInfo)
 	// SEを再生
 	AudioManager::GetInstance()->PlaySE(SOUND_ID::SE_PLAYER_SWING_1);
 	
-	hitStop_->Start(4);
+	// ヒットストップ
+	hitStop_->Start(HIT_STOP_FRAME);
 
 	return true;
 }
@@ -476,7 +480,6 @@ void Boss::InitPost(void)
 	attackSelector_.AddCandidate(BOSS_ATTACK_ID::BITE, 0.0f, NEAR_RADIUS, 80.0f);
 	attackSelector_.AddCandidate(BOSS_ATTACK_ID::TAIL_RIGHT, 0.0f, NEAR_RADIUS, 10.0f);
 	attackSelector_.AddCandidate(BOSS_ATTACK_ID::TAIL_LEFT, 0.0f, NEAR_RADIUS, 10.0f);
-	attackSelector_.AddCandidate(BOSS_ATTACK_ID::FIRE_BALL, 0.0f, NEAR_RADIUS, 5.0f);
 	attackSelector_.AddCandidate(BOSS_ATTACK_ID::RUSH, NEAR_RADIUS, FAR_RADIUS, 30.0f);
 	attackSelector_.AddCandidate(BOSS_ATTACK_ID::FIRE_BALL, NEAR_RADIUS, FAR_RADIUS, 10.0f);
 	attackSelector_.AddCandidate(BOSS_ATTACK_ID::FLY_FIRE, NEAR_RADIUS, FAR_RADIUS, 20.0f);
@@ -755,7 +758,7 @@ float Boss::CalcDistanceToPlayer(void) const
 	// XZで距離を出すため、Y軸は0.0ｆにする
 	playerPos.y = bossPos.y = 0.0f;
 
-	return Math::Distance(playerPos, bossPos);
+	return static_cast<float>(Math::Distance(playerPos, bossPos));
 }
 
 TARGET_SIDE Boss::CalcSideToPlayer(void) const

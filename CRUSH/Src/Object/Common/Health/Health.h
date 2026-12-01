@@ -11,7 +11,7 @@ public:
 	// デストラクタ
 	~Health(void) = default;
 
-	// 初期化処理
+	// 初期化
 	void Init(int maxHp);
 
 	// 更新

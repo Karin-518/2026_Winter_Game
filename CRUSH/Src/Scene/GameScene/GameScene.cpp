@@ -8,6 +8,7 @@
 #include "../../Object/Actor/Enemy/Boss.h"
 #include "../../Object/Actor/Stage/Stage.h"
 #include "../../Object/Common/HitStop/HitStop.h"
+#include "../../Object/Actor/Enemy/BossHPGauge.h"
 #include "../SceneManager.h"
 #include "../PauseScene/PauseScene.h"
 #include "../TitleScene/TitleScene.h"
@@ -23,7 +24,8 @@ GameScene::GameScene(void)
 	player_(nullptr),
 	boss_(nullptr),
 	playerHpBar_(20, 20, 300, 20, 0x00ff00),
-	bossHpBar_(200, 600, 600, 16, 0xff0000)
+	bossHpBar_(nullptr)
+
 {
 }
 
@@ -44,6 +46,7 @@ void GameScene::Init(void)
 
 	// ボス初期化
 	boss_->Init();
+	bossHpBar_->Init();
 }
 
 void GameScene::Load(void)
@@ -57,6 +60,7 @@ void GameScene::Load(void)
 	stage_ = new Stage();				// ステージの生成
 	player_ = new Player(camera_, hitStop_);		// プレイヤーの生成
 	boss_ = new Boss(player_, hitStop_);			// 敵の生成
+	bossHpBar_ = new BossHPGauge();
 
 	// カメラモード変更
 	camera_->SetFollow(player_);
@@ -71,6 +75,7 @@ void GameScene::Load(void)
 
 	// ボスの読み込み
 	boss_->Load();
+	bossHpBar_->Load();
 }
 
 void GameScene::LoadEnd(void)
@@ -86,6 +91,7 @@ void GameScene::LoadEnd(void)
 
 	// ボス初期化
 	boss_->LoadEnd();
+	bossHpBar_->LoadEnd();
 
 	// ステージの当たり判定ができた後に登録する
 	RegisterStageCollider();
@@ -121,7 +127,7 @@ void GameScene::Update(void)
 
 	playerHpBar_.Update(player_->GetHealth().GetHp(), player_->GetHealth().GetMaxHp());
 
-	bossHpBar_.Update(boss_->GetHealth().GetHp(), boss_->GetHealth().GetMaxHp());
+	bossHpBar_->Update(boss_->GetHealth().GetHp(), boss_->GetHealth().GetMaxHp());
 
 	hitStop_->Update();
 
@@ -162,7 +168,7 @@ void GameScene::Draw(void)
 	camera_->DrawDebug();
 
 	playerHpBar_.Draw();
-	bossHpBar_.Draw();
+	bossHpBar_->Draw();
 	DrawString(200, 580, "BOSS", 0xffffff);
 }
 
@@ -173,6 +179,10 @@ void GameScene::Release(void)
 
 	// 登録を外してから、アクターを消す
 	collisionManager_.Clear();
+
+	bossHpBar_->Release();
+	delete bossHpBar_;
+	bossHpBar_ = nullptr;
 
 	// ボス解放
 	boss_->Release();
