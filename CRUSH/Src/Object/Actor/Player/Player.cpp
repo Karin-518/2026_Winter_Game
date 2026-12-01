@@ -49,6 +49,15 @@ namespace
 	// 攻撃時のアニメーションの速度
 	constexpr float ATTACK_ANIMATION_SPEED = 0.8f;
 
+	// 吹き飛びのアニメーションの速度
+	constexpr float KNOCKBACK_ANIMATION_SPEED = 0.8f;
+
+	// 起き上がりのアニメーションの速度
+	constexpr float STANDING_ANIMATION_SPEED = 0.8f;
+
+	// ダッシュのアニメーションの速度
+	constexpr float SPRINT_ANIMATION_SPEED = 0.8f;
+
 	// 回避時のアニメーションの速度
 	constexpr float ROLL_ANIMATION_SPEED = 1.7f;
 
@@ -81,12 +90,6 @@ namespace
 
 	// 腰のフレーム名
 	constexpr TCHAR ROOT_FRAME_NAME[] = "mixamorig:Hips";
-
-	// 吹き飛びのアニメーションの速度
-	constexpr float KNOCKBACK_ANIMATION_SPEED = 0.8f;
-
-	// 起き上がりのアニメーションの速度
-	constexpr float STANDING_ANIMATION_SPEED = 0.8f;
 
 	// 起き上がりアニメーションへのブレンドフレーム数
 	constexpr int STANDING_BLEND_FRAME = 8;
@@ -311,8 +314,8 @@ void Player::InitAnimation(void)
 
 	// モデルアニメーションの追加
 	AddAnimation(ANIM_TYPE::IDLE, ResourceManager::SRC::PLAYER_ANIM_IDLE, ANIMATION_SPEED);
-	AddAnimation(ANIM_TYPE::WALK, ResourceManager::SRC::PLAYER_ANIM_WALK, ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::RUN, ResourceManager::SRC::PLAYER_ANIM_RUN, ANIMATION_SPEED);
+	AddAnimation(ANIM_TYPE::SPRINT, ResourceManager::SRC::PLAYER_ANIM_RUN, STANDING_ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::ATTACK_1, ResourceManager::SRC::PLAYER_ANIM_ATTACK_1, ATTACK_ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::ROLL, ResourceManager::SRC::PLAYER_ANIM_ROLL, ROLL_ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::HIT, ResourceManager::SRC::PLAYER_ANIM_HIT, HIT_ANIMATION_SPEED);

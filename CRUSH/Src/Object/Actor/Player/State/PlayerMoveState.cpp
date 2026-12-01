@@ -5,17 +5,20 @@
 
 namespace
 {
-	// 歩き移動速度
-	const float WALK_POW = 6.0f;
-
 	// 走り移動速度
-	const float SPRINT_POW = 12.0f;
+	constexpr float RUN_POW = 8.0f;
+
+	// ダッシュ移動速度
+	constexpr float SPRINT_POW = 12.0f;
+
+	// ブレンドフレーム数
+	constexpr float  BLEND_FRAME = 10.0f;
 }
 
 void PlayerMoveState::Enter(Player& owner)
 {
-	// 歩くアニメーションの再生
-	owner.GetAnimationController()->Play(static_cast<int>(Player::ANIM_TYPE::WALK));
+	// 走るアニメーションの再生
+	owner.GetAnimationController()->Play(static_cast<int>(Player::ANIM_TYPE::RUN));
 }
 
 PLAYER_STATE PlayerMoveState::Update(Player& owner)
@@ -41,19 +44,21 @@ PLAYER_STATE PlayerMoveState::Update(Player& owner)
 		return PLAYER_STATE::IDLE;
 	}
 	
-	// 歩きをデフォルトにしておく
-	Player::ANIM_TYPE anim = Player::ANIM_TYPE::WALK;
-	float pow = WALK_POW;
+	// 走りをデフォルトにしておく
+	Player::ANIM_TYPE anim = Player::ANIM_TYPE::RUN;
+	float pow = RUN_POW;
 
-	// 走る入力があれば、移動速度を上げる
+	// ダッシュ入力があれば、移動速度を上げる
 	if (InputManager::GetInstance()->IsAction(INPUT_INFO::ACTION::SPRINT))
 	{
-		anim = Player::ANIM_TYPE::RUN;
+		anim = Player::ANIM_TYPE::SPRINT;
 		pow = SPRINT_POW;
 	}
 
 	// アニメーションの再生と移動
-	owner.GetAnimationController()->Play(static_cast<int>(anim));
+	AnimationController::PlayParam playParam;
+	playParam.blendFrame = BLEND_FRAME;
+	owner.GetAnimationController()->Play(static_cast<int>(anim), playParam);
 	owner.MoveByInput(pow);
 
 	// 何もなければ、切り替えない

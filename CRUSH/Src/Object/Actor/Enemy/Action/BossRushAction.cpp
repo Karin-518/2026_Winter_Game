@@ -50,7 +50,7 @@ void BossRushAction::OnActiveStart(Boss& owner)
 	movedDistance_ = 0.0f;
 	chargeFrame_ = 0;
 
-	// 走りアニメをループで再生し直す
+	// 走りアニメを再生
 	AnimationController::PlayParam playParam;
 	playParam.isLoop = true;
 	playParam.isForce = true;

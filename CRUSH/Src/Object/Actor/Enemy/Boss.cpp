@@ -50,7 +50,7 @@ namespace
 	constexpr float ANIMATION_SPEED = 0.5f;
 
 	// 旋回アニメーション速度
-	constexpr float TURN_ANIMATION_SPEED = 0.7f;
+	constexpr float TURN_ANIMATION_SPEED = 0.8f;
 
 	// 初期位置
 	constexpr VECTOR INIT_POS = { -138.0f, 0.0f, -830.0f };
@@ -83,7 +83,7 @@ namespace
 	constexpr float FAR_RADIUS = 2000.0f;
 
 	// 正面とみなす角度
-	constexpr float FRONT_ANGLE_DEG = 30.0f;
+	constexpr float FRONT_ANGLE_DEG = 25.0f;
 
 	// 後ろとみなす角度
 	constexpr float BACK_ANGLE_DEG = 135.0f;
@@ -178,6 +178,49 @@ void Boss::Draw(void)
 
 	DrawSphere3D(pos_, NEAR_RADIUS, 8, 0xff0000, 0xff0000, false);
 	DrawSphere3D(pos_, FAR_RADIUS, 8, 0x00ff00, 0x00ff00, false);
+
+	// 弧を何本の線に分けて描くか
+	constexpr int FRONT_FAN_DIVISION = 16;
+
+	// 扇の中心（地面に埋まらないよう、ボスの足元を少し浮かせる）
+	VECTOR fanCenterPos = VAdd(pos_, VGet(0.0f, 5.0f, 0.0f));
+
+	// ボスが今向いている向き（高さは無視する）
+	VECTOR fanForward = moveDir_;
+	fanForward.y = 0.0f;
+	fanForward = VNorm(fanForward);
+
+	// 中心線から片側の角度
+	float frontHalfRad = Math::Deg2Rad(FRONT_ANGLE_DEG);
+
+	// プレイヤーが今正面にいれば赤、いなければ緑
+	unsigned int frontColor = 0x00ff00;
+	if (CalcSideToPlayer() == TARGET_SIDE::FRONT)
+	{
+		frontColor = 0xff0000;
+	}
+
+	// 真正面の線（黄色）
+	DrawLine3D(fanCenterPos, VAdd(fanCenterPos, VScale(fanForward, NEAR_RADIUS)), 0xffff00);
+
+	// 扇の片方の端（ここから弧を描き始める）
+	VECTOR edgeDir = VTransform(fanForward, MGetRotY(-frontHalfRad));
+	VECTOR prevArcPos = VAdd(fanCenterPos, VScale(edgeDir, NEAR_RADIUS));
+	DrawLine3D(fanCenterPos, prevArcPos, frontColor);
+
+	// 弧を細かい線でつないで描く
+	float arcStepRad = (frontHalfRad * 2.0f) / FRONT_FAN_DIVISION;
+	for (int arcIndex = 1; arcIndex <= FRONT_FAN_DIVISION; arcIndex++)
+	{
+		float arcAngleRad = -frontHalfRad + arcStepRad * arcIndex;
+		VECTOR arcDir = VTransform(fanForward, MGetRotY(arcAngleRad));
+		VECTOR arcPos = VAdd(fanCenterPos, VScale(arcDir, NEAR_RADIUS));
+		DrawLine3D(prevArcPos, arcPos, frontColor);
+		prevArcPos = arcPos;
+	}
+
+	// もう片方の端（最後の弧の点が、もう片方の端になる）
+	DrawLine3D(fanCenterPos, prevArcPos, frontColor);
 #endif //_DEBUG
 }
 
@@ -433,6 +476,7 @@ void Boss::InitPost(void)
 	attackSelector_.AddCandidate(BOSS_ATTACK_ID::BITE, 0.0f, NEAR_RADIUS, 80.0f);
 	attackSelector_.AddCandidate(BOSS_ATTACK_ID::TAIL_RIGHT, 0.0f, NEAR_RADIUS, 10.0f);
 	attackSelector_.AddCandidate(BOSS_ATTACK_ID::TAIL_LEFT, 0.0f, NEAR_RADIUS, 10.0f);
+	attackSelector_.AddCandidate(BOSS_ATTACK_ID::FIRE_BALL, 0.0f, NEAR_RADIUS, 5.0f);
 	attackSelector_.AddCandidate(BOSS_ATTACK_ID::RUSH, NEAR_RADIUS, FAR_RADIUS, 30.0f);
 	attackSelector_.AddCandidate(BOSS_ATTACK_ID::FIRE_BALL, NEAR_RADIUS, FAR_RADIUS, 10.0f);
 	attackSelector_.AddCandidate(BOSS_ATTACK_ID::FLY_FIRE, NEAR_RADIUS, FAR_RADIUS, 20.0f);
@@ -477,7 +521,7 @@ void Boss::InitAttackParam(void)
 	headVolume.endFrameName = "Tongue_3";
 	headVolume.radius = 80.0f;
 	headVolume.activeStart = 40.0f;
-	headVolume.activeEnd = 50.0f;
+	headVolume.activeEnd = 45.0f;
 	bite.hitVolumes.push_back(headVolume);
 
 	// 溜めと隙
@@ -676,10 +720,6 @@ void Boss::UpdateFireballs(void)
 
 bool Boss::ShouldTurnToPlayer(void) const
 {
-	// 尻尾攻撃は、振り向かない
-	if (nextAttackId_ == BOSS_ATTACK_ID::TAIL_LEFT) return false;
-	if (nextAttackId_ == BOSS_ATTACK_ID::TAIL_RIGHT) return false;
-
 	// 正面にいるので、振り向かない
 	if (targetSide_ == TARGET_SIDE::FRONT) return false;
 

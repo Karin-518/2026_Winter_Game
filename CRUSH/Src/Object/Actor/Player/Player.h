@@ -22,8 +22,8 @@ public:
 	enum class ANIM_TYPE
 	{
 		IDLE,
-		WALK,
 		RUN,
+		SPRINT,
 		ATTACK_1,
 		ROLL,
 		HIT,
