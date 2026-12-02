@@ -547,7 +547,7 @@ void Boss::InitAttackParam(void)
 	AttackHitVolume rushBodyVolume;
 	rushBodyVolume.startFrameName = "Chest";
 	rushBodyVolume.endFrameName = "Tail_01";
-	rushBodyVolume.radius = 150.0f;
+	rushBodyVolume.radius = 160.0f;
 	rush.hitVolumes.push_back(rushBodyVolume);
 
 	// —­‚ß‚ÆŒ„
@@ -619,7 +619,7 @@ void Boss::InitAttackParam(void)
 	flyFire.windupAnimType = static_cast<int>(ANIM_TYPE::TAKEOFF);
 	flyFire.animType = static_cast<int>(ANIM_TYPE::FLY_FIRE);
 	flyFire.recoveryAnimType = static_cast<int>(ANIM_TYPE::TOLAND);
-	flyFire.damage = 20;
+	flyFire.damage = 30;
 
 	// —­‚ß‚ÆŒ„
 	flyFire.windupFrame = 70;
@@ -627,7 +627,7 @@ void Boss::InitAttackParam(void)
 	flyFire.isManualActive = true;
 
 	// ”ò‚Ñ‚Â‚«Šš‚Ý‚Â‚«
-// ---------------------------------------
+	// ---------------------------------------
 	AttackParam& leapBite = attackParams_[static_cast<int>(BOSS_ATTACK_ID::LEAP_BITE)];
 	leapBite.animType = static_cast<int>(ANIM_TYPE::BITE_LEAP);
 	leapBite.damage = 10;
