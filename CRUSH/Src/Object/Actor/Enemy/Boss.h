@@ -132,6 +132,9 @@ public:
 	// 体の向きを、補間せずに今の向きへすぐ合わせる
 	void SnapAngleToMoveDir(void);
 
+	// 怯みが終わったときの後片付け
+	void EndFlinch(void);
+
 protected:
 
 	// リソースロード
@@ -178,6 +181,9 @@ private:
 	// 次に出す攻撃
 	BOSS_ATTACK_ID nextAttackId_;
 
+	// 怯みゲージ
+	Gauge flinchGauge_;
+
 	// 部位の当たり判定
 	std::vector<std::unique_ptr<ColliderPart>> parts_;
 
@@ -219,4 +225,10 @@ private:
 
 	// 火の玉の更新
 	void UpdateFireballs(void);
+
+	// 攻撃を受けた部位を探す
+	ColliderPart* FindPart(const Hurtbox* hurtbox);
+
+	// 部位に当たったときのゲージ処理
+	void AddPartDamage(ColliderPart* part, float damage);
 };

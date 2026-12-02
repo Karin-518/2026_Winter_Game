@@ -109,6 +109,7 @@ HitInfo CollisionManager::MakeHitInfo(const AttackEntry& entry, const Hurtbox& h
 	hitInfo.knockbackSideRate = param->knockbackSideRate;
 	hitInfo.hitPos = CalcHitSurfacePos(hurtbox, attackerPos);
 	hitInfo.knockbackSide = param->knockbackSide;
+	hitInfo.hurtbox = &hurtbox;
 
 	return hitInfo;
 }

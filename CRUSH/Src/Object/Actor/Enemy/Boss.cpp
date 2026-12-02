@@ -17,6 +17,7 @@
 #include "State/BossAttackState.h"
 #include "State/BossDeadState.h"
 #include "State/BossTurnState.h"
+#include "State/BossFlinchState.h"
 #include "Action/BossBiteAction.h"
 #include "Action/BossRushAction.h"
 #include "Action/BossTailSwipeAction.h"
@@ -44,7 +45,7 @@ namespace
 	constexpr float CAPSULE_RADIUS = 120.0f;
 
 	// ボスの最大HP
-	constexpr int MAX_HP = 500;
+	constexpr int MAX_HP = 1500;
 
 	// アニメーション速度
 	constexpr float ANIMATION_SPEED = 0.5f;
@@ -60,11 +61,11 @@ namespace
 
 	constexpr BossPartParam PART_PARAMS[] =
 	{
-		{ BOSS_PART::HEAD, "Tongue_3", "Neck_3", 90.0f, 1.0f },
-		{ BOSS_PART::BODY, "Chest", "Tail_01", 120.0f, 1.0f },
-		{ BOSS_PART::LEFT_THIGH, "Leg_L", "Knee_L", 50.0f, 1.0f },
-		{ BOSS_PART::RIGHT_THIGH, "Leg_R", "Knee_R", 50.0f, 1.0f },
-		{ BOSS_PART::TAIL, "Hip", "Tail_09", 40.0f, 1.0f },
+		{ BOSS_PART::HEAD, "Tongue_3", "Neck_3", 90.0f, 60.0f },
+		{ BOSS_PART::BODY, "Chest", "Tail_01", 120.0f, 120.0f },
+		{ BOSS_PART::LEFT_THIGH, "Leg_L", "Knee_L", 50.0f, 80.0f },
+		{ BOSS_PART::RIGHT_THIGH, "Leg_R", "Knee_R", 50.0f, 80.0f },
+		{ BOSS_PART::TAIL, "Hip", "Tail_09", 40.0f, 80.0f },
 	};
 
 	// 押し出し用のカプセル
@@ -95,6 +96,10 @@ namespace
 
 	// ヒットストップのフレーム数
 	constexpr int HIT_STOP_FRAME = 5;
+
+	constexpr float FLINCH_GAUGE_MAX = 100.0f;
+	constexpr float FLINCH_DECAY_PER_FRAME = -0.3f;
+	constexpr int   FLINCH_DECAY_WAIT = 120;
 }
 
 Boss::Boss(Player* player, HitStop* hitStop)
@@ -123,6 +128,8 @@ void Boss::Update(void)
 
 	// ステートの更新
 	state_.Update();
+
+	flinchGauge_.Update();
 
 	// アニメ・回転・位置の更新
 	ActorBase::Update();
@@ -223,6 +230,20 @@ void Boss::Draw(void)
 
 	// もう片方の端（最後の弧の点が、もう片方の端になる）
 	DrawLine3D(fanCenterPos, prevArcPos, frontColor);
+
+	DrawFormatString(0, 150, 0xffffff, "怯み：%.0f / %.0f",
+		flinchGauge_.GetValue(), flinchGauge_.GetMax());
+
+	int y = 330;
+	for (const auto& part : parts_)
+	{
+		const Gauge& g = part->GetWoundGauge();
+		DrawFormatString(0, y, part->IsWound() ? 0xff4040 : 0xffffff,
+			"部位%d 傷：%.0f / %.0f%s", static_cast<int>(part->GetPart()),
+			g.GetValue(), g.GetMax(), part->IsWound() ? " [傷口]" : "");
+		y += 20;
+	}
+
 #endif //_DEBUG
 }
 
@@ -231,6 +252,12 @@ bool Boss::OnHit(const HitInfo& hitInfo)
 	// ダメージが通らなければ、何もしない
 	bool isDamaged = health_.Damage(hitInfo.damage);
 	if (!isDamaged) return false;
+
+	// 死んでいなければ、部位のゲージ処理
+	if (!health_.IsDead())
+	{
+		AddPartDamage(FindPart(hitInfo.hurtbox), static_cast<float>(hitInfo.damage));
+	}
 
 	// 当たった位置に火花を出す
 	EffectManager::GetInstance()->Play(EFFECT_ID::HIT_SPARK, hitInfo.hitPos);
@@ -373,6 +400,49 @@ void Boss::SnapAngleToMoveDir(void)
 	angle_.y = atan2f(moveDir_.x, moveDir_.z);
 }
 
+ColliderPart* Boss::FindPart(const Hurtbox* hurtbox)
+{
+	for (const auto& part : parts_)
+	{
+		if (part.get() == hurtbox) return part.get();
+	}
+	return nullptr;
+}
+
+void Boss::AddPartDamage(ColliderPart* part, float damage)
+{
+	if (part == nullptr) return;
+
+	// 怯み中は、どちらのゲージも溜めない
+	if (state_.GetStateId() == BOSS_STATE::FLINCH) return;
+
+	// 傷口なら怯みゲージ、そうでなければ傷口ゲージ
+	if (part->IsWound())
+	{
+		// 空中ブレス中は怯まない（空中で地上の怯みアニメにならないように）
+		bool isFlyFire = state_.GetStateId() == BOSS_STATE::ATTACK
+			&& nextAttackId_ == BOSS_ATTACK_ID::FLY_FIRE;
+		if (isFlyFire) return;
+
+		flinchGauge_.Add(damage);
+		return;
+	}
+
+	part->AddWoundDamage(damage);
+}
+
+void Boss::EndFlinch(void)
+{
+	// 怯みゲージを空にする
+	flinchGauge_.Sub(flinchGauge_.GetMax());
+
+	// 傷口を全部閉じて、また傷を作るところから始める
+	for (auto& part : parts_)
+	{
+		if (part->IsWound()) part->CloseWound();
+	}
+}
+
 void Boss::InitLoad(void)
 {
 	ResourceManager::GetInstance()->Load(ResourceManager::SRC::BOSS);
@@ -466,6 +536,7 @@ void Boss::InitPost(void)
 	state_.Register(BOSS_STATE::ATTACK, std::make_unique<BossAttackState>());
 	state_.Register(BOSS_STATE::DEAD, std::make_unique<BossDeadState>());
 	state_.Register(BOSS_STATE::TURN, std::make_unique<BossTurnState>());
+	state_.Register(BOSS_STATE::FLINCH, std::make_unique<BossFlinchState>());
 
 	state_.Start(BOSS_STATE::IDLE);
 
@@ -478,6 +549,13 @@ void Boss::InitPost(void)
 
 	// 攻撃の判定のボーンを準備
 	InitAttackSegments();
+
+	GaugeParam flinchParam;
+	flinchParam.max = FLINCH_GAUGE_MAX;
+	flinchParam.changePerFrame = FLINCH_DECAY_PER_FRAME;
+	flinchParam.waitFrameMax = FLINCH_DECAY_WAIT;
+	flinchGauge_.Init(flinchParam);
+	flinchGauge_.SetOnFull([this]() { state_.RequestState(BOSS_STATE::FLINCH); });
 
 	attackSelector_.AddCandidate(BOSS_ATTACK_ID::BITE, 0.0f, NEAR_RADIUS, 80.0f);
 	attackSelector_.AddCandidate(BOSS_ATTACK_ID::TAIL_RIGHT, 0.0f, NEAR_RADIUS, 10.0f);

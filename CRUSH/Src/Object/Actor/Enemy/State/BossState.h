@@ -7,5 +7,6 @@ enum class BOSS_STATE
 	MOVE,
 	ATTACK,
 	TURN,
+	FLINCH,
 	DEAD,
 };

@@ -1,6 +1,7 @@
 #pragma once
 #include "../../Collider/Hurtbox.h"
 #include "../../Common/Bone/BoneSegment.h"
+#include "../../Common/Gauge/Gauge.h"
 #include "BossPart.h"
 
 class ActorBase;
@@ -21,8 +22,17 @@ public:
 	// 部位を取得
 	BOSS_PART GetPart(void) const { return part_; }
 
-	// ダメージ倍率を取得
-	float GetDamageMultiplier(void) const { return damageMultiplier_; }
+	// 傷口ゲージにダメージを溜める
+	void AddWoundDamage(float damage);
+
+	// 傷口かどうか
+	bool IsWound(void) const { return isWound_; }
+
+	// 傷口を閉じて、ゲージを 0 に戻す
+	void CloseWound(void);
+
+	// 傷口ゲージの取得（デバッグ表示用）
+	const Gauge& GetWoundGauge(void) const { return woundGauge_; }
 
 private:
 
@@ -32,6 +42,9 @@ private:
 	// 部位のカプセルの芯になるボーン
 	BoneSegment boneSegment_;
 
-	// ダメージ倍率
-	float damageMultiplier_;
+	// 傷口になるまでのゲージ
+	Gauge woundGauge_;
+
+	// 傷口かどうか
+	bool isWound_;
 };

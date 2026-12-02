@@ -37,6 +37,7 @@
     <ClCompile Include="Src\Object\Actor\Enemy\Action\BossRushAction.cpp" />
     <ClCompile Include="Src\Object\Actor\Enemy\Action\BossBiteAction.cpp" />
     <ClCompile Include="Src\Object\Actor\Enemy\State\BossDeadState.cpp" />
+    <ClCompile Include="Src\Object\Actor\Enemy\State\BossFlinchState.cpp" />
     <ClCompile Include="Src\Object\Actor\Enemy\BossAttackSelector.cpp" />
     <ClCompile Include="Src\Object\Actor\Player\PlayerWeapon.cpp" />
     <ClCompile Include="Src\Object\Actor\Player\State\PlayerHitState.cpp" />
@@ -111,6 +112,7 @@
     <ClInclude Include="Src\Object\Actor\Enemy\Action\BossBiteAction.h" />
     <ClInclude Include="Src\Object\Actor\Enemy\Action\BossAttackAction.h" />
     <ClInclude Include="Src\Object\Actor\Enemy\State\BossDeadState.h" />
+    <ClInclude Include="Src\Object\Actor\Enemy\State\BossFlinchState.h" />
     <ClInclude Include="Src\Object\Actor\Enemy\BossAttackSelector.h" />
     <ClInclude Include="Src\Object\Actor\Enemy\BossTypes.h" />
     <ClInclude Include="Src\Object\Actor\Player\PlayerAttackType.h" />

@@ -18,5 +18,5 @@ struct BossPartParam
 	const TCHAR* startFrameName_;	// 開始フレーム名
 	const TCHAR* endFrameName_;		// 終了フレーム名
 	float radius_;					// 半径
-	float damageMultiplier_;		// ダメージ倍率
+	float woundMax_;				// 傷口になるまでのダメージ量
 };
