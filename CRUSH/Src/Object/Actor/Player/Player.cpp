@@ -425,7 +425,7 @@ void Player::UpdateStamina(void)
 void Player::InitAttackParam(void)
 {
 	AttackParam& slash1 = attackParams_[static_cast<int>(PLAYER_ATTACK_ID::SLASH_1)];
-	slash1.damage = 50;
+	slash1.damage = 20;
 	slash1.animType = static_cast<int>(ANIM_TYPE::ATTACK_1);
 
 	// Œ•‚ÌƒJƒvƒZƒ‹
