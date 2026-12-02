@@ -23,7 +23,6 @@ GameScene::GameScene(void)
 	stage_(nullptr),
 	player_(nullptr),
 	boss_(nullptr),
-	playerHpBar_(20, 20, 300, 20, 0x00ff00),
 	hitStop_(nullptr),
 	skyDome_(nullptr)
 
@@ -98,7 +97,7 @@ void GameScene::LoadEnd(void)
 	// ボスのHPバーの設定
 	GaugeBarParam bossHpBarParam;
 	bossHpBarParam.posX = 200;
-	bossHpBarParam.posY = 600;
+	bossHpBarParam.posY = 580;
 	bossHpBarParam.width = 600;
 	bossHpBarParam.height = 0;
 	bossHpBarParam.frameHandle = ResourceManager::GetInstance()->Load(ResourceManager::SRC::GAUGE_FRAME).GetHandleId();
@@ -108,6 +107,20 @@ void GameScene::LoadEnd(void)
 	bossHpBarParam.barAreaWidth = 524;
 	bossHpBarParam.barAreaHeight = 25;
 	bossHpBar_.Init(bossHpBarParam);
+
+	// プレイヤーのHPバーの設定
+	GaugeBarParam playerHpBarParam;
+	playerHpBarParam.posX = 20;
+	playerHpBarParam.posY = 20;
+	playerHpBarParam.width = 300;
+	playerHpBarParam.height = 0;
+	playerHpBarParam.frameHandle = ResourceManager::GetInstance()->Load(ResourceManager::SRC::GAUGE_FRAME).GetHandleId();
+	playerHpBarParam.barHandle = ResourceManager::GetInstance()->Load(ResourceManager::SRC::GAUGE_BAR_GREEN).GetHandleId();
+	playerHpBarParam.barAreaX = 38;			// ボスと同じ数字でOK
+	playerHpBarParam.barAreaY = 14;
+	playerHpBarParam.barAreaWidth = 524;
+	playerHpBarParam.barAreaHeight = 25;
+	playerHpBar_.Init(playerHpBarParam);
 
 	skyDome_->LoadEnd();
 
@@ -143,10 +156,6 @@ void GameScene::Update(void)
 	// エフェクトの更新
 	EffectManager::GetInstance()->Update();
 
-	playerHpBar_.Update(player_->GetHealth().GetHp(), player_->GetHealth().GetMaxHp());
-
-	bossHpBar_.Update(boss_->GetHealth().GetHpGauge().GetRate());
-
 	hitStop_->Update();
 
 	// プレイヤー更新
@@ -159,6 +168,10 @@ void GameScene::Update(void)
 
 	// 攻撃の命中
 	collisionManager_.Update();
+
+	playerHpBar_.Update(player_->GetHealth().GetHpGauge().GetRate());
+
+	bossHpBar_.Update(boss_->GetHealth().GetHpGauge().GetRate());
 
 	// カメラの更新
 	camera_->Update();

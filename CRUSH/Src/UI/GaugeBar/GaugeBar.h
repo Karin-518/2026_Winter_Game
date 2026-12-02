@@ -58,12 +58,6 @@ public:
 
 private:
 
-	// 1フレームで、残りの差の何割を詰めるか
-	static constexpr float LERP_RATE = 0.1f;
-
-	// 差がこれより小さくなったら、本当の割合に合わせる
-	static constexpr float SNAP_THRESHOLD = 0.001f;
-
 	// 左上のX座標
 	int posX_;
 
@@ -100,8 +94,14 @@ private:
 	// 中身の画像の元の高さ
 	int barImageHeight_;
 
-	// 今表示している割合（0.0～1.0）
-	float displayRate_;
+	// 本当の割合
+	float rate_;
+
+	// 残りバーの割合
+	float trailRate_;
+
+	// 残りバーが縮み始めるまでの残りフレーム
+	int trailWaitFrame_;
 
 	// 高さが0なら、枠の画像の縦横比から決める
 	void CalcHeight(int frameImageWidth, int frameImageHeight);
@@ -109,8 +109,23 @@ private:
 	// 枠の大きさに合わせて、中身を描く範囲を決める
 	void CalcBarArea(const GaugeBarParam& param, int frameImageWidth, int frameImageHeight);
 
+	// 残りバーを本当の割合に近づける
+	void UpdateTrail(void);
+
+	// 割合の分だけの幅を返す
+	int CalcRateWidth(float rate) const;
+
+	// 中身の後ろの背景を描く
+	void DrawBack(void) const;
+
+	// 減った部分に残るバーを描く
+	void DrawTrail(void) const;
+
 	// 中身を描く
 	void DrawBar(void) const;
+
+	// 中身の画像を描く
+	void DrawBarImage(float rate) const;
 
 	// 枠を描く
 	void DrawFrame(void) const;

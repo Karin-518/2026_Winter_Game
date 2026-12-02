@@ -6,11 +6,23 @@
 
 namespace
 {
+	// 1フレームで、残りの差の何割を詰めるか
+	constexpr float LERP_RATE = 0.1f;
+
+	// 差がこれより小さくなったら、本当の割合に合わせる
+	constexpr float SNAP_THRESHOLD = 0.001f;
+
 	// 中身の後ろの背景の色
-	static constexpr unsigned int BACK_COLOR = 0x000000;
+	constexpr unsigned int BACK_COLOR = 0x000000;
 
 	// 背景の濃さ（0～255）
-	static constexpr int BACK_ALPHA = 180;
+	constexpr int BACK_ALPHA = 180;
+
+	// 残りバーの明るさ（0～255。小さいほど暗い）
+	constexpr int TRAIL_BRIGHT = 150;
+
+	// 減ってから、残りバーが縮み始めるまでの待ちフレーム数
+	constexpr int TRAIL_WAIT_FRAME = 30;
 }
 
 GaugeBar::GaugeBar(void)
@@ -27,7 +39,9 @@ GaugeBar::GaugeBar(void)
 	barHandle_(-1),
 	barImageWidth_(0),
 	barImageHeight_(0),
-	displayRate_(0.0f)
+	rate_(0.0f),
+	trailRate_(0.0f),
+	trailWaitFrame_(0)
 {
 }
 
@@ -43,7 +57,9 @@ void GaugeBar::Init(const GaugeBarParam& param)
 	height_ = param.height;
 	frameHandle_ = param.frameHandle;
 	barHandle_ = param.barHandle;
-	displayRate_ = param.initRate;
+	rate_ = param.initRate;
+	trailRate_ = param.initRate;
+	trailWaitFrame_ = 0;
 
 	// 枠の画像の元の大きさ
 	int frameImageWidth = 0;
@@ -65,27 +81,30 @@ void GaugeBar::Init(const GaugeBarParam& param)
 
 void GaugeBar::Update(float targetRate)
 {
-	// 本当の割合との差
-	float rateDifference = targetRate - displayRate_;
-
-	// 差がとても小さければ、ぴったり合わせて終わる
-	if (std::fabs(rateDifference) < SNAP_THRESHOLD)
+	// 前のフレームより減っていたら、残りバーはしばらく待たせる
+	if (targetRate < rate_)
 	{
-		displayRate_ = targetRate;
+		trailWaitFrame_ = TRAIL_WAIT_FRAME;
+	}
+
+	// 中身は本当の割合にすぐ合わせる
+	rate_ = targetRate;
+
+	// 回復したときは、残りバーも一緒に合わせる
+	if (trailRate_ < rate_)
+	{
+		trailRate_ = rate_;
+		trailWaitFrame_ = 0;
 		return;
 	}
 
-	// 残りの差の LERP_RATE 割だけ近づける
-	displayRate_ = Math::Lerp(displayRate_, targetRate, LERP_RATE);
+	UpdateTrail();
 }
 
 void GaugeBar::Draw(void) const
 {
-	// 背景
-	SetDrawBlendMode(DX_BLENDMODE_ALPHA, BACK_ALPHA);
-	DrawBox(barPosX_, barPosY_, barPosX_ + barWidth_, barPosY_ + barHeight_, BACK_COLOR, true);
-	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
-
+	DrawBack();
+	DrawTrail();
 	DrawBar();
 	DrawFrame();
 }
@@ -125,17 +144,73 @@ void GaugeBar::CalcBarArea(const GaugeBarParam& param, int frameImageWidth, int 
 	barHeight_ = static_cast<int>(param.barAreaHeight * frameScaleY);
 }
 
+void GaugeBar::UpdateTrail(void)
+{
+	// 待ち時間中は縮まない
+	if (trailWaitFrame_ > 0)
+	{
+		trailWaitFrame_--;
+		return;
+	}
+
+	// 本当の割合との差
+	float rateDifference = rate_ - trailRate_;
+
+	// 差がとても小さければ、ぴったり合わせて終わる
+	if (std::fabs(rateDifference) < SNAP_THRESHOLD)
+	{
+		trailRate_ = rate_;
+		return;
+	}
+
+	// 残りの差の LERP_RATE 割だけ近づける
+	trailRate_ = Math::Lerp(trailRate_, rate_, LERP_RATE);
+}
+
+int GaugeBar::CalcRateWidth(float rate) const
+{
+	return static_cast<int>(barWidth_ * rate);
+}
+
+void GaugeBar::DrawBack(void) const
+{
+	// 背景は割合に関係なく、中身の範囲全体に描く
+	SetDrawBlendMode(DX_BLENDMODE_ALPHA, BACK_ALPHA);
+	DrawBox(barPosX_, barPosY_, barPosX_ + barWidth_, barPosY_ + barHeight_, BACK_COLOR, true);
+
+	// ほかの描画まで半透明にならないように戻す
+	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+}
+
+void GaugeBar::DrawTrail(void) const
+{
+	// 中身と同じか短ければ、中身に隠れて見えないので描かない
+	if (trailRate_ <= rate_) return;
+
+	// 同じ画像を暗くして描く
+	SetDrawBright(TRAIL_BRIGHT, TRAIL_BRIGHT, TRAIL_BRIGHT);
+	DrawBarImage(trailRate_);
+
+	// ほかの描画まで暗くならないように戻す
+	SetDrawBright(255, 255, 255);
+}
+
 void GaugeBar::DrawBar(void) const
+{
+	DrawBarImage(rate_);
+}
+
+void GaugeBar::DrawBarImage(float rate) const
 {
 	// 画像がない、または空なら描かない
 	if (barHandle_ == -1) return;
-	if (displayRate_ <= 0.0f) return;
+	if (rate <= 0.0f) return;
 
 	// 画面に描く幅
-	int drawWidth = static_cast<int>(barWidth_ * displayRate_);
+	int drawWidth = CalcRateWidth(rate);
 
-	// 画像から切り出す幅（画像の左から、割合の分だけ）
-	int cutWidth = static_cast<int>(barImageWidth_ * displayRate_);
+	// 画像から切り出す幅
+	int cutWidth = static_cast<int>(barImageWidth_ * rate);
 
 	DrawRectExtendGraph(
 		barPosX_, barPosY_, barPosX_ + drawWidth, barPosY_ + barHeight_,

@@ -1,6 +1,5 @@
 #pragma once
 #include "../SceneBase.h"
-#include "../../UI/HpBar/HpBar.h"
 #include "../../UI/GaugeBar/GaugeBar.h"
 #include "../../Object/Collider/CollisionManager.h"
 
@@ -54,7 +53,7 @@ private:
 	Boss* boss_;
 
 	// プレイヤーのHPバー
-	HpBar playerHpBar_;
+	GaugeBar playerHpBar_;
 
 	// ボスのHPバー
 	GaugeBar bossHpBar_;
