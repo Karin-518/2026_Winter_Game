@@ -2,16 +2,22 @@
 
 Health::Health(void)
 	:
-	hp_(0),
-	maxHp_(0),
+	hpGauge_(),
 	invincibleFrame_(0)
 {
 }
 
 void Health::Init(int maxHp)
 {
-	maxHp_ = maxHp;
-	hp_ = maxHp_;
+	// HPは満タンから始めて、自動では増減しない
+	GaugeParam param;
+	param.initValue = static_cast<float>(maxHp);
+	param.max = static_cast<float>(maxHp);
+	hpGauge_.Init(param);
+
+	// ゲージが空になったら、死亡を通知する
+	hpGauge_.SetOnEmpty([this]() { Notify(onDead_); });
+
 	invincibleFrame_ = 0;
 }
 
@@ -29,14 +35,7 @@ bool Health::Damage(int damage)
 	if (IsDead() || IsInvincible()) return false;
 
 	// HPを減らす
-	hp_ -= damage;
-
-	if (hp_ <= 0)
-	{
-		hp_ = 0;
-		Notify(onDead_);
-		return true;
-	}
+	hpGauge_.Sub(static_cast<float>(damage));
 
 	return true;
 }

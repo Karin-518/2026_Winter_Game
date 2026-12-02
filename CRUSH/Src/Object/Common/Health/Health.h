@@ -1,5 +1,6 @@
 #pragma once
 #include <functional>
+#include "../Gauge/Gauge.h"
 
 class Health
 {
@@ -27,10 +28,13 @@ public:
 	bool IsInvincible(void) const { return invincibleFrame_ > 0; }
 
 	// HPの取得
-	int GetHp(void) const { return hp_; }
+	int GetHp(void) const { return static_cast<int>(hpGauge_.GetValue()); }
 
 	// 最大HPの取得
-	int GetMaxHp(void) const { return maxHp_; }
+	int GetMaxHp(void) const { return static_cast<int>(hpGauge_.GetMax()); }
+
+	// HPゲージの取得
+	const Gauge& GetHpGauge(void) const { return hpGauge_; }
 
 	// 無敵の残りフレームの取得
 	int GetInvincibleFrame(void) const { return invincibleFrame_; }
@@ -39,15 +43,12 @@ public:
 	void SetOnDead(std::function<void(void)> func) { onDead_ = func; }
 
 	// 死亡したか確認
-	bool IsDead(void) const { return hp_ <= 0; }
+	bool IsDead(void) const { return hpGauge_.IsEmpty(); }
 
 private:
 
-	// 今のHP
-	int hp_;
-
-	// 最大HP
-	int maxHp_;
+	// HPの値を管理するゲージ
+	Gauge hpGauge_;
 
 	// 無敵の残りフレーム
 	int invincibleFrame_;

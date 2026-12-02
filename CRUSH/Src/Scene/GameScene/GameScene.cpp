@@ -8,7 +8,6 @@
 #include "../../Object/Actor/Enemy/Boss.h"
 #include "../../Object/Actor/Stage/Stage.h"
 #include "../../Object/Common/HitStop/HitStop.h"
-#include "../../Object/Actor/Enemy/BossHPGauge.h"
 #include "../../Object/Actor/SkyDome/SkyDome.h"
 #include "../SceneManager.h"
 #include "../PauseScene/PauseScene.h"
@@ -25,7 +24,6 @@ GameScene::GameScene(void)
 	player_(nullptr),
 	boss_(nullptr),
 	playerHpBar_(20, 20, 300, 20, 0x00ff00),
-	bossHpBar_(nullptr),
 	hitStop_(nullptr),
 	skyDome_(nullptr)
 
@@ -49,7 +47,6 @@ void GameScene::Init(void)
 
 	// ボス初期化
 	boss_->Init();
-	bossHpBar_->Init();
 
 	skyDome_->Init();
 }
@@ -65,7 +62,6 @@ void GameScene::Load(void)
 	stage_ = new Stage();				// ステージの生成
 	player_ = new Player(camera_, hitStop_);		// プレイヤーの生成
 	boss_ = new Boss(player_, hitStop_);			// 敵の生成
-	bossHpBar_ = new BossHPGauge();
 	skyDome_ = new SkyDome();
 
 	// カメラモード変更
@@ -81,7 +77,6 @@ void GameScene::Load(void)
 
 	// ボスの読み込み
 	boss_->Load();
-	bossHpBar_->Load();
 
 	skyDome_->Load();
 }
@@ -99,7 +94,20 @@ void GameScene::LoadEnd(void)
 
 	// ボス初期化
 	boss_->LoadEnd();
-	bossHpBar_->LoadEnd();
+
+	// ボスのHPバーの設定
+	GaugeBarParam bossHpBarParam;
+	bossHpBarParam.posX = 200;
+	bossHpBarParam.posY = 600;
+	bossHpBarParam.width = 600;
+	bossHpBarParam.height = 0;
+	bossHpBarParam.frameHandle = ResourceManager::GetInstance()->Load(ResourceManager::SRC::GAUGE_FRAME).GetHandleId();
+	bossHpBarParam.barHandle = ResourceManager::GetInstance()->Load(ResourceManager::SRC::GAUGE_BAR_RED).GetHandleId();
+	bossHpBarParam.barAreaX = 38;
+	bossHpBarParam.barAreaY = 14;
+	bossHpBarParam.barAreaWidth = 524;
+	bossHpBarParam.barAreaHeight = 25;
+	bossHpBar_.Init(bossHpBarParam);
 
 	skyDome_->LoadEnd();
 
@@ -137,7 +145,7 @@ void GameScene::Update(void)
 
 	playerHpBar_.Update(player_->GetHealth().GetHp(), player_->GetHealth().GetMaxHp());
 
-	bossHpBar_->Update(boss_->GetHealth().GetHp(), boss_->GetHealth().GetMaxHp());
+	bossHpBar_.Update(boss_->GetHealth().GetHpGauge().GetRate());
 
 	hitStop_->Update();
 
@@ -182,7 +190,7 @@ void GameScene::Draw(void)
 	camera_->DrawDebug();
 
 	playerHpBar_.Draw();
-	bossHpBar_->Draw();
+	bossHpBar_.Draw();
 	DrawString(200, 580, "BOSS", 0xffffff);
 }
 
@@ -193,10 +201,6 @@ void GameScene::Release(void)
 
 	// 登録を外してから、アクターを消す
 	collisionManager_.Clear();
-
-	bossHpBar_->Release();
-	delete bossHpBar_;
-	bossHpBar_ = nullptr;
 
 	// ボス解放
 	boss_->Release();

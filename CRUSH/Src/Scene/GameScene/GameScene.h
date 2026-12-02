@@ -1,6 +1,7 @@
 #pragma once
 #include "../SceneBase.h"
 #include "../../UI/HpBar/HpBar.h"
+#include "../../UI/GaugeBar/GaugeBar.h"
 #include "../../Object/Collider/CollisionManager.h"
 
 class Camera;
@@ -9,7 +10,6 @@ class Player;
 class Boss;
 class HitStop;
 class SkyDome;
-class BossHPGauge;
 
 class GameScene : public SceneBase
 {
@@ -57,7 +57,7 @@ private:
 	HpBar playerHpBar_;
 
 	// ボスのHPバー
-	BossHPGauge* bossHpBar_;
+	GaugeBar bossHpBar_;
 
 	// ヒットストップ
 	HitStop* hitStop_;

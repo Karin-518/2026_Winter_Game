@@ -53,6 +53,8 @@ public:
 
 		// 画像系
 		TITLE_LOGO,
+		GAUGE_FRAME,
+		GAUGE_BAR_RED,
 
 		// エフェクト系
 		EFFECT_HIT_SPARK,

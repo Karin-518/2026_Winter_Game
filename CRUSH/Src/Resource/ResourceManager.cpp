@@ -71,6 +71,10 @@ void ResourceManager::Init(void)
 	// タイトルロゴ
 	Register(SRC::TITLE_LOGO, Resource::TYPE::IMG, Application::PATH_IMAGE + "CRUSHLOGO.png");
 
+	// ゲージ系の画像
+	Register(SRC::GAUGE_FRAME, Resource::TYPE::IMG, Application::PATH_IMAGE + "GameScene/Gauge/frame.png");
+	Register(SRC::GAUGE_BAR_RED, Resource::TYPE::IMG, Application::PATH_IMAGE + "GameScene/Gauge/redBar.png");
+
 	// エフェクト
 	Register(SRC::EFFECT_HIT_SPARK, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "HitSpark.efkefc");
 	Register(SRC::EFFECT_RUSH_DUST, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "Dust.efkefc");

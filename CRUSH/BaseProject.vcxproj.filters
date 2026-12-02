@@ -243,10 +243,10 @@
     <ClCompile Include="Src\Object\Common\Gauge\Gauge.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Src\Object\Actor\Enemy\BossHPGauge.cpp">
+    <ClCompile Include="Src\Object\Actor\SkyDome\SkyDome.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Src\Object\Actor\SkyDome\SkyDome.cpp">
+    <ClCompile Include="Src\UI\GaugeBar\GaugeBar.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
   </ItemGroup>
@@ -497,10 +497,10 @@
     <ClInclude Include="Src\Object\Common\Gauge\Gauge.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Object\Actor\Enemy\BossHPGauge.h">
+    <ClInclude Include="Src\Object\Actor\SkyDome\SkyDome.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Object\Actor\SkyDome\SkyDome.h">
+    <ClInclude Include="Src\UI\GaugeBar\GaugeBar.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
   </ItemGroup>
