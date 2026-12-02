@@ -50,7 +50,7 @@ namespace
 	constexpr float ANIMATION_SPEED = 0.5f;
 
 	// 旋回アニメーション速度
-	constexpr float TURN_ANIMATION_SPEED = 0.4f;
+	constexpr float TURN_ANIMATION_SPEED = 0.7f;
 
 	// 初期位置
 	constexpr VECTOR INIT_POS = { -138.0f, 0.0f, -830.0f };
@@ -82,7 +82,7 @@ namespace
 	constexpr float FAR_RADIUS = 2000.0f;
 
 	// 正面とみなす角度
-	constexpr float FRONT_ANGLE_DEG = 10.0f;
+	constexpr float FRONT_ANGLE_DEG = 35.0f;
 
 	// 後ろとみなす角度
 	constexpr float BACK_ANGLE_DEG = 135.0f;
@@ -257,6 +257,9 @@ void Boss::StartAttack(void)
 {
 	// 攻撃が選ばれていなければ何もしない
 	if (nextAttackId_ == BOSS_ATTACK_ID::NONE) return;
+
+	// 少しずれていても、攻撃の最初にプレイヤーの方へ向き直る
+	FacePlayer();
 
 	// 使う攻撃のデータ
 	const AttackParam& param = attackParams_[static_cast<int>(nextAttackId_)];
@@ -792,7 +795,7 @@ TARGET_SIDE Boss::CalcSideToPlayer(void) const
 	// 正面とみなす内積の下限
 	float frontDotMin = cosf(Math::Deg2Rad(FRONT_ANGLE_DEG));
 	
-	// 正面から45°以内にいるので、正面
+	// // 正面の角度以内にいるので、正面
 	if (forwardDot >= frontDotMin) return TARGET_SIDE::FRONT;
 
 	// 後ろとみなす内積の上限
