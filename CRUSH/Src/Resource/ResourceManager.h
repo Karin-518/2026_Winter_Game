@@ -56,6 +56,7 @@ public:
 		GAUGE_FRAME,
 		GAUGE_BAR_RED,
 		GAUGE_BAR_GREEN,
+		GAUGE_BAR_YELLOW,
 
 		// エフェクト系
 		EFFECT_HIT_SPARK,

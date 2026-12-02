@@ -35,6 +35,9 @@ struct GaugeBarParam
 
 	// 枠の画像の中で、中身を入れる範囲の高さ
 	int barAreaHeight = 0;
+
+	// 減った分を少し残してから縮めるか
+	bool useTrail = true;
 };
 
 class GaugeBar
@@ -102,6 +105,9 @@ private:
 
 	// 残りバーが縮み始めるまでの残りフレーム
 	int trailWaitFrame_;
+
+	// 残りのバーを使うか
+	bool useTrail_;
 
 	// 高さが0なら、枠の画像の縦横比から決める
 	void CalcHeight(int frameImageWidth, int frameImageHeight);

@@ -122,6 +122,21 @@ void GameScene::LoadEnd(void)
 	playerHpBarParam.barAreaHeight = 25;
 	playerHpBar_.Init(playerHpBarParam);
 
+	// プレイヤーのスタミナバーの設定
+	GaugeBarParam staminaBarParam;
+	staminaBarParam.posX = 20;
+	staminaBarParam.posY = 45;
+	staminaBarParam.width = 240;
+	staminaBarParam.height = 0;
+	staminaBarParam.frameHandle = ResourceManager::GetInstance()->Load(ResourceManager::SRC::GAUGE_FRAME).GetHandleId();
+	staminaBarParam.barHandle = ResourceManager::GetInstance()->Load(ResourceManager::SRC::GAUGE_BAR_YELLOW).GetHandleId();
+	staminaBarParam.barAreaX = 38;
+	staminaBarParam.barAreaY = 14;
+	staminaBarParam.barAreaWidth = 524;
+	staminaBarParam.barAreaHeight = 25;
+	staminaBarParam.useTrail = false;	// スタミナは減った分を残さない
+	playerStaminaBar_.Init(staminaBarParam);
+
 	skyDome_->LoadEnd();
 
 	// ステージの当たり判定ができた後に登録する
@@ -173,6 +188,8 @@ void GameScene::Update(void)
 
 	bossHpBar_.Update(boss_->GetHealth().GetHpGauge().GetRate());
 
+	playerStaminaBar_.Update(player_->GetStaminaGauge().GetRate());
+
 	// カメラの更新
 	camera_->Update();
 
@@ -203,8 +220,9 @@ void GameScene::Draw(void)
 	camera_->DrawDebug();
 
 	playerHpBar_.Draw();
+	playerStaminaBar_.Draw();
 	bossHpBar_.Draw();
-	DrawString(200, 580, "BOSS", 0xffffff);
+	DrawString(250, 570, "BOSS", 0xffffff);
 }
 
 void GameScene::Release(void)

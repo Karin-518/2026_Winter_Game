@@ -41,7 +41,8 @@ GaugeBar::GaugeBar(void)
 	barImageHeight_(0),
 	rate_(0.0f),
 	trailRate_(0.0f),
-	trailWaitFrame_(0)
+	trailWaitFrame_(0),
+	useTrail_(true)
 {
 }
 
@@ -60,6 +61,7 @@ void GaugeBar::Init(const GaugeBarParam& param)
 	rate_ = param.initRate;
 	trailRate_ = param.initRate;
 	trailWaitFrame_ = 0;
+	useTrail_ = param.useTrail;
 
 	// 枠の画像の元の大きさ
 	int frameImageWidth = 0;
@@ -81,6 +83,14 @@ void GaugeBar::Init(const GaugeBarParam& param)
 
 void GaugeBar::Update(float targetRate)
 {
+	// 残りバーを使わないなら、両方すぐ合わせて終わる
+	if (!useTrail_)
+	{
+		rate_ = targetRate;
+		trailRate_ = targetRate;
+		return;
+	}
+
 	// 前のフレームより減っていたら、残りバーはしばらく待たせる
 	if (targetRate < rate_)
 	{

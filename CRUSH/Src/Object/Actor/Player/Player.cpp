@@ -99,6 +99,24 @@ namespace
 
 	// 攻撃の判定リストの中で、剣のカプセルの番号
 	constexpr int SWORD_VOLUME_INDEX = 0;
+
+	// スタミナの最大値
+	constexpr float MAX_STAMINA = 100.0f;
+
+	// 1フレームで回復するスタミナ
+	constexpr float STAMINA_RECOVER_PER_FRAME = 0.5f;
+
+	// スタミナを使ってから、回復が始まるまでの待ちフレーム数
+	constexpr int STAMINA_RECOVER_WAIT_FRAME = 30;
+
+	// 回避で使うスタミナ
+	constexpr float DODGE_STAMINA_COST = 25.0f;
+
+	// ダッシュ中に1フレームで使うスタミナ
+	constexpr float SPRINT_STAMINA_PER_FRAME = 0.4f;
+
+	// 疲れた状態から戻るスタミナの割合
+	constexpr float EXHAUSTED_RECOVER_RATE = 0.25f;
 }
 
 Player::Player(Camera* camera, HitStop* hitStop)
@@ -106,6 +124,8 @@ Player::Player(Camera* camera, HitStop* hitStop)
 	camera_(camera),
 	hitStop_(hitStop),
 	health_(),
+	staminaGauge_(),
+	isExhausted_(false),
 	attackController_(),
 	state_(*this),
 	attackParams_(),
@@ -125,6 +145,9 @@ void Player::Update(void)
 
 	// 無敵の残りを減らす
 	health_.Update();
+
+	// スタミナの更新
+	UpdateStamina();
 
 	// ステートの更新
 	state_.Update();
@@ -171,6 +194,8 @@ void Player::Draw(void)
 	// デバッグ表示
 	DrawFormatString(0, 90, 0xffffff, "HP：%d / %d", health_.GetHp(), health_.GetMaxHp());
 	DrawFormatString(0, 110, 0xffffff, "無敵：%s", health_.IsInvincible() ? "あり" : "なし");
+
+	DrawFormatString(0, 250, 0xffffff, "スタミナ：%.1f / %.1f 疲れ：%d", staminaGauge_.GetValue(), staminaGauge_.GetMax(), isExhausted_);
 
 #endif //_DEBUG
 }
@@ -244,6 +269,11 @@ void Player::EndDamageVignette(void)
 {
 	SceneManager::GetInstance()->GetShader()->
 		SetVignettePower(Shader::DEFAULT_VIGNETTE_POWER);
+}
+
+void Player::ConsumeSprintStamina(void)
+{
+	staminaGauge_.Sub(SPRINT_STAMINA_PER_FRAME);
 }
 
 void Player::InitLoad(void)
@@ -352,6 +382,19 @@ void Player::InitPost(void)
 	health_.Init(MAX_HP);
 	health_.SetOnDead([this]() { OnDead(); });
 
+	// スタミナは満タンから始めて、使うのをやめると少し待ってから回復する
+	GaugeParam staminaParam;
+	staminaParam.initValue = MAX_STAMINA;
+	staminaParam.max = MAX_STAMINA;
+	staminaParam.changePerFrame = STAMINA_RECOVER_PER_FRAME;
+	staminaParam.waitFrameMax = STAMINA_RECOVER_WAIT_FRAME;
+	staminaGauge_.Init(staminaParam);
+
+	// 使い切ったら疲れた状態にする
+	staminaGauge_.SetOnEmpty([this]() { isExhausted_ = true; });
+
+	isExhausted_ = false;
+
 	// 攻撃パラメータの設定
 	InitAttackParam();
 
@@ -363,6 +406,20 @@ void Player::OnDead(void)
 {
 	// 死亡は外部から切り替えを依頼
 	state_.RequestState(PLAYER_STATE::DEAD);
+}
+
+void Player::UpdateStamina(void)
+{
+	// 自動回復
+	staminaGauge_.Update();
+
+	// 疲れていなければ、何もしない
+	if (!isExhausted_) return;
+
+	// ある程度回復したら、疲れた状態から戻る
+	if (staminaGauge_.GetRate() < EXHAUSTED_RECOVER_RATE) return;
+
+	isExhausted_ = false;
 }
 
 void Player::InitAttackParam(void)
@@ -495,6 +552,9 @@ void Player::StartDodge(int invincibleFrame)
 
 	// 前半だけ無敵
 	health_.SetInvincible(invincibleFrame);
+
+	// 回避でスタミナを使う
+	staminaGauge_.Sub(DODGE_STAMINA_COST);
 }
 
 const Hurtbox* Player::GetHurtbox(void) const

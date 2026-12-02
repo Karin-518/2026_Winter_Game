@@ -29,8 +29,9 @@ PLAYER_STATE PlayerMoveState::Update(Player& owner)
 		return PLAYER_STATE::ATTACK;
 	}
 
-	// 回避入力があれば、回避ステートに切り替え
-	if (InputManager::GetInstance()->IsActionDown(INPUT_INFO::ACTION::DODGE))
+	// 回避入力があり、スタミナを使える状態なら、回避ステートに切り替え
+	if (InputManager::GetInstance()->IsActionDown(INPUT_INFO::ACTION::DODGE)
+		&& owner.CanUseStamina())
 	{
 		return PLAYER_STATE::DODGE;
 	}
@@ -49,10 +50,12 @@ PLAYER_STATE PlayerMoveState::Update(Player& owner)
 	float pow = RUN_POW;
 
 	// ダッシュ入力があれば、移動速度を上げる
-	if (InputManager::GetInstance()->IsAction(INPUT_INFO::ACTION::SPRINT))
+	if (InputManager::GetInstance()->IsAction(INPUT_INFO::ACTION::SPRINT)
+		&& owner.CanUseStamina())
 	{
 		anim = Player::ANIM_TYPE::SPRINT;
 		pow = SPRINT_POW;
+		owner.ConsumeSprintStamina();
 	}
 
 	// アニメーションの再生と移動

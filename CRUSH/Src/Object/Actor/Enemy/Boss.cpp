@@ -60,8 +60,8 @@ namespace
 
 	constexpr BossPartParam PART_PARAMS[] =
 	{
-		{ BOSS_PART::HEAD, "Tongue_3", "Neck_3", 80.0f, 1.0f },
-		{ BOSS_PART::BODY, "Chest", "Tail_01", 110.0f, 1.0f },
+		{ BOSS_PART::HEAD, "Tongue_3", "Neck_3", 90.0f, 1.0f },
+		{ BOSS_PART::BODY, "Chest", "Tail_01", 120.0f, 1.0f },
 		{ BOSS_PART::LEFT_THIGH, "Leg_L", "Knee_L", 50.0f, 1.0f },
 		{ BOSS_PART::RIGHT_THIGH, "Leg_R", "Knee_R", 50.0f, 1.0f },
 		{ BOSS_PART::TAIL, "Hip", "Tail_09", 40.0f, 1.0f },
@@ -70,7 +70,6 @@ namespace
 	// 押し出し用のカプセル
 	constexpr PushboxParam PUSHBOX_PARAMS[] =
 	{
-		{ "Tongue_3", "Neck_3", 80.0f },	// 頭
 		{ "Chest", "Tail_01", 110.0f },		// 胴
 		{ "Leg_L", "Knee_L", 50.0f },		// 左脚
 		{ "Leg_R", "Knee_R", 50.0f },		// 右脚
@@ -524,7 +523,7 @@ void Boss::InitAttackParam(void)
 	headVolume.endFrameName = "Tongue_3";
 	headVolume.radius = 80.0f;
 	headVolume.activeStart = 40.0f;
-	headVolume.activeEnd = 45.0f;
+	headVolume.activeEnd = 43.0f;
 	bite.hitVolumes.push_back(headVolume);
 
 	// 溜めと隙

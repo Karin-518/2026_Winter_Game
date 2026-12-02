@@ -55,6 +55,9 @@ private:
 	// プレイヤーのHPバー
 	GaugeBar playerHpBar_;
 
+	// プレイヤーのスタミナバー
+	GaugeBar playerStaminaBar_;
+
 	// ボスのHPバー
 	GaugeBar bossHpBar_;
 

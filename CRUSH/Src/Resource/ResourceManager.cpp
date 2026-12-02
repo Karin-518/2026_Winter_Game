@@ -75,6 +75,7 @@ void ResourceManager::Init(void)
 	Register(SRC::GAUGE_FRAME, Resource::TYPE::IMG, Application::PATH_IMAGE + "GameScene/Gauge/frame.png");
 	Register(SRC::GAUGE_BAR_RED, Resource::TYPE::IMG, Application::PATH_IMAGE + "GameScene/Gauge/redBar.png");
 	Register(SRC::GAUGE_BAR_GREEN, Resource::TYPE::IMG, Application::PATH_IMAGE + "GameScene/Gauge/greenBar.png");
+	Register(SRC::GAUGE_BAR_YELLOW, Resource::TYPE::IMG, Application::PATH_IMAGE + "GameScene/Gauge/yellowBar.png");
 
 	// エフェクト
 	Register(SRC::EFFECT_HIT_SPARK, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "HitSpark.efkefc");

@@ -18,8 +18,9 @@ PLAYER_STATE PlayerIdleState::Update(Player& owner)
 		return PLAYER_STATE::ATTACK;
 	}
 
-	// 回避入力があれば、回避ステートに切り替え
-	if (InputManager::GetInstance()->IsActionDown(INPUT_INFO::ACTION::DODGE))
+	// 回避入力があり、スタミナを使える状態なら、回避ステートに切り替え
+	if (InputManager::GetInstance()->IsActionDown(INPUT_INFO::ACTION::DODGE) &&
+		owner.CanUseStamina())
 	{
 		return PLAYER_STATE::DODGE;
 	}

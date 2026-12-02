@@ -4,6 +4,7 @@
 #include "../../Common/Health/Health.h"
 #include "../../Common/Attack/AttackController.h"
 #include "../../Common/Attack/AttackParam.h"
+#include "../../Common/Gauge/Gauge.h"
 #include "../ActorBase.h"
 #include "State/PlayerState.h"
 #include "PlayerAttackType.h"
@@ -103,6 +104,15 @@ public:
 	// 被弾のビネットを通常に戻す
 	void EndDamageVignette(void);
 
+	// スタミナの取得
+	const Gauge& GetStaminaGauge(void) const { return staminaGauge_; }
+
+	// スタミナを使う行動ができるか
+	bool CanUseStamina(void) const { return !isExhausted_; }
+
+	// ダッシュ中のスタミナを減らす
+	void ConsumeSprintStamina(void);
+
 protected:
 
 	// リソースロード
@@ -131,6 +141,12 @@ private:
 	// ヘルス
 	Health health_;
 
+	// スタミナ
+	Gauge staminaGauge_;
+
+	// スタミナを使い切って、疲れているか
+	bool isExhausted_;
+
 	// 攻撃の判定
 	AttackController attackController_;
 
@@ -154,6 +170,9 @@ private:
 
 	// HPが0になったときに呼ぶ
 	void OnDead(void);
+
+	// スタミナの更新
+	void UpdateStamina(void);
 
 	// 攻撃データの初期化
 	void InitAttackParam(void);
