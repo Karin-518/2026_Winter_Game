@@ -1,9 +1,9 @@
-#pragma once
+ï»¿#pragma once
 #include <unordered_map>
 
 #include "SoundInfo.h"
 
-// ƒV[ƒ“•ÊƒTƒEƒ“ƒhƒe[ƒuƒ‹‚ğéŒ¾‚µ‚Ä‚¨‚­
+// ã‚·ãƒ¼ãƒ³åˆ¥ã‚µã‚¦ãƒ³ãƒ‰ãƒ†ãƒ¼ãƒ–ãƒ«ã‚’å®£è¨€ã—ã¦ãŠã
 namespace SoundTable_System
 {
 	extern const std::unordered_map<SOUND_ID, SoundData> Table;

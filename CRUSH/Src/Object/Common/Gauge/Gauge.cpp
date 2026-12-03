@@ -1,4 +1,4 @@
-#include "Gauge.h"
+ï»¿#include "Gauge.h"
 
 Gauge::Gauge(void)
 	:
@@ -21,20 +21,20 @@ void Gauge::Init(const GaugeParam& param)
 	waitFrameMax_ = param.waitFrameMax;
 	waitFrame_ = 0;
 
-	// ‰Šú‰»‚Å‚Í’Ê’m‚µ‚È‚¢‚ÅAChangeValue‚ğ’Ê‚³‚¸‚É“ü‚ê‚é
+	// åˆæœŸåŒ–ã§ã¯é€šçŸ¥ã—ãªã„ã§ã€ChangeValueã‚’é€šã•ãšã«å…¥ã‚Œã‚‹
 	value_ = ClampValue(param.initValue);
 }
 
 void Gauge::Update(void)
 {
-	// ‘Ò‚¿ŠÔ’†‚Í‘Œ¸‚µ‚È‚¢
+	// å¾…ã¡æ™‚é–“ä¸­ã¯å¢—æ¸›ã—ãªã„
 	if (waitFrame_ > 0)
 	{
 		waitFrame_--;
 		return;
 	}
 
-	// ‘Œ¸‚µ‚È‚¢İ’è‚È‚ç‰½‚à‚µ‚È‚¢
+	// å¢—æ¸›ã—ãªã„è¨­å®šãªã‚‰ä½•ã‚‚ã—ãªã„
 	if (changePerFrame_ == 0.0f) return;
 
 	ChangeValue(value_ + changePerFrame_);
@@ -44,7 +44,7 @@ void Gauge::Add(float amount)
 {
 	ChangeValue(value_ + amount);
 
-	// ’l‚ª•Ï‚í‚Á‚½‚Ì‚ÅA‘Œ¸‚ğ‚µ‚Î‚ç‚­~‚ß‚é
+	// å€¤ãŒå¤‰ã‚ã£ãŸã®ã§ã€å¢—æ¸›ã‚’ã—ã°ã‚‰ãæ­¢ã‚ã‚‹
 	waitFrame_ = waitFrameMax_;
 }
 
@@ -52,7 +52,7 @@ void Gauge::Sub(float amount)
 {
 	ChangeValue(value_ - amount);
 
-	// ’l‚ª•Ï‚í‚Á‚½‚Ì‚ÅA‘Œ¸‚ğ‚µ‚Î‚ç‚­~‚ß‚é
+	// å€¤ãŒå¤‰ã‚ã£ãŸã®ã§ã€å¢—æ¸›ã‚’ã—ã°ã‚‰ãæ­¢ã‚ã‚‹
 	waitFrame_ = waitFrameMax_;
 }
 
@@ -60,7 +60,7 @@ void Gauge::SetMax(float max)
 {
 	max_ = max;
 
-	// Å‘å’l‚ª‰º‚ª‚Á‚½‚Æ‚«‚ÉA¡‚Ì’l‚ª‚Í‚İo‚³‚È‚¢‚æ‚¤‚É‚·‚é
+	// æœ€å¤§å€¤ãŒä¸‹ãŒã£ãŸã¨ãã«ã€ä»Šã®å€¤ãŒã¯ã¿å‡ºã•ãªã„ã‚ˆã†ã«ã™ã‚‹
 	ChangeValue(value_);
 }
 
@@ -71,7 +71,7 @@ void Gauge::SetChangePerFrame(float changePerFrame)
 
 float Gauge::GetRate(void) const
 {
-	// Å‘å’l‚ª0ˆÈ‰º‚¾‚ÆŠ„‚èZ‚Å‚«‚È‚¢‚Ì‚ÅA‹ó‚Æ‚µ‚Äˆµ‚¤
+	// æœ€å¤§å€¤ãŒ0ä»¥ä¸‹ã ã¨å‰²ã‚Šç®—ã§ããªã„ã®ã§ã€ç©ºã¨ã—ã¦æ‰±ã†
 	if (max_ <= 0.0f) return 0.0f;
 
 	return value_ / max_;
@@ -79,7 +79,7 @@ float Gauge::GetRate(void) const
 
 void Gauge::ChangeValue(float newValue)
 {
-	// •Ï‚¦‚é‘O‚Ìó‘Ô‚ğŠo‚¦‚Ä‚¨‚­
+	// å¤‰ãˆã‚‹å‰ã®çŠ¶æ…‹ã‚’è¦šãˆã¦ãŠã
 	bool wasFull = IsFull();
 	bool wasEmpty = IsEmpty();
 

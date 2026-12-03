@@ -1,19 +1,19 @@
-#pragma once
+﻿#pragma once
 #include <functional>
 
-// �Q�[�W�̐ݒ�
+// ゲージの設定
 struct GaugeParam
 {
-	// �����l
+	// 初期値
 	float initValue = 0.0f;
 
-	// �ő�l
+	// 最大値
 	float max = 100.0f;
 
-	// 1�t���[���ő��������
+	// 1フレームで増減する量
 	float changePerFrame = 0.0f;
 
-	// �l���ς���Ă��瑝�����n�܂�܂ł̊X�t���[����
+	// 値が変わってから増減が始まるまでの街フレーム数
 	int waitFrameMax = 0;
 };
 
@@ -21,80 +21,80 @@ class Gauge
 {
 public:
 
-	// �R���X�g���N�^
+	// コンストラクタ
 	Gauge(void);
 
-	// �f�X�g���N�^
+	// デストラクタ
 	~Gauge(void);
 
-	// ������
+	// 初期化
 	void Init(const GaugeParam& param);
 
-	// �X�V
+	// 更新
 	void Update(void);
 
-	// �l�𑝂₷
+	// 値を増やす
 	void Add(float amount);
 
-	// �l�����炷
+	// 値を減らす
 	void Sub(float amount);
 
-	// �ő�l��ς���
+	// 最大値を変える
 	void SetMax(float max);
 
-	// 1�t���[���ő�������ʂ�ς���
+	// 1フレームで増減する量を変える
 	void SetChangePerFrame(float changePerFrame);
 
-	// ���̒l�̎擾
+	// 今の値の取得
 	float GetValue(void) const { return value_; }
 
-	// �ő�l�̎擾
+	// 最大値の取得
 	float GetMax(void) const { return max_; }
 
-	// ���̒l�̊����i0.0�`1.0�j�̎擾
+	// 今の値の割合（0.0～1.0）の取得
 	float GetRate(void) const;
 
-	// ���^����
+	// 満タンか
 	bool IsFull(void) const { return value_ >= max_; }
 
-	// ��
+	// 空か
 	bool IsEmpty(void) const { return value_ <= 0.0f; }
 
-	// ���^���ɂȂ����Ƃ��̒ʒm���o�^
+	// 満タンになったときの通知先を登録
 	void SetOnFull(std::function<void(void)> func) { onFull_ = func; }
 
-	// ��ɂȂ����Ƃ��̒ʒm���o�^
+	// 空になったときの通知先を登録
 	void SetOnEmpty(std::function<void(void)> func) { onEmpty_ = func; }
 
 private:
 
-	// ���̒l
+	// 今の値
 	float value_;
 
-	// �ő�l
+	// 最大値
 	float max_;
 
-	// 1�t���[���ő��������
+	// 1フレームで増減する量
 	float changePerFrame_;
 
-	// �l���ς���Ă���ω����n�܂�܂ł̑҂��t���[��
+	// 値が変わってから変化が始まるまでの待ちフレーム
 	int waitFrame_;
 
-	// �҂����Ԃ̍ő�t���[��
+	// 待ち時間の最大フレーム
 	int waitFrameMax_;
 
-	// ���^���ɂȂ����Ƃ��̒ʒm��
+	// 満タンになったときの通知先
 	std::function<void(void)> onFull_;
 
-	// ��ɂȂ����Ƃ��̒ʒm��
+	// 空になったときの通知先
 	std::function<void(void)> onEmpty_;
 
-		// �l��ς��鋤�ʏ����i�͈͂Ɏ��߂āA���^���E��ɂȂ����u�Ԃ����ʒm����j
+		// 値を変える共通処理（範囲に収めて、満タン・空になった瞬間だけ通知する）
 	void ChangeValue(float newValue);
 
-	// 0�`�ő�l�͈̔͂Ɏ��߂��l��Ԃ�
+	// 0～最大値の範囲に収めた値を返す
 	float ClampValue(float value) const;
 
-	// �o�^����Ă���ΌĂ�
+	// 登録されていれば呼ぶ
 	void Notify(const std::function<void(void)>& func) const;
 };

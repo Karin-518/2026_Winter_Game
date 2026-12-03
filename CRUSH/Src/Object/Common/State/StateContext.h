@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include <map>
 #include <memory>
 #include <utility>
@@ -11,47 +11,47 @@ class StateContext
 {
 public:
 
-	// ƒXƒe[ƒg‚ÌŒ^
+	// ã‚¹ãƒ†ãƒ¼ãƒˆã®å‹
 	using State = StateBase<TOwner, TStateId>;
 
-	// ‚¿å‚ğó‚¯æ‚é
+	// æŒã¡ä¸»ã‚’å—ã‘å–ã‚‹
 	explicit StateContext(TOwner& owner) : owner_(owner) {}
 
 	/// <summary>
-	/// ƒXƒe[ƒg‚ğ“o˜^
+	/// ã‚¹ãƒ†ãƒ¼ãƒˆã‚’ç™»éŒ²
 	/// </summary>
-	/// <param name="id">ƒXƒe[ƒgID</param>
-	/// <param name="state">À‘Ì</param>
+	/// <param name="id">ã‚¹ãƒ†ãƒ¼ãƒˆID</param>
+	/// <param name="state">å®Ÿä½“</param>
 	void Register(TStateId id, std::unique_ptr<State>state)
 	{ 
 		states_[id] = std::move(state);
 	}
 
 	/// <summary>
-	/// Å‰‚ÌƒXƒe[ƒg‚ğİ’è
+	/// æœ€åˆã®ã‚¹ãƒ†ãƒ¼ãƒˆã‚’è¨­å®š
 	/// </summary>
-	/// <param name="id">ƒXƒe[ƒgID</param>
+	/// <param name="id">ã‚¹ãƒ†ãƒ¼ãƒˆID</param>
 	void Start(TStateId id)
 	{
 		ChangeState(id);
 	}
 
-	// XV
+	// æ›´æ–°
 	void Update(void)
 	{
 		if (currentState_ == nullptr) return;
 
-		// ¡‚ÌƒXƒe[ƒg‚ğXV‚µ‚ÄAŸ‚ÌƒXƒe[ƒgID‚ğæ“¾
+		// ä»Šã®ã‚¹ãƒ†ãƒ¼ãƒˆã‚’æ›´æ–°ã—ã¦ã€æ¬¡ã®ã‚¹ãƒ†ãƒ¼ãƒˆIDã‚’å–å¾—
 		TStateId nextId = currentState_->Update(owner_);
 
-		// ŠO•”‚©‚çƒŠƒNƒGƒXƒg‚ª‚ ‚ê‚ÎA—Dæ
+		// å¤–éƒ¨ã‹ã‚‰ãƒªã‚¯ã‚¨ã‚¹ãƒˆãŒã‚ã‚Œã°ã€å„ªå…ˆ
 		if (nextId_ != TStateId::NONE)
 		{
 			nextId = nextId_;
 			nextId_ = TStateId::NONE;
 		}
 
-		// ƒXƒe[ƒg‚ÌØ‚è‘Ö‚¦
+		// ã‚¹ãƒ†ãƒ¼ãƒˆã®åˆ‡ã‚Šæ›¿ãˆ
 		if (nextId != TStateId::NONE)
 		{
 			ChangeState(nextId);
@@ -59,56 +59,56 @@ public:
 	}
 
 	/// <summary>
-	/// ŠO•”‚©‚çØ‚è‘Ö‚¦‚ğˆË—Š
+	/// å¤–éƒ¨ã‹ã‚‰åˆ‡ã‚Šæ›¿ãˆã‚’ä¾é ¼
 	/// </summary>
-	/// <param name="id">ƒXƒe[ƒgID</param>
+	/// <param name="id">ã‚¹ãƒ†ãƒ¼ãƒˆID</param>
 	void RequestState(TStateId id)
 	{
 		nextId_ = id;
 	}
 
-	// Œ»İ‚ÌƒXƒe[ƒgID‚ğæ“¾
+	// ç¾åœ¨ã®ã‚¹ãƒ†ãƒ¼ãƒˆIDã‚’å–å¾—
 	TStateId GetStateId(void) const { return currentId_; }
 
 private:
 
 	/// <summary>
-	/// Ø‚è‘Ö‚¦
+	/// åˆ‡ã‚Šæ›¿ãˆ
 	/// </summary>
-	/// <param name="id">ƒXƒe[ƒgID</param>
+	/// <param name="id">ã‚¹ãƒ†ãƒ¼ãƒˆID</param>
 	void ChangeState(TStateId id)
 	{
-		// ID‚ª“o˜^‚³‚ê‚Ä‚¢‚È‚¯‚ê‚ÎA‰½‚à‚µ‚È‚¢
+		// IDãŒç™»éŒ²ã•ã‚Œã¦ã„ãªã‘ã‚Œã°ã€ä½•ã‚‚ã—ãªã„
 		auto it = states_.find(id);
-		// “o˜^‚µ–Y‚ê‚½ƒXƒe[ƒgID‚È‚çAƒfƒoƒbƒO‚É~‚ß‚é 
-		assert(it != states_.end() && "–¢“o˜^‚ÌƒXƒe[ƒgID‚Å‚·");
+		// ç™»éŒ²ã—å¿˜ã‚ŒãŸã‚¹ãƒ†ãƒ¼ãƒˆIDãªã‚‰ã€ãƒ‡ãƒãƒƒã‚°æ™‚ã«æ­¢ã‚ã‚‹ 
+		assert(it != states_.end() && "æœªç™»éŒ²ã®ã‚¹ãƒ†ãƒ¼ãƒˆIDã§ã™");
 
 		if (it == states_.end()) return;
 
-		//Œ»İ‚ÌƒXƒe[ƒg‚©‚ç”²‚¯‚é
+		//ç¾åœ¨ã®ã‚¹ãƒ†ãƒ¼ãƒˆã‹ã‚‰æŠœã‘ã‚‹
 		if (currentState_ != nullptr)
 		{
 			currentState_->Exit(owner_);
 		}
 
-		// Ø‚è‘Ö‚¦‚ÄAV‚µ‚¢ƒXƒe[ƒg‚É“ü‚é
+		// åˆ‡ã‚Šæ›¿ãˆã¦ã€æ–°ã—ã„ã‚¹ãƒ†ãƒ¼ãƒˆã«å…¥ã‚‹
 		currentState_ = it->second.get();
 		currentId_ = id;
 		currentState_->Enter(owner_);
 	}
 
-	// ‚¿å
+	// æŒã¡ä¸»
 	TOwner& owner_;
 
-	// ƒXƒe[ƒg‚Ìƒ}ƒbƒv
+	// ã‚¹ãƒ†ãƒ¼ãƒˆã®ãƒãƒƒãƒ—
 	std::map<TStateId, std::unique_ptr<State>> states_;
 
-	// Œ»İ‚ÌƒXƒe[ƒg
+	// ç¾åœ¨ã®ã‚¹ãƒ†ãƒ¼ãƒˆ
 	State* currentState_ = nullptr;
 
-	// Œ»İ‚ÌƒXƒe[ƒgID
+	// ç¾åœ¨ã®ã‚¹ãƒ†ãƒ¼ãƒˆID
 	TStateId currentId_ = TStateId::NONE;
 
-	// Ÿ‚ÌƒXƒe[ƒgID
+	// æ¬¡ã®ã‚¹ãƒ†ãƒ¼ãƒˆID
 	TStateId nextId_ = TStateId::NONE;
 };

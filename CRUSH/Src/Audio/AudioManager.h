@@ -1,60 +1,60 @@
-#pragma once
+ï»¿#pragma once
 
 #include "SoundTable.h"
 
 class AudioManager
 {
 public:
-	// ƒVƒ“ƒOƒ‹ƒgƒ“i¶¬Eæ“¾Eíœj
+	// ã‚·ãƒ³ã‚°ãƒ«ãƒˆãƒ³ï¼ˆç”Ÿæˆãƒ»å–å¾—ãƒ»å‰Šé™¤ï¼‰
 	static void CreateInstance(void) { if (instance_ == nullptr) { instance_ = new AudioManager(); } }
 	static AudioManager* GetInstance(void) { return instance_; }
 	static void DeleteInstance(void) { if (instance_ != nullptr) { delete instance_; instance_ = nullptr; } }
 
 private:
-	// Ã“IƒCƒ“ƒXƒ^ƒ“ƒX
+	// é™çš„ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
 	static AudioManager* instance_;
 
-	AudioManager(void);		// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	~AudioManager(void);	// ƒfƒXƒgƒ‰ƒNƒ^
+	AudioManager(void);		// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	~AudioManager(void);	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
-	// ƒRƒs[Eƒ€[ƒu‘€ì‚ğ‹Ö~
+	// ã‚³ãƒ”ãƒ¼ãƒ»ãƒ ãƒ¼ãƒ–æ“ä½œã‚’ç¦æ­¢
 	AudioManager(const AudioManager&) = delete;
 	AudioManager& operator=(const AudioManager&) = delete;
 	AudioManager(AudioManager&&) = delete;
 	AudioManager& operator=(AudioManager&&) = delete;
 
 public:
-	// ‰Šú‰»
+	// åˆæœŸåŒ–
 	void Init(void);
 
-	// ƒTƒEƒ“ƒh§Œä
-	// w’è‚µ‚½ƒV[ƒ“‚ÌƒTƒEƒ“ƒhƒe[ƒuƒ‹‚ğ“Ç‚İ‚Ş
+	// ã‚µã‚¦ãƒ³ãƒ‰åˆ¶å¾¡
+	// æŒ‡å®šã—ãŸã‚·ãƒ¼ãƒ³ã®ã‚µã‚¦ãƒ³ãƒ‰ãƒ†ãƒ¼ãƒ–ãƒ«ã‚’èª­ã¿è¾¼ã‚€
 	void LoadSceneSound(LoadScene scene);
 	
-	// w’è‚µ‚½ƒV[ƒ“‚ÌƒTƒEƒ“ƒhƒe[ƒuƒ‹‚ğíœ‚·‚é
+	// æŒ‡å®šã—ãŸã‚·ãƒ¼ãƒ³ã®ã‚µã‚¦ãƒ³ãƒ‰ãƒ†ãƒ¼ãƒ–ãƒ«ã‚’å‰Šé™¤ã™ã‚‹
 	void DeleteSceneSound(LoadScene scene);
 
-	void PlayBGM(SOUND_ID id);		// BGM‚ğÄ¶
-	void StopBGM(void);				// BGM‚ğ~‚ß‚é
-	void PlaySE(SOUND_ID id);		// SE‚ğÄ¶
-	void DeleteAll(void);			// ‘S‚Ä‚ÌƒTƒEƒ“ƒhíœ
+	void PlayBGM(SOUND_ID id);		// BGMã‚’å†ç”Ÿ
+	void StopBGM(void);				// BGMã‚’æ­¢ã‚ã‚‹
+	void PlaySE(SOUND_ID id);		// SEã‚’å†ç”Ÿ
+	void DeleteAll(void);			// å…¨ã¦ã®ã‚µã‚¦ãƒ³ãƒ‰å‰Šé™¤
 
-	// ‰¹—Êİ’è
-	void SetBgmVolume(int volume);		// 0`255
-	void SetSeVolume(int volume);		// 0`255
-	void SetMasterVolume(int volume);	// 0`255
+	// éŸ³é‡è¨­å®š
+	void SetBgmVolume(int volume);		// 0ï½255
+	void SetSeVolume(int volume);		// 0ï½255
+	void SetMasterVolume(int volume);	// 0ï½255
 
 	int GetBgmVolume(int volume) const { return bgmVolume_; }
 	int GetSeVolume(int volume) const { return seVolume_; }
 	int GetMasterVolume(int volume) const { return masterVolume_; }
 
 private:
-	std::unordered_map<SOUND_ID, SoundResource> handles_;	// ƒnƒ“ƒhƒ‹ŠÇ——p
+	std::unordered_map<SOUND_ID, SoundResource> handles_;	// ãƒãƒ³ãƒ‰ãƒ«ç®¡ç†ç”¨
 
-	// Œ»İÄ¶‚³‚ê‚Ä‚¢‚éBGM
+	// ç¾åœ¨å†ç”Ÿã•ã‚Œã¦ã„ã‚‹BGM
 	SOUND_ID currentBgm_;
 
-	int bgmVolume_;		// bgm‰¹—Ê
-	int seVolume_;		// se‰¹—Ê
-	int masterVolume_;	// master‰¹—Ê
+	int bgmVolume_;		// bgméŸ³é‡
+	int seVolume_;		// seéŸ³é‡
+	int masterVolume_;	// masteréŸ³é‡
 };

@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 #include <DxLib.h>
 
 namespace Collision3D
 {
-    // ‹…‘Ì“¯m‚ÌÕ“Ë”»’è
+    // çƒä½“åŒå£«ã®è¡çªåˆ¤å®š
     bool HitSpheres(const VECTOR& a, float ar, const VECTOR& b, float br);
     
-    // ‹…‘Ì‚ÆƒJƒvƒZƒ‹‚ÌÕ“Ë”»’è
+    // çƒä½“ã¨ã‚«ãƒ—ã‚»ãƒ«ã®è¡çªåˆ¤å®š
     bool HitSphereCapsule(
         const VECTOR& sphPos, float sphRadius,
         const VECTOR& capA, const VECTOR& capB, float capRadius);
@@ -14,7 +14,7 @@ namespace Collision3D
 
 namespace Collision2D
 {
-    // ‹éŒ`‚Æ“_‚ÌÕ“Ë”»’è
+    // çŸ©å½¢ã¨ç‚¹ã®è¡çªåˆ¤å®š
     bool HitPointRect(
         int x, int y, const RECT& rect);
 }

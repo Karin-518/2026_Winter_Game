@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 // 被弾した時の反応
 enum class HIT_REACTION

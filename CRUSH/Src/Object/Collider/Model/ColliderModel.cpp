@@ -1,8 +1,8 @@
-#include "ColliderModel.h"
+ï»¿#include "ColliderModel.h"
 
 namespace
 {
-	// ‘SƒtƒŒ[ƒ€‚ğ”»’è‘ÎÛ‚É‚·‚éw’è
+	// å…¨ãƒ•ãƒ¬ãƒ¼ãƒ ã‚’åˆ¤å®šå¯¾è±¡ã«ã™ã‚‹æŒ‡å®š
 	constexpr int ALL_FRAME = -1;
 }
 
@@ -19,6 +19,6 @@ ColliderModel::~ColliderModel(void)
 
 MV1_COLL_RESULT_POLY ColliderModel::GetNearestHitPolyLine(const VECTOR& start, const VECTOR& end) const
 {
-	// ü•ª‚É“–‚½‚Á‚½ƒ|ƒŠƒSƒ“‚Ì‚¤‚¿An“_‚Éˆê”Ô‹ß‚¢‚à‚Ì‚ğ•Ô‚·
+	// ç·šåˆ†ã«å½“ãŸã£ãŸãƒãƒªã‚´ãƒ³ã®ã†ã¡ã€å§‹ç‚¹ã«ä¸€ç•ªè¿‘ã„ã‚‚ã®ã‚’è¿”ã™
 	return MV1CollCheck_Line(modelId_, ALL_FRAME, start, end);
 }

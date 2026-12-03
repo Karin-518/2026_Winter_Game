@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include <vector>
 #include <random>
 #include "BossTypes.h"
@@ -7,51 +7,51 @@ class BossAttackSelector
 {
 public:
 
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	BossAttackSelector(void);
 
-	// ƒfƒXƒgƒ‰ƒNƒ^
+	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	~BossAttackSelector(void);
 
-	// XV
+	// æ›´æ–°
 	void Update(void);
 
-	// ƒfƒoƒbƒO•`‰æ
+	// ãƒ‡ãƒãƒƒã‚°æç”»
 	void DrawDebug(void) const;
 
-	// Œó•â‚Ì“o˜^
+	// å€™è£œã®ç™»éŒ²
 	void AddCandidate(BOSS_ATTACK_ID attackId, float minDistance, float maxDistance, float weight);
 
-	// UŒ‚‚ğ1‚Â‘I‚ñ‚Å•Ô‚·(“Í‚­UŒ‚‚ª‚È‚¯‚ê‚ÎNONE)
+	// æ”»æ’ƒã‚’1ã¤é¸ã‚“ã§è¿”ã™(å±Šãæ”»æ’ƒãŒãªã‘ã‚Œã°NONE)
 	BOSS_ATTACK_ID Select(float distance);
 
 private:
 
-	// Œó•â‚Ì\‘¢‘Ì
+	// å€™è£œã®æ§‹é€ ä½“
 	struct AttackCandidate
 	{
-		BOSS_ATTACK_ID attackId;	// UŒ‚‚Ìí—Ş
-		float minDistance;			// UŒ‚‚ğo‚¹‚é‹——£‚ÌÅ¬’l
-		float maxDistance;			// UŒ‚‚ğo‚¹‚é‹——£‚ÌÅ‘å’l
-		float defaultWeight;		// Šî–{‚Ìd‚İ
-		float currentWeight;		// ¡‚Ìd‚İ
+		BOSS_ATTACK_ID attackId;	// æ”»æ’ƒã®ç¨®é¡
+		float minDistance;			// æ”»æ’ƒã‚’å‡ºã›ã‚‹è·é›¢ã®æœ€å°å€¤
+		float maxDistance;			// æ”»æ’ƒã‚’å‡ºã›ã‚‹è·é›¢ã®æœ€å¤§å€¤
+		float defaultWeight;		// åŸºæœ¬ã®é‡ã¿
+		float currentWeight;		// ä»Šã®é‡ã¿
 	};
 
-	// Œó•â‚Ìˆê——
+	// å€™è£œã®ä¸€è¦§
 	std::vector<AttackCandidate> candidates_;
 
-	// —”‚Ì¶¬Ší
+	// ä¹±æ•°ã®ç”Ÿæˆå™¨
 	std::mt19937 randomEngine_;
 
-	// ¡‘I‚Î‚ê‚Ä‚¢‚éUŒ‚‚Ìí—Ş
+	// ä»Šé¸ã°ã‚Œã¦ã„ã‚‹æ”»æ’ƒã®ç¨®é¡
 	BOSS_ATTACK_ID currentAttackId_;
 
-	// ‹——£‚ÌğŒ‚ğ–‚½‚·Œó•â‚ğW‚ß‚é
+	// è·é›¢ã®æ¡ä»¶ã‚’æº€ãŸã™å€™è£œã‚’é›†ã‚ã‚‹
 	std::vector<AttackCandidate> CollectReachableCandidates(float distance) const;
 
-	// W‚ß‚½Œó•â‚Ì’†‚©‚çd‚İ‚Å1‚Â‘I‚Ô
+	// é›†ã‚ãŸå€™è£œã®ä¸­ã‹ã‚‰é‡ã¿ã§1ã¤é¸ã¶
 	BOSS_ATTACK_ID PickByWeight(const std::vector<AttackCandidate>& candidates);
 
-	// ‘I‚ñ‚¾UŒ‚‚Ìd‚İ‚ğ‰º‚°‚é
+	// é¸ã‚“ã æ”»æ’ƒã®é‡ã¿ã‚’ä¸‹ã’ã‚‹
 	void LowerWeight(BOSS_ATTACK_ID attackId);
 };

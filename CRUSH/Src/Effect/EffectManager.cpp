@@ -1,4 +1,4 @@
-#include <algorithm>
+﻿#include <algorithm>
 #include <EffekseerForDXLib.h>
 #include "../Resource/ResourceManager.h"
 #include "EffectTable.h"

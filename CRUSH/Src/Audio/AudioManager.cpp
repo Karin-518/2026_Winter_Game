@@ -1,4 +1,4 @@
-#include "AudioManager.h"
+ï»¿#include "AudioManager.h"
 
 #include <DxLib.h>
 #include <algorithm>
@@ -16,26 +16,26 @@ AudioManager::AudioManager(void)
 
 AudioManager::~AudioManager(void)
 {
-	// ”O‚Ì‚½‚ßíœŠÖ”
+	// å¿µã®ãŸã‚å‰Šé™¤é–¢æ•°
 	DeleteAll();
 }
 
 void AudioManager::Init(void)
 {
-	// Œ»İÄ¶‚³‚ê‚Ä‚¢‚éBGM
+	// ç¾åœ¨å†ç”Ÿã•ã‚Œã¦ã„ã‚‹BGM
 	currentBgm_ = SOUND_ID::NON;
 
-	bgmVolume_ = 255;		// bgm‰¹—Ê
-	seVolume_ = 255;		// se‰¹—Ê
-	masterVolume_ = 255;	// master‰¹—Ê
+	bgmVolume_ = 255;		// bgméŸ³é‡
+	seVolume_ = 255;		// seéŸ³é‡
+	masterVolume_ = 255;	// masteréŸ³é‡
 }
 
 void AudioManager::LoadSceneSound(LoadScene scene)
 {
-	// ‹ó‚Ìƒe[ƒuƒ‹‚ğ—pˆÓ
+	// ç©ºã®ãƒ†ãƒ¼ãƒ–ãƒ«ã‚’ç”¨æ„
 	const std::unordered_map<SOUND_ID, SoundData>* table = nullptr;
 
-	// ƒV[ƒ“‚Å“Ç‚İ‚İ‚½‚¢ƒe[ƒuƒ‹‚ğØ‚è‘Ö‚¦‚é
+	// ã‚·ãƒ¼ãƒ³ã§èª­ã¿è¾¼ã¿ãŸã„ãƒ†ãƒ¼ãƒ–ãƒ«ã‚’åˆ‡ã‚Šæ›¿ãˆã‚‹
 	switch (scene)
 	{
 	case LoadScene::SYSTEM: table = &SoundTable_System::Table; break;
@@ -43,13 +43,13 @@ void AudioManager::LoadSceneSound(LoadScene scene)
 	case LoadScene::GAME:  table = &SoundTable_Game::Table; break;
 	}
 
-	// ‘¶İ‚µ‚È‚¢ƒe[ƒuƒ‹‚ğ‘I‚ñ‚Å‚¢‚½‚çˆ—‚µ‚È‚¢
+	// å­˜åœ¨ã—ãªã„ãƒ†ãƒ¼ãƒ–ãƒ«ã‚’é¸ã‚“ã§ã„ãŸã‚‰å‡¦ç†ã—ãªã„
 	if (!table) return;
 
-	// w’è‚µ‚½ƒe[ƒuƒ‹‚ÌƒTƒEƒ“ƒh‚ğ‘S‚Ä“Ç‚İ‚Ş
+	// æŒ‡å®šã—ãŸãƒ†ãƒ¼ãƒ–ãƒ«ã®ã‚µã‚¦ãƒ³ãƒ‰ã‚’å…¨ã¦èª­ã¿è¾¼ã‚€
 	for (auto& [id, data] : *table) 
 	{
-		// Šù‚É“Ç‚İ‚Ü‚ê‚Ä‚¢‚½‚çíœ
+		// æ—¢ã«èª­ã¿è¾¼ã¾ã‚Œã¦ã„ãŸã‚‰å‰Šé™¤
 		auto it = handles_.find(id);
 		if (it != handles_.end())
 		{
@@ -57,25 +57,25 @@ void AudioManager::LoadSceneSound(LoadScene scene)
 			handles_.erase(it);
 		}
 
-		// ƒTƒEƒ“ƒh‚ğ“Ç‚İ‚Ş
+		// ã‚µã‚¦ãƒ³ãƒ‰ã‚’èª­ã¿è¾¼ã‚€
 		SoundResource res;
 
-		// ƒTƒEƒ“ƒh‚ğ“Ç‚İ‚Ş
+		// ã‚µã‚¦ãƒ³ãƒ‰ã‚’èª­ã¿è¾¼ã‚€
 		res.handle = LoadSoundMem(data.path.c_str());
 
 		res.volume = data.volume;
 
-		// ƒTƒEƒ“ƒh‚ğ“Ç‚İ‚Ş
+		// ã‚µã‚¦ãƒ³ãƒ‰ã‚’èª­ã¿è¾¼ã‚€
 		handles_[id] = res;
 	}
 }
 
 void AudioManager::DeleteSceneSound(LoadScene scene)
 {
-	// ‹ó‚Ìƒe[ƒuƒ‹‚ğ—pˆÓ
+	// ç©ºã®ãƒ†ãƒ¼ãƒ–ãƒ«ã‚’ç”¨æ„
 	const std::unordered_map<SOUND_ID, SoundData>* table = nullptr;
 
-	// ƒV[ƒ“‚Åíœ‚µ‚½‚¢ƒe[ƒuƒ‹‚ğØ‚è‘Ö‚¦‚é
+	// ã‚·ãƒ¼ãƒ³ã§å‰Šé™¤ã—ãŸã„ãƒ†ãƒ¼ãƒ–ãƒ«ã‚’åˆ‡ã‚Šæ›¿ãˆã‚‹
 	switch (scene)
 	{
 	case LoadScene::SYSTEM: table = &SoundTable_System::Table; break;
@@ -83,21 +83,21 @@ void AudioManager::DeleteSceneSound(LoadScene scene)
 	case LoadScene::GAME:  table = &SoundTable_Game::Table; break;
 	}
 
-	// ‘¶İ‚µ‚È‚¢ƒe[ƒuƒ‹‚ğ‘I‚ñ‚Å‚¢‚½‚çˆ—‚µ‚È‚¢
+	// å­˜åœ¨ã—ãªã„ãƒ†ãƒ¼ãƒ–ãƒ«ã‚’é¸ã‚“ã§ã„ãŸã‚‰å‡¦ç†ã—ãªã„
 	if (!table) return;
 
-	// w’è‚µ‚½ƒe[ƒuƒ‹‚ÌƒTƒEƒ“ƒh‚ğíœ‚·‚é
+	// æŒ‡å®šã—ãŸãƒ†ãƒ¼ãƒ–ãƒ«ã®ã‚µã‚¦ãƒ³ãƒ‰ã‚’å‰Šé™¤ã™ã‚‹
 	for (auto& [id, _] : *table)
 	{
-		// ID‚©‚çƒTƒEƒ“ƒhƒnƒ“ƒhƒ‹‚ğ’Šo
+		// IDã‹ã‚‰ã‚µã‚¦ãƒ³ãƒ‰ãƒãƒ³ãƒ‰ãƒ«ã‚’æŠ½å‡º
 		auto it = handles_.find(id);
 
-		// ƒTƒEƒ“ƒh‚ª“Ç‚İ‚Ü‚ê‚Ä‚¢‚é‚©H
+		// ã‚µã‚¦ãƒ³ãƒ‰ãŒèª­ã¿è¾¼ã¾ã‚Œã¦ã„ã‚‹ã‹ï¼Ÿ
 		if (it != handles_.end())
 		{
-			// íœ‚·‚é
+			// å‰Šé™¤ã™ã‚‹
 			DeleteSoundMem(it->second.handle);
-			// ”z—ñ‚©‚ç‚àíœ
+			// é…åˆ—ã‹ã‚‰ã‚‚å‰Šé™¤
 			handles_.erase(it);
 		}
 	}
@@ -105,115 +105,115 @@ void AudioManager::DeleteSceneSound(LoadScene scene)
 
 void AudioManager::PlayBGM(SOUND_ID id)
 {
-	// ID‚©‚çƒTƒEƒ“ƒhƒnƒ“ƒhƒ‹‚ğ’Šo
+	// IDã‹ã‚‰ã‚µã‚¦ãƒ³ãƒ‰ãƒãƒ³ãƒ‰ãƒ«ã‚’æŠ½å‡º
 	auto it = handles_.find(id);
 
-	// ƒTƒEƒ“ƒh‚ª“Ç‚İ‚Ü‚ê‚Ä‚¢‚é‚©H
+	// ã‚µã‚¦ãƒ³ãƒ‰ãŒèª­ã¿è¾¼ã¾ã‚Œã¦ã„ã‚‹ã‹ï¼Ÿ
 	if (it == handles_.end())
-		// “Ç‚İ‚Ü‚ê‚Ä‚¢‚È‚¢‚Ì‚ÅI—¹
+		// èª­ã¿è¾¼ã¾ã‚Œã¦ã„ãªã„ã®ã§çµ‚äº†
 		return;
 
-	// Œ»İ‚ÌBGM‚ª“¯‚¶‚È‚çƒXƒLƒbƒv
+	// ç¾åœ¨ã®BGMãŒåŒã˜ãªã‚‰ã‚¹ã‚­ãƒƒãƒ—
 	if (currentBgm_ == id && CheckSoundMem(it->second.handle))
 		return;
 
-	// •Ê‚ÌBGM‚ªÄ¶’†‚È‚ç’â~
+	// åˆ¥ã®BGMãŒå†ç”Ÿä¸­ãªã‚‰åœæ­¢
 	if (currentBgm_ != SOUND_ID::NON)
 		StopBGM();
 
-	// BGM‚ğXV
+	// BGMã‚’æ›´æ–°
 	currentBgm_ = id;
 
-	// À‰¹—Ê‚ğŒvZ
+	// å®ŸéŸ³é‡ã‚’è¨ˆç®—
 	auto& sound = it->second;
 	int volume = static_cast<int>(sound.volume * (bgmVolume_ / 255.0f) * (masterVolume_ / 255.0f));
 
-	// ‰¹—Ê‚ğ•ÏX
+	// éŸ³é‡ã‚’å¤‰æ›´
 	ChangeVolumeSoundMem(volume, sound.handle);
 
-	// BGM‚È‚Ì‚Åƒ‹[ƒvÄ¶
+	// BGMãªã®ã§ãƒ«ãƒ¼ãƒ—å†ç”Ÿ
 	PlaySoundMem(sound.handle, DX_PLAYTYPE_LOOP, true);
 }
 
 void AudioManager::StopBGM()
 {
-	// ‰½‚àÄ¶‚³‚ê‚Ä‚¢‚È‚¢‚È‚ç‰½‚à‚µ‚È‚¢
+	// ä½•ã‚‚å†ç”Ÿã•ã‚Œã¦ã„ãªã„ãªã‚‰ä½•ã‚‚ã—ãªã„
 	if (currentBgm_ == SOUND_ID::NON)
 		return;
 
-	// ID‚©‚çƒTƒEƒ“ƒhƒnƒ“ƒhƒ‹‚ğ’Šo
+	// IDã‹ã‚‰ã‚µã‚¦ãƒ³ãƒ‰ãƒãƒ³ãƒ‰ãƒ«ã‚’æŠ½å‡º
 	auto it = handles_.find(currentBgm_);
 
-	// ƒTƒEƒ“ƒh‚ª“Ç‚İ‚Ü‚ê‚Ä‚¢‚é‚©H
+	// ã‚µã‚¦ãƒ³ãƒ‰ãŒèª­ã¿è¾¼ã¾ã‚Œã¦ã„ã‚‹ã‹ï¼Ÿ
 	if (it != handles_.end())
-		// “Ç‚İ‚Ü‚ê‚Ä‚¢‚é‚Ì‚ÅƒTƒEƒ“ƒh‚ğ~‚ß‚é
+		// èª­ã¿è¾¼ã¾ã‚Œã¦ã„ã‚‹ã®ã§ã‚µã‚¦ãƒ³ãƒ‰ã‚’æ­¢ã‚ã‚‹
 		StopSoundMem(it->second.handle);
 
-	// Œ»İ‚ÌBGM‚ğÄ¶‚µ‚Ä‚¢‚È‚¢ó‘Ô‚ÉXV
+	// ç¾åœ¨ã®BGMã‚’å†ç”Ÿã—ã¦ã„ãªã„çŠ¶æ…‹ã«æ›´æ–°
 	currentBgm_ = SOUND_ID::NON;
 }
 
 void AudioManager::PlaySE(SOUND_ID id)
 {
-	// ID‚©‚çƒTƒEƒ“ƒhƒnƒ“ƒhƒ‹‚ğ’Šo
+	// IDã‹ã‚‰ã‚µã‚¦ãƒ³ãƒ‰ãƒãƒ³ãƒ‰ãƒ«ã‚’æŠ½å‡º
 	auto it = handles_.find(id);
 
-	// ƒTƒEƒ“ƒh‚ª“Ç‚İ‚Ü‚ê‚Ä‚¢‚é‚©H
+	// ã‚µã‚¦ãƒ³ãƒ‰ãŒèª­ã¿è¾¼ã¾ã‚Œã¦ã„ã‚‹ã‹ï¼Ÿ
 	if (it == handles_.end())
-		// “Ç‚İ‚Ü‚ê‚Ä‚¢‚È‚¢‚Ì‚ÅI—¹
+		// èª­ã¿è¾¼ã¾ã‚Œã¦ã„ãªã„ã®ã§çµ‚äº†
 		return;
 
-	// À‰¹—Ê‚ğŒvZ
+	// å®ŸéŸ³é‡ã‚’è¨ˆç®—
 	auto sound = it->second;
 	int volume = static_cast<int>(sound.volume * (seVolume_ / 255.0f) * (masterVolume_ / 255.0f));
 
-	// ‰¹—Ê‚ğ•ÏX
+	// éŸ³é‡ã‚’å¤‰æ›´
 	ChangeVolumeSoundMem(volume, sound.handle);
 
-	// SE‚Í•¡”“¯Ä¶‚ğ‹–‰Â
+	// SEã¯è¤‡æ•°åŒæ™‚å†ç”Ÿã‚’è¨±å¯
 	PlaySoundMem(sound.handle, DX_PLAYTYPE_BACK, true);
 }
 
 void AudioManager::DeleteAll(void)
 {
-	// ƒTƒEƒ“ƒh‚ª1‚Â‚à“Ç‚İ‚Ü‚ê‚Ä‚È‚¢‚È‚çˆ—‚µ‚È‚¢
+	// ã‚µã‚¦ãƒ³ãƒ‰ãŒ1ã¤ã‚‚èª­ã¿è¾¼ã¾ã‚Œã¦ãªã„ãªã‚‰å‡¦ç†ã—ãªã„
 	if (handles_.empty()) 
 		return;
 
-	// ‘S‚Ä‚ÌƒTƒEƒ“ƒh‚ğŒŸõ
+	// å…¨ã¦ã®ã‚µã‚¦ãƒ³ãƒ‰ã‚’æ¤œç´¢
 	for (auto& [id, data] : handles_)
 	{
-		// ƒGƒ‰[ƒTƒEƒ“ƒh‚©‚ğƒ`ƒFƒbƒN
+		// ã‚¨ãƒ©ãƒ¼ã‚µã‚¦ãƒ³ãƒ‰ã‹ã‚’ãƒã‚§ãƒƒã‚¯
 		if (CheckSoundMem(data.handle) != -1)
 		{
-			// íœ‚·‚é
+			// å‰Šé™¤ã™ã‚‹
 			DeleteSoundMem(data.handle);
 		}
 	}
 
-	// ”z—ñ‚ğƒNƒŠƒA
+	// é…åˆ—ã‚’ã‚¯ãƒªã‚¢
 	handles_.clear();
 }
 
 void AudioManager::SetBgmVolume(int volume)
 {
-	// 0 ` 255 ‚Ü‚Å‚Éû‚ß‚é
+	// 0 ï½ 255 ã¾ã§ã«åã‚ã‚‹
 	bgmVolume_ = std::clamp(volume, 0, 255);
 
-	// •Ê‚ÌBGM‚ªÄ¶’†
+	// åˆ¥ã®BGMãŒå†ç”Ÿä¸­
 	if (currentBgm_ != SOUND_ID::NON)
 	{
-		// ID‚©‚çƒTƒEƒ“ƒhƒnƒ“ƒhƒ‹‚ğ’Šo
+		// IDã‹ã‚‰ã‚µã‚¦ãƒ³ãƒ‰ãƒãƒ³ãƒ‰ãƒ«ã‚’æŠ½å‡º
 		auto it = handles_.find(currentBgm_);
 
-		// ƒTƒEƒ“ƒh‚ª“Ç‚İ‚Ü‚ê‚Ä‚¢‚é‚©H
+		// ã‚µã‚¦ãƒ³ãƒ‰ãŒèª­ã¿è¾¼ã¾ã‚Œã¦ã„ã‚‹ã‹ï¼Ÿ
 		if (it != handles_.end())
 		{
-			// À‰¹—Ê‚ğŒvZ
+			// å®ŸéŸ³é‡ã‚’è¨ˆç®—
 			auto& sound = it->second;
 			int volume = static_cast<int>(sound.volume * (bgmVolume_ / 255.0f) * (masterVolume_ / 255.0f));
 
-			// ‰¹—Ê‚ğ•ÏX
+			// éŸ³é‡ã‚’å¤‰æ›´
 			ChangeVolumeSoundMem(volume, sound.handle);
 		}
 	}
@@ -221,29 +221,29 @@ void AudioManager::SetBgmVolume(int volume)
 
 void AudioManager::SetSeVolume(int volume)
 {
-	// 0 ` 255 ‚Ü‚Å‚Éû‚ß‚é
+	// 0 ï½ 255 ã¾ã§ã«åã‚ã‚‹
 	seVolume_ = std::clamp(volume, 0, 255);
 }
 
 void AudioManager::SetMasterVolume(int volume)
 {
-	// 0 ` 255 ‚Ü‚Å‚Éû‚ß‚é
+	// 0 ï½ 255 ã¾ã§ã«åã‚ã‚‹
 	masterVolume_ = std::clamp(volume, 0, 255);
 
-	// Ä¶’†‚ÌBGM‚É‘¦”½‰f
+	// å†ç”Ÿä¸­ã®BGMã«å³æ™‚åæ˜ 
 	if (currentBgm_ != SOUND_ID::NON)
 	{
-		// ID‚©‚çƒTƒEƒ“ƒhƒnƒ“ƒhƒ‹‚ğ’Šo
+		// IDã‹ã‚‰ã‚µã‚¦ãƒ³ãƒ‰ãƒãƒ³ãƒ‰ãƒ«ã‚’æŠ½å‡º
 		auto it = handles_.find(currentBgm_);
 
-		// ƒTƒEƒ“ƒh‚ª“Ç‚İ‚Ü‚ê‚Ä‚¢‚é‚©H
+		// ã‚µã‚¦ãƒ³ãƒ‰ãŒèª­ã¿è¾¼ã¾ã‚Œã¦ã„ã‚‹ã‹ï¼Ÿ
 		if (it != handles_.end())
 		{
-			// À‰¹—Ê‚ğŒvZ
+			// å®ŸéŸ³é‡ã‚’è¨ˆç®—
 			auto& sound = it->second;
 			int volume = static_cast<int>(sound.volume * (bgmVolume_ / 255.0f) * (masterVolume_ / 255.0f));
 
-			// ‰¹—Ê‚ğ•ÏX
+			// éŸ³é‡ã‚’å¤‰æ›´
 			ChangeVolumeSoundMem(volume, sound.handle);
 		}
 	}

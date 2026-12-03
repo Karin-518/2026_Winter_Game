@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "../Resource/ResourceManager.h"
 
 // エフェクトの種類

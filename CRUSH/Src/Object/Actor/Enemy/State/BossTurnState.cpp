@@ -1,4 +1,4 @@
-#include <cmath>
+﻿#include <cmath>
 #include "../../../Common/AnimationController/AnimationController.h"
 #include "../Boss.h"
 

@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include <memory>
 #include "../../Common/State/StateContext.h"
 #include "../../Common/Health/Health.h"
@@ -19,7 +19,7 @@ class Player : public ActorBase
 {
 public:
 
-	// ƒAƒjƒ[ƒVƒ‡ƒ“í•Ê
+	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ç¨®åˆ¥
 	enum class ANIM_TYPE
 	{
 		IDLE,
@@ -35,160 +35,160 @@ public:
 		MAX,
 	};
 
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	Player(Camera* camera, HitStop* hitStop);
 
-	// ƒfƒXƒgƒ‰ƒNƒ^
+	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	~Player(void) override;
 
-	// XV
+	// æ›´æ–°
 	void Update(void) override;
 
-	// •`‰æ
+	// æç”»
 	void Draw(void) override;
 
-	// ƒAƒjƒ[ƒVƒ‡ƒ“‚Ìæ“¾
+	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®å–å¾—
 	AnimationController* GetAnimationController(void) const { return animationController_; }
 
-	// ˆÚ“®—p‚Ì“ü—Íˆ—
+	// ç§»å‹•ç”¨ã®å…¥åŠ›å‡¦ç†
 	void MoveByInput(float speed);
 
-	// ƒwƒ‹ƒX‚Ìæ“¾
+	// ãƒ˜ãƒ«ã‚¹ã®å–å¾—
 	const Health& GetHealth(void) const { return health_; }
 
-	// UŒ‚‚ª“–‚½‚è‚»‚¤‚È‚Æ‚«‚ÉŒÄ‚Î‚ê‚é
+	// æ”»æ’ƒãŒå½“ãŸã‚Šãã†ãªã¨ãã«å‘¼ã°ã‚Œã‚‹
 	bool OnHit(const HitInfo& hitInfo) override;
 
-	// “|‚ê‚½‚©
+	// å€’ã‚ŒãŸã‹
 	bool IsDead(void) const;
 
-	// UŒ‚ŠJn
+	// æ”»æ’ƒé–‹å§‹
 	void StartAttack(PLAYER_ATTACK_ID id);
 
-	// UŒ‚I—¹
+	// æ”»æ’ƒçµ‚äº†
 	void EndAttack(void);
 
-	// ©•ª‚ÌUŒ‚‚ª“–‚½‚Á‚½‚Æ‚«‚ÉŒÄ‚Î‚ê‚é
+	// è‡ªåˆ†ã®æ”»æ’ƒãŒå½“ãŸã£ãŸã¨ãã«å‘¼ã°ã‚Œã‚‹
 	void OnAttackHit(void) override;
 
-	// UŒ‚‚Ì”»’è
+	// æ”»æ’ƒã®åˆ¤å®š
 	const AttackController& GetAttackController(void) const { return attackController_; }
 
-	// ‰ñ”ğŠJn
+	// å›é¿é–‹å§‹
 	void StartDodge(int invincibleFrame);
 
-	// H‚ç‚¢”»’è
+	// é£Ÿã‚‰ã„åˆ¤å®š
 	const Hurtbox* GetHurtbox(void) const;
 
-	// ‚Ì‚¯‚¼‚èŠJn
+	// ã®ã‘ãã‚Šé–‹å§‹
 	void StartHit(void);
 
-	// –³“G‚Ìc‚èƒtƒŒ[ƒ€‚æ‚è’Z‚¯‚ê‚Î‰„‚Î‚·
+	// ç„¡æ•µã®æ®‹ã‚Šãƒ•ãƒ¬ãƒ¼ãƒ ã‚ˆã‚ŠçŸ­ã‘ã‚Œã°å»¶ã°ã™
 	void ExtendInvincible(int frame);
 
-	// ‚«”ò‚ÑŠJn
+	// å¹ãé£›ã³é–‹å§‹
 	void StartKnockback(void);
 
-	// ‚«”ò‚ÔŒü‚«‚Öi‚ñ‚Å­‚µ‚¸‚Â’x‚­‚·‚é
+	// å¹ãé£›ã¶å‘ãã¸é€²ã‚“ã§å°‘ã—ãšã¤é…ãã™ã‚‹
 	void UpdateKnockbackMove(float decayRate);
 
-	// ‚«”ò‚Ñ‚Ì‘¬‚³
+	// å¹ãé£›ã³ã®é€Ÿã•
 	float GetKnockbackSpeed(void) const { return knockbackSpeed_; }
 
-	// ‹N‚«ã‚ª‚èŠJn
+	// èµ·ãä¸ŠãŒã‚Šé–‹å§‹
 	void StartStanding(void);
 
-	// ‚«”ò‚Î‚³‚ê‚Ä“|‚ê‚Ä‚¢‚é‚©
+	// å¹ãé£›ã°ã•ã‚Œã¦å€’ã‚Œã¦ã„ã‚‹ã‹
 	bool IsPlayerKnockedDown(void) const { return state_.GetStateId() == PLAYER_STATE::KNOCKBACK; }
 
-	// ”í’e‚Ìƒrƒlƒbƒg‚ğ’Êí‚É–ß‚·
+	// è¢«å¼¾ã®ãƒ“ãƒãƒƒãƒˆã‚’é€šå¸¸ã«æˆ»ã™
 	void EndDamageVignette(void);
 
-	// ƒXƒ^ƒ~ƒi‚Ìæ“¾
+	// ã‚¹ã‚¿ãƒŸãƒŠã®å–å¾—
 	const Gauge& GetStaminaGauge(void) const { return staminaGauge_; }
 
-	// ƒXƒ^ƒ~ƒi‚ğg‚¤s“®‚ª‚Å‚«‚é‚©
+	// ã‚¹ã‚¿ãƒŸãƒŠã‚’ä½¿ã†è¡Œå‹•ãŒã§ãã‚‹ã‹
 	bool CanUseStamina(void) const { return !isExhausted_; }
 
-	// ƒ_ƒbƒVƒ…’†‚ÌƒXƒ^ƒ~ƒi‚ğŒ¸‚ç‚·
+	// ãƒ€ãƒƒã‚·ãƒ¥ä¸­ã®ã‚¹ã‚¿ãƒŸãƒŠã‚’æ¸›ã‚‰ã™
 	void ConsumeSprintStamina(void);
 
 protected:
 
-	// ƒŠƒ\[ƒXƒ[ƒh
+	// ãƒªã‚½ãƒ¼ã‚¹ãƒ­ãƒ¼ãƒ‰
 	void InitLoad(void) override;
 
-	// ‘å‚«‚³A‰ñ“]AÀ•W‚Ì‰Šú‰»
+	// å¤§ãã•ã€å›è»¢ã€åº§æ¨™ã®åˆæœŸåŒ–
 	void InitTransform(void) override;
 
-	// “–‚½‚è”»’è‚Ìì¬
+	// å½“ãŸã‚Šåˆ¤å®šã®ä½œæˆ
 	void InitCollider(void) override;
 
-	// ƒAƒjƒ[ƒVƒ‡ƒ“‚Ì‰Šú‰»
+	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®åˆæœŸåŒ–
 	void InitAnimation(void) override;
 
-	// ‰Šú‰»Œã‚ÌŒÂ•Êˆ—
+	// åˆæœŸåŒ–å¾Œã®å€‹åˆ¥å‡¦ç†
 	void InitPost(void) override;
 
 private:
 
-	// ƒJƒƒ‰
+	// ã‚«ãƒ¡ãƒ©
 	Camera* camera_;
 
-	// ƒqƒbƒgƒXƒgƒbƒv
+	// ãƒ’ãƒƒãƒˆã‚¹ãƒˆãƒƒãƒ—
 	HitStop* hitStop_;
 
-	// ƒwƒ‹ƒX
+	// ãƒ˜ãƒ«ã‚¹
 	Health health_;
 
-	// ƒXƒ^ƒ~ƒi
+	// ã‚¹ã‚¿ãƒŸãƒŠ
 	Gauge staminaGauge_;
 
-	// ƒXƒ^ƒ~ƒi‚ğg‚¢Ø‚Á‚ÄA”æ‚ê‚Ä‚¢‚é‚©
+	// ã‚¹ã‚¿ãƒŸãƒŠã‚’ä½¿ã„åˆ‡ã£ã¦ã€ç–²ã‚Œã¦ã„ã‚‹ã‹
 	bool isExhausted_;
 
-	// UŒ‚‚Ì”»’è
+	// æ”»æ’ƒã®åˆ¤å®š
 	AttackController attackController_;
 
-	// ƒXƒe[ƒg‚ğŠÇ—
+	// ã‚¹ãƒ†ãƒ¼ãƒˆã‚’ç®¡ç†
 	StateContext<Player, PLAYER_STATE> state_;
 
-	// UŒ‚‚²‚Æ‚Ìƒf[ƒ^
+	// æ”»æ’ƒã”ã¨ã®ãƒ‡ãƒ¼ã‚¿
 	AttackParam attackParams_[static_cast<int>(PLAYER_ATTACK_ID::MAX)];
 
-	// Œ•
+	// å‰£
 	PlayerWeapon weapon_;
 
-	// H‚ç‚¢”»’è
+	// é£Ÿã‚‰ã„åˆ¤å®š
 	std::unique_ptr <PlayerHurtbox> hurtbox_;
 
-	// ‚«”ò‚ÔŒü‚«
+	// å¹ãé£›ã¶å‘ã
 	VECTOR knockbackDir_;
 
-	// ‚«”ò‚Ñ‚Ì‘¬‚³
+	// å¹ãé£›ã³ã®é€Ÿã•
 	float knockbackSpeed_;
 
-	// HP‚ª0‚É‚È‚Á‚½‚Æ‚«‚ÉŒÄ‚Ô
+	// HPãŒ0ã«ãªã£ãŸã¨ãã«å‘¼ã¶
 	void OnDead(void);
 
-	// ƒXƒ^ƒ~ƒi‚ÌXV
+	// ã‚¹ã‚¿ãƒŸãƒŠã®æ›´æ–°
 	void UpdateStamina(void);
 
-	// UŒ‚ƒf[ƒ^‚Ì‰Šú‰»
+	// æ”»æ’ƒãƒ‡ãƒ¼ã‚¿ã®åˆæœŸåŒ–
 	void InitAttackParam(void);
 
-	// ˆÚ“®“ü—Í‚ğ‡¬‚µ‚½•ûŒü
+	// ç§»å‹•å…¥åŠ›ã‚’åˆæˆã—ãŸæ–¹å‘
 	VECTOR CalcInputDir(void) const;
 
-	// ˆÚ“®“ü—Í‚ğ‡¬‚µ‚½•ûŒü
+	// ç§»å‹•å…¥åŠ›ã‚’åˆæˆã—ãŸæ–¹å‘
 	VECTOR ToWorldDir(const VECTOR& localDir) const;
 
-	// “ü—Í‚ª‚ ‚ê‚ÎA‚»‚Ì•ûŒü‚Ö‚·‚®Œü‚­
+	// å…¥åŠ›ãŒã‚ã‚Œã°ã€ãã®æ–¹å‘ã¸ã™ãå‘ã
 	void FaceInputDir(void);
 
-	// “–‚½‚Á‚½î•ñ‚©‚ç‚«”ò‚ÔŒü‚«‚Æ‘¬‚³‚ğŒˆ‚ß‚é
+	// å½“ãŸã£ãŸæƒ…å ±ã‹ã‚‰å¹ãé£›ã¶å‘ãã¨é€Ÿã•ã‚’æ±ºã‚ã‚‹
 	void PrepareKnockback(const HitInfo& hitInfo);
 
-	// ‚«”ò‚Î‚·‰¡Œü‚«
+	// å¹ãé£›ã°ã™æ¨ªå‘ã
 	VECTOR CalcKnockbackSideDir(const HitInfo& hitInfo) const;
 };

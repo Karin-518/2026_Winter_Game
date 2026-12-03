@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include <map>
 #include "Resource.h"
 
@@ -6,11 +6,11 @@ class ResourceManager
 {
 public:
 
-	// ƒŠƒ\[ƒX–¼
+	// ãƒªã‚½ãƒ¼ã‚¹å
 	enum class SRC
 	{
-		// ƒ‚ƒfƒ‹Œn
-		// ƒvƒŒƒCƒ„[
+		// ãƒ¢ãƒ‡ãƒ«ç³»
+		// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
 		PLAYER,
 		PLAYER_SWORD,
 		PLAYER_ANIM_IDLE,
@@ -23,7 +23,7 @@ public:
 		PLAYER_ANIM_STANDING,
 		PLAYER_ANIM_DEATH,
 
-		// ƒ{ƒX
+		// ãƒœã‚¹
 		BOSS,
 		BOSS_ANIM_BITE_1,
 		BOSS_ANIM_BITE_2,
@@ -45,69 +45,69 @@ public:
 		BOSS_ANIM_TURNRIGHT,
 		BOSS_ANIM_WALK,
 
-		// ƒXƒe[ƒW
+		// ã‚¹ãƒ†ãƒ¼ã‚¸
 		STAGE,
 
-		// ƒXƒJƒCƒh[ƒ€
+		// ã‚¹ã‚«ã‚¤ãƒ‰ãƒ¼ãƒ 
 		SKYDOME,
 
-		// ‰æ‘œŒn
+		// ç”»åƒç³»
 		TITLE_LOGO,
 		GAUGE_FRAME,
 		GAUGE_BAR_RED,
 		GAUGE_BAR_GREEN,
 		GAUGE_BAR_YELLOW,
 
-		// ƒGƒtƒFƒNƒgŒn
+		// ã‚¨ãƒ•ã‚§ã‚¯ãƒˆç³»
 		EFFECT_HIT_SPARK,
 		EFFECT_RUSH_DUST,
 		EFFECT_WINDUP_GLOW,
 	};
 
-	// ƒVƒ“ƒOƒ‹ƒgƒ“i¶¬Eæ“¾Eíœj
+	// ã‚·ãƒ³ã‚°ãƒ«ãƒˆãƒ³ï¼ˆç”Ÿæˆãƒ»å–å¾—ãƒ»å‰Šé™¤ï¼‰
 	static void CreateInstance(void) { if (instance_ == nullptr) { instance_ = new ResourceManager(); } }
 	static ResourceManager* GetInstance(void) { return instance_; }
 	static void DeleteInstance(void) { if (instance_ != nullptr) { delete instance_; instance_ = nullptr; } }
 
-	// ‰Šú‰»
+	// åˆæœŸåŒ–
 	void Init(void);
 
-	// ‰ğ•ú(ƒV[ƒ“Ø‘Ö‚Éˆê’U‰ğ•ú)
+	// è§£æ”¾(ã‚·ãƒ¼ãƒ³åˆ‡æ›¿æ™‚ã«ä¸€æ—¦è§£æ”¾)
 	void Release(void);
 
-	// ƒŠƒ\[ƒX‚Ìƒ[ƒh
+	// ãƒªã‚½ãƒ¼ã‚¹ã®ãƒ­ãƒ¼ãƒ‰
 	const Resource& Load(SRC src);
 
-	// ƒŠƒ\[ƒX‚Ì•¡»ƒ[ƒh(ƒ‚ƒfƒ‹—p)
+	// ãƒªã‚½ãƒ¼ã‚¹ã®è¤‡è£½ãƒ­ãƒ¼ãƒ‰(ãƒ¢ãƒ‡ãƒ«ç”¨)
 	int LoadModelDuplicate(SRC src);
 
 private:
 
-	// Ã“IƒCƒ“ƒXƒ^ƒ“ƒX
+	// é™çš„ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
 	static ResourceManager* instance_;
 
-	// “o˜^‚³‚ê‚Ä‚¢‚éƒŠƒ\[ƒX
+	// ç™»éŒ²ã•ã‚Œã¦ã„ã‚‹ãƒªã‚½ãƒ¼ã‚¹
 	std::map<SRC, Resource*> resources_;
 
-	// “o˜^‚³‚ê‚Ä‚¢‚È‚¢–¼‘O‚ğw’è‚³‚ê‚½‚Æ‚«‚É•Ô‚·‹ó‚ÌƒŠƒ\[ƒX
+	// ç™»éŒ²ã•ã‚Œã¦ã„ãªã„åå‰ã‚’æŒ‡å®šã•ã‚ŒãŸã¨ãã«è¿”ã™ç©ºã®ãƒªã‚½ãƒ¼ã‚¹
 	Resource dummy_;
 
-	// ƒfƒtƒHƒ‹ƒgƒRƒ“ƒXƒgƒ‰ƒNƒ^‚ğprivate‚É‚µ‚ÄA
-	// ŠO•”‚©‚ç¶¬‚Å‚«‚È‚¢—l‚É‚·‚é
+	// ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã‚’privateã«ã—ã¦ã€
+	// å¤–éƒ¨ã‹ã‚‰ç”Ÿæˆã§ããªã„æ§˜ã«ã™ã‚‹
 	ResourceManager(void);
 
-	// ƒfƒXƒgƒ‰ƒNƒ^‚à“¯—l
+	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã‚‚åŒæ§˜
 	~ResourceManager(void);
 
-	// ƒRƒs[Eƒ€[ƒu‘€ì‚ğ‹Ö~
+	// ã‚³ãƒ”ãƒ¼ãƒ»ãƒ ãƒ¼ãƒ–æ“ä½œã‚’ç¦æ­¢
 	ResourceManager(const ResourceManager&) = delete;
 	ResourceManager& operator=(const ResourceManager&) = delete;
 	ResourceManager(ResourceManager&&) = delete;
 	ResourceManager& operator=(ResourceManager&&) = delete;
 
-	// ƒŠƒ\[ƒX‚ğ1‚Â“o˜^‚·‚é
+	// ãƒªã‚½ãƒ¼ã‚¹ã‚’1ã¤ç™»éŒ²ã™ã‚‹
 	void Register(SRC src, Resource::TYPE type, const std::string& path);
 
-	// “o˜^‚³‚ê‚Ä‚¢‚éƒŠƒ\[ƒX‚ğ’T‚·(‚È‚¯‚ê‚Î nullptr)
+	// ç™»éŒ²ã•ã‚Œã¦ã„ã‚‹ãƒªã‚½ãƒ¼ã‚¹ã‚’æ¢ã™(ãªã‘ã‚Œã° nullptr)
 	Resource* Find(SRC src) const;
 };

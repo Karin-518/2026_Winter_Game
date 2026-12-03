@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include <vector>
 #include <string>
 #include <DxLib.h>
@@ -7,8 +7,8 @@
 
 namespace Math
 {
-	// ---- ’è” ---- 
-	// ƒ‰ƒWƒAƒ“(rad)E“x(deg)•ÏŠ·—p
+	// ---- å®šæ•° ---- 
+	// ãƒ©ã‚¸ã‚¢ãƒ³(rad)ãƒ»åº¦(deg)å¤‰æ›ç”¨
 	constexpr float RAD2DEG = (180.0f / DX_PI_F);
 	constexpr float DEG2RAD = (DX_PI_F / 180.0f);
 	constexpr float kEpsilonNormalSqrt = 1e-15F;
@@ -16,12 +16,12 @@ namespace Math
 	constexpr VECTOR VECTOR_ZERO = { 0.0f, 0.0f, 0.0f };
 	constexpr VECTOR VECTOR_ONE = { 1.0f, 1.0f, 1.0f };
 
-	// ‰ñ“]²
+	// å›è»¢è»¸
 	constexpr VECTOR AXIS_X = { 1.0f, 0.0f, 0.0f };
 	constexpr VECTOR AXIS_Y = { 0.0f, 1.0f, 0.0f };
 	constexpr VECTOR AXIS_Z = { 0.0f, 0.0f, 1.0f };
 
-	// •ûŒü
+	// æ–¹å‘
 	constexpr VECTOR DIR_F = { 0.0f, 0.0f, 1.0f };
 	constexpr VECTOR DIR_B = { 0.0f, 0.0f, -1.0f };
 	constexpr VECTOR DIR_R = { 1.0f, 0.0f, 0.0f };
@@ -29,61 +29,61 @@ namespace Math
 	constexpr VECTOR DIR_U = { 0.0f, 1.0f, 0.0f };
 	constexpr VECTOR DIR_D = { 0.0f, -1.0f, 0.0f };
 
-	// ---- Šî–{ŠÖ” ----
-	// lÌŒÜ“ü
+	// ---- åŸºæœ¬é–¢æ•° ----
+	// å››æ¨äº”å…¥
 	int Round(float v);
 
-	// •¶š—ñ‚Ì•ªŠ„
+	// æ–‡å­—åˆ—ã®åˆ†å‰²
 	std::vector<std::string> Split(const std::string& line, char delimiter);
 
-	// ---- Šp“x•ÏŠ· ----
-	// ƒ‰ƒWƒAƒ“(rad)‚©‚ç“x(deg)
+	// ---- è§’åº¦å¤‰æ› ----
+	// ãƒ©ã‚¸ã‚¢ãƒ³(rad)ã‹ã‚‰åº¦(deg)
 	double Rad2Deg(double rad);
 	float Rad2Deg(float rad);
 
-	// “x(deg)‚©‚çƒ‰ƒWƒAƒ“(rad)
+	// åº¦(deg)ã‹ã‚‰ãƒ©ã‚¸ã‚¢ãƒ³(rad)
 	double Deg2Rad(double deg);
 	float Deg2Rad(float deg);
 
-	// 0`360“x‚Ì”ÍˆÍ‚Éû‚ß‚é
+	// 0ï½360åº¦ã®ç¯„å›²ã«åã‚ã‚‹
 	double DegIn360(double deg);
 
-	// 0(0)`2ƒÎ(360“x)‚Ì”ÍˆÍ‚Éû‚ß‚é
+	// 0(0)ï½2Ï€(360åº¦)ã®ç¯„å›²ã«åã‚ã‚‹
 	double RadIn2PI(double rad);
 
-	// Šp“x‚ğ -ƒÎ ` +ƒÎ ‚É³‹K‰»
+	// è§’åº¦ã‚’ -Ï€ ï½ +Ï€ ã«æ­£è¦åŒ–
 	float NormalizeAngle(float rad);
 
-	// ‰ñ“]‚ª­‚È‚¢•û‚Ì‰ñ“]Œü‚«‚ğæ“¾‚·‚é(Œv‰ñ‚è:1A”½Œv‰ñ‚è:-1)
+	// å›è»¢ãŒå°‘ãªã„æ–¹ã®å›è»¢å‘ãã‚’å–å¾—ã™ã‚‹(æ™‚è¨ˆå›ã‚Š:1ã€åæ™‚è¨ˆå›ã‚Š:-1)
 	int DirNearAroundRad(float from, float to);
 
-	// ‰ñ“]‚ª­‚È‚¢•û‚Ì‰ñ“]Œü‚«‚ğæ“¾‚·‚é(Œv‰ñ‚è:1A”½Œv‰ñ‚è:-1)
+	// å›è»¢ãŒå°‘ãªã„æ–¹ã®å›è»¢å‘ãã‚’å–å¾—ã™ã‚‹(æ™‚è¨ˆå›ã‚Š:1ã€åæ™‚è¨ˆå›ã‚Š:-1)
 	int DirNearAroundDeg(float from, float to);
 
-	// ---- •âŠÔ ----
-	// üŒ`•âŠÔ
+	// ---- è£œé–“ ----
+	// ç·šå½¢è£œé–“
 	int Lerp(int start, int end, float t);
 	float Lerp(float start, float end, float t);
 	double Lerp(double start, double end, double t);
 	Vector2 Lerp(const Vector2& start, const Vector2& end, float t);
 	VECTOR Lerp(const VECTOR& start, const VECTOR& end, float t);
 
-	// Šp“x‚ÌüŒ`•âŠÔ
+	// è§’åº¦ã®ç·šå½¢è£œé–“
 	double LerpDeg(double start, double end, double t);
 
-	// Šp“x‚ÌüŒ`•âŠÔ(í‚ÉÅ’ZŒo˜H)
+	// è§’åº¦ã®ç·šå½¢è£œé–“(å¸¸ã«æœ€çŸ­çµŒè·¯)
 	float LerpAngle(float from, float to, float t);
 
-	// F‚ÌüŒ`•âŠÔ
+	// è‰²ã®ç·šå½¢è£œé–“
 	COLOR_F Lerp(const COLOR_F& start, const COLOR_F& end, float t);
 
-	// ---- ‹Èü ----
-	// ƒxƒWƒF‹Èü
+	// ---- æ›²ç·š ----
+	// ãƒ™ã‚¸ã‚§æ›²ç·š
 	Vector2 Bezier(const Vector2& p1, const Vector2& p2, const Vector2& p3, float t);
 	VECTOR Bezier(const VECTOR& p1, const VECTOR& p2, const VECTOR& p3, float t);
 
-	// ---- ƒxƒNƒgƒ‹ ----
-	// ƒxƒNƒgƒ‹‚Ì’·‚³
+	// ---- ãƒ™ã‚¯ãƒˆãƒ« ----
+	// ãƒ™ã‚¯ãƒˆãƒ«ã®é•·ã•
 	double Magnitude(const Vector2& v);
 	double Magnitude(const VECTOR& v);
 	float MagnitudeF(const VECTOR& v);
@@ -97,33 +97,33 @@ namespace Math
 	double Distance(const Vector2& v1, const Vector2& v2);
 	double Distance(const VECTOR& v1, const VECTOR& v2);
 
-	// ”äŠr
+	// æ¯”è¼ƒ
 	bool Equals(const VECTOR& v1, const VECTOR& v2);
 	bool EqualsVZero(const VECTOR& v1);
 
-	// ³‹K‰»
+	// æ­£è¦åŒ–
 	VECTOR Normalize(const Vector2& v);
 	VECTOR Normalize(const VECTOR& v);
 
-	// 2‚Â‚ÌƒxƒNƒgƒ‹‚ÌŠÔ‚ÌŠp“x
+	// 2ã¤ã®ãƒ™ã‚¯ãƒˆãƒ«ã®é–“ã®è§’åº¦
 	double AngleDeg(const VECTOR& from, const VECTOR& to);
 
-	// ---- ƒC[ƒWƒ“ƒO ----
-		// ƒC[ƒWƒ“ƒO‚Ìí—Ş                            
+	// ---- ã‚¤ãƒ¼ã‚¸ãƒ³ã‚° ----
+		// ã‚¤ãƒ¼ã‚¸ãƒ³ã‚°ã®ç¨®é¡                            
 	enum class EASE_TYPE
 	{
-		LINEAR,			// ˆê’è
-		IN_QUAD,		// ‚ä‚Á‚­‚è ¨ ‘¬‚¢
-		OUT_QUAD,		// ‘¬‚¢ ¨ ‚ä‚Á‚­‚è
-		IN_OUT_QUAD,	// ‚ä‚Á‚­‚è ¨ ‘¬‚¢ ¨ ‚ä‚Á‚­‚è
-		IN_CUBIC,		// IN_QUAD ‚æ‚è‹­‚ß
-		OUT_CUBIC,		// OUT_QUAD ‚æ‚è‹­‚ß
-		IN_OUT_CUBIC,	// IN_OUT_QUAD ‚æ‚è‹­‚ß
+		LINEAR,			// ä¸€å®š
+		IN_QUAD,		// ã‚†ã£ãã‚Š â†’ é€Ÿã„
+		OUT_QUAD,		// é€Ÿã„ â†’ ã‚†ã£ãã‚Š
+		IN_OUT_QUAD,	// ã‚†ã£ãã‚Š â†’ é€Ÿã„ â†’ ã‚†ã£ãã‚Š
+		IN_CUBIC,		// IN_QUAD ã‚ˆã‚Šå¼·ã‚
+		OUT_CUBIC,		// OUT_QUAD ã‚ˆã‚Šå¼·ã‚
+		IN_OUT_CUBIC,	// IN_OUT_QUAD ã‚ˆã‚Šå¼·ã‚
 	};
 
-	// i’» t(0?1) ‚ğƒC[ƒWƒ“ƒO‹Èü‚Å•ÏŠ·
+	// é€²æ— t(0?1) ã‚’ã‚¤ãƒ¼ã‚¸ãƒ³ã‚°æ›²ç·šã§å¤‰æ›
 	float Ease(EASE_TYPE type, float t);
 
-	// ƒC[ƒYƒAƒEƒg(Cubic)
+	// ã‚¤ãƒ¼ã‚ºã‚¢ã‚¦ãƒˆ(Cubic)
 	float EaseOutCubic(float t);
 }

@@ -1,14 +1,14 @@
-#include <cmath>
+ï»¿#include <cmath>
 #include <DxLib.h>
 
 #include "AnimationController.h"
 
 namespace
 {
-	// ˜‚Ìƒ[ƒJƒ‹‚Ì‘O•ûŒü‚Ì²
+	// è…°ã®ãƒ­ãƒ¼ã‚«ãƒ«ã®å‰æ–¹å‘ã®è»¸
 	constexpr VECTOR ROOT_AXIS_Z = { 0.0f, 0.0f, 1.0f };
 
-	// ˜‚Ìƒ[ƒJƒ‹‚Ì‰¡•ûŒü‚Ì²
+	// è…°ã®ãƒ­ãƒ¼ã‚«ãƒ«ã®æ¨ªæ–¹å‘ã®è»¸
 	constexpr VECTOR ROOT_AXIS_X = { 1.0f, 0.0f, 0.0f };
 }
 
@@ -68,7 +68,7 @@ void AnimationController::Register(int type, float speed, Animation animation)
 {
 	animation.speed = speed;
 
-	// “o˜^Ï‚İ‚È‚çã‘‚«‚µ‚È‚¢
+	// ç™»éŒ²æ¸ˆã¿ãªã‚‰ä¸Šæ›¸ãã—ãªã„
 	if (animations_.count(type) != 0) return;
 
 	animations_.emplace(type, animation);
@@ -83,19 +83,19 @@ void AnimationController::Play(int type, bool isLoop)
 
 void AnimationController::Play(int type, const PlayParam& param)
 {
-	// “¯‚¶ƒAƒjƒ[ƒVƒ‡ƒ“‚È‚çŒp‘±
+	// åŒã˜ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ãªã‚‰ç¶™ç¶š
 	if (playType_ == type && !param.isForce) return;
 
-	// –¢“o˜^‚È‚ç‰½‚à‚µ‚È‚¢
+	// æœªç™»éŒ²ãªã‚‰ä½•ã‚‚ã—ãªã„
 	auto it = animations_.find(type);
 	if (it == animations_.end()) return;
 
-	// ƒuƒŒƒ“ƒh“r’†‚Ì‹ŒƒAƒjƒ[ƒVƒ‡ƒ“‚ª‚ ‚ê‚ÎŠO‚µAŒ»İ‚Ì‚à‚Ì‚ğ‹Œ‚Ö
+	// ãƒ–ãƒ¬ãƒ³ãƒ‰é€”ä¸­ã®æ—§ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ãŒã‚ã‚Œã°å¤–ã—ã€ç¾åœ¨ã®ã‚‚ã®ã‚’æ—§ã¸
 	DetachPrev();
 	prevAnim_ = playAnim_;
 	isPrevLoop_ = isLoop_;
 
-	// V‚µ‚¢ƒAƒjƒ[ƒVƒ‡ƒ“‚ğƒAƒ^ƒbƒ`
+	// æ–°ã—ã„ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’ã‚¢ã‚¿ãƒƒãƒ
 	playType_ = type;
 	playAnim_ = it->second;
 	playAnim_.attachNo = Attach(playAnim_);
@@ -106,14 +106,14 @@ void AnimationController::Play(int type, const PlayParam& param)
 	}
 	playAnim_.totalTime = MV1GetAttachAnimTotalTime(modelId_, playAnim_.attachNo);
 
-	// Ä¶ˆÊ’u‚Ì‰Šú‰»
+	// å†ç”Ÿä½ç½®ã®åˆæœŸåŒ–
 	playAnim_.step = param.startStep;
 	MV1SetAttachAnimTime(modelId_, playAnim_.attachNo, playAnim_.step);
 
-	// ‘ÅÁ‚µ‚ÌŠî€‚É‚È‚éÄ¶ŠJn‚Ì˜‚ÌˆÊ’u‚ğŠo‚¦‚Ä‚¨‚­
+	// æ‰“æ¶ˆã—ã®åŸºæº–ã«ãªã‚‹å†ç”Ÿé–‹å§‹æ™‚ã®è…°ã®ä½ç½®ã‚’è¦šãˆã¦ãŠã
 	playAnim_.rootStartPos = GetRootLocalPos(playAnim_);
 
-	// ‘ÅÁ‚µ‚ÌŠî€‚É‚È‚éÄ¶ŠJn‚Ì˜‚ÌŒü‚«‚ğŠo‚¦‚Ä‚¨‚­
+	// æ‰“æ¶ˆã—ã®åŸºæº–ã«ãªã‚‹å†ç”Ÿé–‹å§‹æ™‚ã®è…°ã®å‘ãã‚’è¦šãˆã¦ãŠã
 	playAnim_.rootStartMat = GetRootLocalMat(playAnim_);
 
 	preStep_ = playAnim_.step;
@@ -130,15 +130,15 @@ void AnimationController::Update(void)
 
 	float globalRate = CalcGlobalRate();
 
-	// Ä¶’†‚ÌƒAƒjƒ[ƒVƒ‡ƒ“
+	// å†ç”Ÿä¸­ã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³
 	preStep_ = playAnim_.step;
 	isLooped_ = StepAnim(playAnim_, isLoop_, globalRate * CalcCurveRate());
 	if (isLooped_) loopCount_++;
 
-	// ‹ŒƒAƒjƒ[ƒVƒ‡ƒ“‚à“®‚©‚µ‘±‚¯‚é
+	// æ—§ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚‚å‹•ã‹ã—ç¶šã‘ã‚‹
 	StepAnim(prevAnim_, isPrevLoop_, globalRate);
 
-	// ƒuƒŒƒ“ƒh
+	// ãƒ–ãƒ¬ãƒ³ãƒ‰
 	UpdateBlend(globalRate);
 
 	UpdatetempSpeed();
@@ -146,7 +146,7 @@ void AnimationController::Update(void)
 
 void AnimationController::Release(void)
 {
-	// –{‘Ìƒ‚ƒfƒ‹‚©‚çƒAƒ^ƒbƒ`‚¾‚¯ŠO‚·
+	// æœ¬ä½“ãƒ¢ãƒ‡ãƒ«ã‹ã‚‰ã‚¢ã‚¿ãƒƒãƒã ã‘å¤–ã™
 	DetachPrev();
 	if (playAnim_.attachNo != -1) MV1DetachAnim(modelId_, playAnim_.attachNo);
 
@@ -157,10 +157,10 @@ void AnimationController::Release(void)
 
 int AnimationController::Attach(const Animation& anim)
 {
-	// –{‘Ìƒ‚ƒfƒ‹‚Æ“¯‚¶ƒtƒ@ƒCƒ‹“à‚ÌƒAƒjƒ[ƒVƒ‡ƒ“
+	// æœ¬ä½“ãƒ¢ãƒ‡ãƒ«ã¨åŒã˜ãƒ•ã‚¡ã‚¤ãƒ«å†…ã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³
 	if (anim.model == -1) return MV1AttachAnim(modelId_, anim.animIndex);
 
-	// •Ê‚Ìƒ‚ƒfƒ‹ƒtƒ@ƒCƒ‹‚ÌƒAƒjƒ[ƒVƒ‡ƒ“
+	// åˆ¥ã®ãƒ¢ãƒ‡ãƒ«ãƒ•ã‚¡ã‚¤ãƒ«ã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³
 	return MV1AttachAnim(modelId_, anim.animIndex, anim.model);
 }
 
@@ -173,7 +173,7 @@ bool AnimationController::StepAnim(Animation& anim, bool isLoop, float rate)
 	bool isOver = anim.step > anim.totalTime;
 	bool isWrap = isOver && isLoop && anim.totalTime > 0.0f;
 
-	// ƒ‹[ƒv‚Í’[”‚ğc‚·
+	// ãƒ«ãƒ¼ãƒ—ã¯ç«¯æ•°ã‚’æ®‹ã™
 	if (isWrap) anim.step = fmodf(anim.step, anim.totalTime);
 	if (isOver && !isWrap) anim.step = anim.totalTime;
 
@@ -185,7 +185,7 @@ void AnimationController::StartBlend(float blendFrame, Math::EASE_TYPE ease)
 {
 	blendEase_ = ease;
 
-	// ‰‰ñÄ¶ or ƒuƒŒƒ“ƒh‚È‚µw’è
+	// åˆå›å†ç”Ÿ or ãƒ–ãƒ¬ãƒ³ãƒ‰ãªã—æŒ‡å®š
 	if (prevAnim_.attachNo == -1 || blendFrame <= 0.0f)
 	{
 		DetachPrev();
@@ -215,7 +215,7 @@ void AnimationController::UpdateBlend(float rate)
 
 void AnimationController::ApplyBlendRate(void)
 {
-	// i’»‚ğƒC[ƒWƒ“ƒO‚Å•ÏŠ·‚µ‚Ä‚©‚ç”½‰f
+	// é€²æ—ã‚’ã‚¤ãƒ¼ã‚¸ãƒ³ã‚°ã§å¤‰æ›ã—ã¦ã‹ã‚‰åæ˜ 
 	float rate = Math::Ease(blendEase_, blendRate_);
 
 	MV1SetAttachAnimBlendRate(modelId_, playAnim_.attachNo, rate);
@@ -244,7 +244,7 @@ bool AnimationController::IsEnd(void) const
 
 float AnimationController::GetRate(void) const
 {
-	// 0 ‚ÅŠ„‚ç‚È‚¢‚æ‚¤‚É‚·‚é
+	// 0 ã§å‰²ã‚‰ãªã„ã‚ˆã†ã«ã™ã‚‹
 	if (playAnim_.totalTime <= 0.0f) return 0.0f;
 	return playAnim_.step / playAnim_.totalTime;
 }
@@ -253,12 +253,12 @@ bool AnimationController::IsPassed(float time) const
 {
 	if (playType_ == -1) return false;
 
-	// ’Êí
-	// ‘O‰ñˆÊ’u < time <= ¡‰ñˆÊ’u
+	// é€šå¸¸
+	// å‰å›ä½ç½® < time <= ä»Šå›ä½ç½®
 	if (!isLooped_) return preStep_ < time && time <= playAnim_.step;
 
-	// ƒ‹[ƒv
-	// ‘O‰ñˆÊ’u`I’[‚©Aæ“ª`¡‰ñˆÊ’u‚Ì‚Ç‚¿‚ç‚©‚É“ü‚Á‚Ä‚¢‚ê‚Î’Ê‰ß
+	// ãƒ«ãƒ¼ãƒ—
+	// å‰å›ä½ç½®ï½çµ‚ç«¯ã‹ã€å…ˆé ­ï½ä»Šå›ä½ç½®ã®ã©ã¡ã‚‰ã‹ã«å…¥ã£ã¦ã„ã‚Œã°é€šé
 	return time > preStep_ || time <= playAnim_.step;
 }
 
@@ -283,7 +283,7 @@ void AnimationController::SetCancelRootMove(int type)
 
 VECTOR AnimationController::GetRootMove(void) const
 {
-	// ApplyBlendRate ‚Æ“¯‚¶ŒvZ‚ÅAÄ¶’†‚ÌƒAƒjƒ‚Ì¬‚´‚è‹ï‡‚ğo‚·
+	// ApplyBlendRate ã¨åŒã˜è¨ˆç®—ã§ã€å†ç”Ÿä¸­ã®ã‚¢ãƒ‹ãƒ¡ã®æ··ã–ã‚Šå…·åˆã‚’å‡ºã™
 	float playWeight = Math::Ease(blendEase_, blendRate_);
 
 	VECTOR playRootMove = VScale(CalcRootMove(playAnim_), playWeight);
@@ -302,13 +302,13 @@ void AnimationController::SetCancelRootRot(int type)
 
 float AnimationController::GetRootYaw(const MATRIX& rootParentMat) const
 {
-	// GetRootMove ‚Æ“¯‚¶‚­AÄ¶’†‚ÌƒAƒjƒ‚Æ‘O‚ÌƒAƒjƒ‚ğ¬‚´‚è‹ï‡‚Å‡‚í‚¹‚é
+	// GetRootMove ã¨åŒã˜ãã€å†ç”Ÿä¸­ã®ã‚¢ãƒ‹ãƒ¡ã¨å‰ã®ã‚¢ãƒ‹ãƒ¡ã‚’æ··ã–ã‚Šå…·åˆã§åˆã‚ã›ã‚‹
 	float playWeight = Math::Ease(blendEase_, blendRate_);
 
-	// Ä¶’†‚ÌƒAƒjƒ‚ª‰ñ‚µ‚½Šp“x
+	// å†ç”Ÿä¸­ã®ã‚¢ãƒ‹ãƒ¡ãŒå›ã—ãŸè§’åº¦
 	float playRootYaw = CalcRootYaw(playAnim_, rootParentMat) * playWeight;
 
-	// ƒtƒF[ƒhƒAƒEƒg’†‚ÌƒAƒjƒ‚ª‰ñ‚µ‚½Šp“x
+	// ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¢ã‚¦ãƒˆä¸­ã®ã‚¢ãƒ‹ãƒ¡ãŒå›ã—ãŸè§’åº¦
 	float prevRootYaw = CalcRootYaw(prevAnim_, rootParentMat) * (1.0f - playWeight);
 
 	return playRootYaw + prevRootYaw;
@@ -343,7 +343,7 @@ float AnimationController::CalcCurveRate(void) const
 
 VECTOR AnimationController::GetRootLocalPos(const Animation& anim) const
 {
-	// ˜‚ª–¢İ’èA‚Ü‚½‚ÍƒAƒ^ƒbƒ`‚³‚ê‚Ä‚¢‚È‚¢
+	// è…°ãŒæœªè¨­å®šã€ã¾ãŸã¯ã‚¢ã‚¿ãƒƒãƒã•ã‚Œã¦ã„ãªã„
 	if (rootFrameIndex_ == -1) return VGet(0.0f, 0.0f, 0.0f);
 	if (anim.attachNo == -1) return VGet(0.0f, 0.0f, 0.0f);
 
@@ -352,7 +352,7 @@ VECTOR AnimationController::GetRootLocalPos(const Animation& anim) const
 
 VECTOR AnimationController::CalcRootMove(const Animation& anim) const
 {
-	// ‘Å‚¿Á‚³‚È‚¢ƒAƒjƒA˜‚ª–¢İ’èAƒAƒ^ƒbƒ`‚³‚ê‚Ä‚¢‚È‚¢
+	// æ‰“ã¡æ¶ˆã•ãªã„ã‚¢ãƒ‹ãƒ¡ã€è…°ãŒæœªè¨­å®šã€ã‚¢ã‚¿ãƒƒãƒã•ã‚Œã¦ã„ãªã„
 	if (!anim.isCancelRootMove) return VGet(0.0f, 0.0f, 0.0f);
 	if (rootFrameIndex_ == -1) return VGet(0.0f, 0.0f, 0.0f);
 	if (anim.attachNo == -1) return VGet(0.0f, 0.0f, 0.0f);
@@ -362,7 +362,7 @@ VECTOR AnimationController::CalcRootMove(const Animation& anim) const
 
 MATRIX AnimationController::GetRootLocalMat(const Animation& anim) const
 {
-	// ˜‚ª–¢İ’èA‚Ü‚½‚ÍƒAƒ^ƒbƒ`‚³‚ê‚Ä‚¢‚È‚¢
+	// è…°ãŒæœªè¨­å®šã€ã¾ãŸã¯ã‚¢ã‚¿ãƒƒãƒã•ã‚Œã¦ã„ãªã„
 	if (rootFrameIndex_ == -1) return MGetIdent();
 	if (anim.attachNo == -1) return MGetIdent();
 
@@ -371,35 +371,35 @@ MATRIX AnimationController::GetRootLocalMat(const Animation& anim) const
 
 float AnimationController::CalcRootYaw(const Animation& anim, const MATRIX& rootParentMat) const
 {
-	// ‘Å‚¿Á‚³‚È‚¢ƒAƒjƒA˜‚ª–¢İ’èAƒAƒ^ƒbƒ`‚³‚ê‚Ä‚¢‚È‚¢
+	// æ‰“ã¡æ¶ˆã•ãªã„ã‚¢ãƒ‹ãƒ¡ã€è…°ãŒæœªè¨­å®šã€ã‚¢ã‚¿ãƒƒãƒã•ã‚Œã¦ã„ãªã„
 	if (!anim.isCancelRootRot) return 0.0f;
 	if (rootFrameIndex_ == -1) return 0.0f;
 	if (anim.attachNo == -1) return 0.0f;
 
-	// ‘ª‚é²‚ÍÄ¶ŠJn‚Ìp¨‚ÅŒˆ‚ß‚é(“r’†‚Å²‚ª“ü‚ê‘Ö‚í‚ç‚È‚¢‚æ‚¤‚É)
+	// æ¸¬ã‚‹è»¸ã¯å†ç”Ÿé–‹å§‹æ™‚ã®å§¿å‹¢ã§æ±ºã‚ã‚‹(é€”ä¸­ã§è»¸ãŒå…¥ã‚Œæ›¿ã‚ã‚‰ãªã„ã‚ˆã†ã«)
 	VECTOR yawAxis = PickRootYawAxis(anim.rootStartMat, rootParentMat);
 
-	// Ä¶ŠJn‚Ì˜‚Ì¶‰E‚ÌŠp“x
+	// å†ç”Ÿé–‹å§‹æ™‚ã®è…°ã®å·¦å³ã®è§’åº¦
 	float startYaw = CalcAxisWorldYaw(yawAxis, anim.rootStartMat, rootParentMat);
 
-	// ¡‚Ì˜‚Ì¶‰E‚ÌŠp“x
+	// ä»Šã®è…°ã®å·¦å³ã®è§’åº¦
 	float nowYaw = CalcAxisWorldYaw(yawAxis, GetRootLocalMat(anim), rootParentMat);
 
-	// ·‚ğ -ƒÎ‚©‚çƒÎ‚Ì”ÍˆÍ‚É‚»‚ë‚¦‚é
+	// å·®ã‚’ -Ï€ã‹ã‚‰Ï€ã®ç¯„å›²ã«ãã‚ãˆã‚‹
 	return Math::NormalizeAngle(nowYaw - startYaw);
 }
 
 VECTOR AnimationController::PickRootYawAxis(const MATRIX& rootLocalMat, const MATRIX& rootParentMat) const
 {
-	// ˜‚ÌZ²‚ÆX²‚ğAƒ[ƒ‹ƒh‚ÌŒü‚«‚É’¼‚·
+	// è…°ã®Zè»¸ã¨Xè»¸ã‚’ã€ãƒ¯ãƒ¼ãƒ«ãƒ‰ã®å‘ãã«ç›´ã™
 	VECTOR axisZWorld = VTransformSR(VTransformSR(ROOT_AXIS_Z, rootLocalMat), rootParentMat);
 	VECTOR axisXWorld = VTransformSR(VTransformSR(ROOT_AXIS_X, rootLocalMat), rootParentMat);
 
-	// ã‰º‚ğ–³‹‚µ‚½’·‚³(^ãE^‰º‚ğŒü‚¢‚Ä‚¢‚é²‚Í’Z‚­‚È‚èAŠp“x‚ª‘ª‚ê‚È‚¢)
+	// ä¸Šä¸‹ã‚’ç„¡è¦–ã—ãŸé•·ã•(çœŸä¸Šãƒ»çœŸä¸‹ã‚’å‘ã„ã¦ã„ã‚‹è»¸ã¯çŸ­ããªã‚Šã€è§’åº¦ãŒæ¸¬ã‚Œãªã„)
 	float axisZFlatLength = sqrtf(axisZWorld.x * axisZWorld.x + axisZWorld.z * axisZWorld.z);
 	float axisXFlatLength = sqrtf(axisXWorld.x * axisXWorld.x + axisXWorld.z * axisXWorld.z);
 
-	// …•½‚É‹ß‚¢•û‚Ì²‚ğg‚¤
+	// æ°´å¹³ã«è¿‘ã„æ–¹ã®è»¸ã‚’ä½¿ã†
 	if (axisZFlatLength >= axisXFlatLength) return ROOT_AXIS_Z;
 
 	return ROOT_AXIS_X;
@@ -407,10 +407,10 @@ VECTOR AnimationController::PickRootYawAxis(const MATRIX& rootLocalMat, const MA
 
 float AnimationController::CalcAxisWorldYaw(const VECTOR& localAxis, const MATRIX& rootLocalMat, const MATRIX& rootParentMat) const
 {
-	// ˜‚Ìƒ[ƒJƒ‹‚Ì² ¨ e‚Ì‹óŠÔ ¨ ƒ[ƒ‹ƒh‚Ì‡‚ÉŒü‚«‚¾‚¯•ÏŠ·‚·‚é
+	// è…°ã®ãƒ­ãƒ¼ã‚«ãƒ«ã®è»¸ â†’ è¦ªã®ç©ºé–“ â†’ ãƒ¯ãƒ¼ãƒ«ãƒ‰ã®é †ã«å‘ãã ã‘å¤‰æ›ã™ã‚‹
 	VECTOR axisInParent = VTransformSR(localAxis, rootLocalMat);
 	VECTOR axisWorld = VTransformSR(axisInParent, rootParentMat);
 
-	// moveDir_ ‚©‚ç angle_.y ‚ğo‚·‚Æ‚«‚Æ“¯‚¶®‚ÅA¶‰E‚ÌŠp“x‚É‚·‚é
+	// moveDir_ ã‹ã‚‰ angle_.y ã‚’å‡ºã™ã¨ãã¨åŒã˜å¼ã§ã€å·¦å³ã®è§’åº¦ã«ã™ã‚‹
 	return atan2f(axisWorld.x, axisWorld.z);
 }

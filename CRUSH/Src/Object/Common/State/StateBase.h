@@ -1,31 +1,31 @@
-#pragma once
+ï»¿#pragma once
 
-//Ž‚¿Žå‚ÌŒ^‚ÆƒXƒe[ƒgID‚ÌŒ^‚ðƒeƒ“ƒvƒŒ[ƒg‚ÅŽó‚¯Žæ‚é
+//æŒã¡ä¸»ã®åž‹ã¨ã‚¹ãƒ†ãƒ¼ãƒˆIDã®åž‹ã‚’ãƒ†ãƒ³ãƒ—ãƒ¬ãƒ¼ãƒˆã§å—ã‘å–ã‚‹
 template <typename TOwner, typename TStateId>
 
 class StateBase
 {
 public:
 
-	// ƒfƒXƒgƒ‰ƒNƒ^
+	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	virtual ~StateBase(void) = default;
 
 	/// <summary>
-	/// ƒXƒe[ƒg‚É“ü‚Á‚½‚Æ‚«‚É1“x‚¾‚¯ŒÄ‚Î‚ê‚é
+	/// ã‚¹ãƒ†ãƒ¼ãƒˆã«å…¥ã£ãŸã¨ãã«1åº¦ã ã‘å‘¼ã°ã‚Œã‚‹
 	/// </summary>
-	/// <param name="owner">Ž‚¿Žå</param>
+	/// <param name="owner">æŒã¡ä¸»</param>
 	virtual void Enter(TOwner& owner) {}
 
 	/// <summary>
-	/// ŽŸ‚ÉØ‚è‘Ö‚¦‚½‚¢ƒXƒe[ƒgID‚ð•Ô‚·
+	/// æ¬¡ã«åˆ‡ã‚Šæ›¿ãˆãŸã„ã‚¹ãƒ†ãƒ¼ãƒˆIDã‚’è¿”ã™
 	/// </summary>
-	/// <param name="owner">Ž‚¿Žå</param>
-	/// <returns>ƒXƒe[ƒgID</returns>
+	/// <param name="owner">æŒã¡ä¸»</param>
+	/// <returns>ã‚¹ãƒ†ãƒ¼ãƒˆID</returns>
 	virtual TStateId Update(TOwner& owner) = 0;
 
 	/// <summary>
-	/// ƒXƒe[ƒg‚©‚ço‚é‚Æ‚«‚É1“x‚¾‚¯ŒÄ‚Î‚ê‚é
+	/// ã‚¹ãƒ†ãƒ¼ãƒˆã‹ã‚‰å‡ºã‚‹ã¨ãã«1åº¦ã ã‘å‘¼ã°ã‚Œã‚‹
 	/// </summary>
-	/// <param name="owner">Ž‚¿Žå</param>
+	/// <param name="owner">æŒã¡ä¸»</param>
 	virtual void Exit(TOwner& owner) {}
 };

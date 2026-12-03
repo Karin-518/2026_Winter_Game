@@ -1,12 +1,12 @@
-#pragma once
+ï»¿#pragma once
 #include <string>
 
-// ƒTƒEƒ“ƒhID
+// ã‚µã‚¦ãƒ³ãƒ‰ID
 enum class SOUND_ID
 {
 	NON = -1,
 
-	// ƒVƒXƒeƒ€Œn
+	// ã‚·ã‚¹ãƒ†ãƒ ç³»
 	TITLE_PUSH_BUTTON,
 	SYS_BUTTON_DECIDE,
 	SYS_BUTTON_CANCEL,
@@ -16,14 +16,14 @@ enum class SOUND_ID
 	SYS_CLEAR,
 	SYS_GAMEOVER,
 
-	// BGMŒn
+	// BGMç³»
 	BGM_TITLE,
 	BGM_BATTLE_1,
 	BGM_BATTLE_2,
 	BGM_GAMEOVER,
 	BGM_GAMECLEAR,
 
-	// ƒvƒŒƒCƒ„[Œn
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ç³»
 	SE_PLAYER_MOVE,
 	SE_PLAYER_SWING_1,
 	SE_PLAYER_SWING_2,
@@ -32,7 +32,7 @@ enum class SOUND_ID
 	SE_PLAYER_LOCK_ON,
 	SE_PLAYER_CAMERA_RESET,
 
-	// “GŒn
+	// æ•µç³»
 	SE_BOSS_ROAR,
 	SE_BOSS_MOVE,
 	SE_BOSS_BITE_SIGN,
@@ -48,22 +48,22 @@ enum class SOUND_ID
 	SE_BOSS_DEAD,
 };
 
-// “Ç‚Ýž‚ÞƒV[ƒ“
+// èª­ã¿è¾¼ã‚€ã‚·ãƒ¼ãƒ³
 enum class LoadScene
 {
-	SYSTEM,		// ƒVƒXƒeƒ€
-	TITLE,		// ƒ^ƒCƒgƒ‹
-	GAME,		// ƒQ[ƒ€
+	SYSTEM,		// ã‚·ã‚¹ãƒ†ãƒ 
+	TITLE,		// ã‚¿ã‚¤ãƒˆãƒ«
+	GAME,		// ã‚²ãƒ¼ãƒ 
 };
 
-// ƒTƒEƒ“ƒh‘®«
+// ã‚µã‚¦ãƒ³ãƒ‰å±žæ€§
 struct SoundData
 {
-	std::string path;	// ƒTƒEƒ“ƒh‚ÌƒpƒX
-	int volume;			// ‰¹—Êi0`255j
+	std::string path;	// ã‚µã‚¦ãƒ³ãƒ‰ã®ãƒ‘ã‚¹
+	int volume;			// éŸ³é‡ï¼ˆ0ï½ž255ï¼‰
 };
 
-// ƒTƒEƒ“ƒh‚Ìî•ñ
+// ã‚µã‚¦ãƒ³ãƒ‰ã®æƒ…å ±
 struct SoundResource
 {
 	int handle;

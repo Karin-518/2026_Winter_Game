@@ -1,4 +1,4 @@
-#include "../../Input/InputManager.h"
+ï»¿#include "../../Input/InputManager.h"
 #include "../../Audio/AudioManager.h"
 #include "../../Common/Collision/Collision.h"
 #include "../SceneManager.h"
@@ -37,17 +37,17 @@ void GameOver::Update(void)
 {
 	if (InputManager::GetInstance()->IsActionUp(INPUT_INFO::ACTION::DECIDE))
 	{
-		// ƒ^ƒCƒgƒ‹‚Ö
+		// ã‚¿ã‚¤ãƒˆãƒ«ã¸
 		SceneManager::GetInstance()->JumpScene(std::make_shared<TitleScene>());
 		return;
 	}
 
-	// ƒ{ƒ^ƒ“‚ÌƒAƒ‹ƒtƒ@’l‚ğ•Ï‰»‚³‚¹‚é
+	// ãƒœã‚¿ãƒ³ã®ã‚¢ãƒ«ãƒ•ã‚¡å€¤ã‚’å¤‰åŒ–ã•ã›ã‚‹
 	if (isIncreasing_)
 	{
 		alpha_ += 5.0f;
 
-		// ‘‰Á‚ªÅ‘å‚É‚È‚Á‚½‚çŒ¸­‚ÉØ‚è‘Ö‚¦‚é
+		// å¢—åŠ ãŒæœ€å¤§ã«ãªã£ãŸã‚‰æ¸›å°‘ã«åˆ‡ã‚Šæ›¿ãˆã‚‹
 		if (alpha_ >= 255.0f)
 		{
 			alpha_ = 255.0f;
@@ -56,9 +56,9 @@ void GameOver::Update(void)
 	}
 	else
 	{
-		alpha_ -= 5.0f; // Œ¸­‘¬“x
+		alpha_ -= 5.0f; // æ¸›å°‘é€Ÿåº¦
 
-		// Œ¸­‚ªÅ¬‚É‚È‚Á‚½‚ç‘‰Á‚ÉØ‚è‘Ö‚¦‚é
+		// æ¸›å°‘ãŒæœ€å°ã«ãªã£ãŸã‚‰å¢—åŠ ã«åˆ‡ã‚Šæ›¿ãˆã‚‹
 		if (alpha_ <= 0.0f)
 		{
 			alpha_ = 0.0f;
@@ -70,7 +70,7 @@ void GameOver::Update(void)
 void GameOver::Draw(void)
 {
 	DrawBox(0, 0, 1024, 640, 0x000000, true);
-	DrawString(420, 200, "ƒQ[ƒ€ƒI[ƒo[", 0xffffff);
+	DrawString(420, 200, "ã‚²ãƒ¼ãƒ ã‚ªãƒ¼ãƒãƒ¼", 0xffffff);
 
 	SetDrawBlendMode(DX_BLENDMODE_ALPHA, static_cast<int>(alpha_));
 	DrawString(400, 500, "Press Space to Title", 0xffffff, true);

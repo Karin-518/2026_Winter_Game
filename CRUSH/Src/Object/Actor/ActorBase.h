@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include <vector>
 #include <DxLib.h>
 #include "../../Resource/ResourceManager.h"
@@ -14,159 +14,159 @@ class ActorBase
 {
 public:
 
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	ActorBase(void);
 
-	// ƒfƒXƒgƒ‰ƒNƒ^
+	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	virtual ~ActorBase(void);
 
-	// ‰Šú‰»
+	// åˆæœŸåŒ–
 	void Init(void);
 
-	// “Ç‚İ‚İ
+	// èª­ã¿è¾¼ã¿
 	void Load(void);
 
-	// “Ç‚İ‚İŒã
+	// èª­ã¿è¾¼ã¿å¾Œ
 	void LoadEnd(void);
 
-	// XV
+	// æ›´æ–°
 	virtual void Update(void);
 
-	// •`‰æ
+	// æç”»
 	virtual void Draw(void);
 
-	// ‰ğ•ú
+	// è§£æ”¾
 	virtual void Release(void);
 
-	// À•W‚ğæ“¾
+	// åº§æ¨™ã‚’å–å¾—
 	const VECTOR& GetPos(void) const { return pos_; }
 
-	// ’n–Ê”»’è‚Ì‘Šè‚ğ“o˜^
+	// åœ°é¢åˆ¤å®šã®ç›¸æ‰‹ã‚’ç™»éŒ²
 	void AddGroundModel(const ColliderModel* model);
 
-	// •Ç”»’è‚Ì‘Šè‚ğ“o˜^
+	// å£åˆ¤å®šã®ç›¸æ‰‹ã‚’ç™»éŒ²
 	void AddWallModel(const ColliderModel* model);
 
-	// ‰Ÿ‚µo‚µ”»’è‚Ì‘Šè‚ğ“o˜^
+	// æŠ¼ã—å‡ºã—åˆ¤å®šã®ç›¸æ‰‹ã‚’ç™»éŒ²
 	void AddPushTarget(const Pushbox* pushbox);
 
-	// UŒ‚‚ª“–‚½‚è‚»‚¤‚È‚Æ‚«‚ÉŒÄ‚Î‚ê‚é
+	// æ”»æ’ƒãŒå½“ãŸã‚Šãã†ãªã¨ãã«å‘¼ã°ã‚Œã‚‹
 	virtual bool OnHit(const HitInfo& hitInfo) { return false; }
 
-	// ©•ª‚ÌUŒ‚‚ª“–‚½‚Á‚½‚ÉŒÄ‚Î‚ê‚é
+	// è‡ªåˆ†ã®æ”»æ’ƒãŒå½“ãŸã£ãŸæ™‚ã«å‘¼ã°ã‚Œã‚‹
 	virtual void OnAttackHit(void) {}
 
-	// ‘Ì‚Ì”¼Œa
+	// ä½“ã®åŠå¾„
 	float GetBodyRadius(void) const;
 
-	// Œü‚¢‚Ä‚¢‚é•ûŒü
+	// å‘ã„ã¦ã„ã‚‹æ–¹å‘
 	VECTOR GetForward(void) const { return { sinf(angle_.y), 0.0f, cosf(angle_.y) }; }
 
-	// ˆÚ“®•ûŒü‚Öi‚Ş
+	// ç§»å‹•æ–¹å‘ã¸é€²ã‚€
 	void MoveByDir(float speed);
 
 protected:
 
-	// ƒAƒjƒ[ƒVƒ‡ƒ“§Œä
+	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³åˆ¶å¾¡
 	AnimationController* animationController_;
 
-	// ƒAƒjƒ[ƒVƒ‡ƒ“í•Ê
+	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ç¨®åˆ¥
 	int animType_;
 
-	// ƒ‚ƒfƒ‹î•ñ
-	// ƒ‚ƒfƒ‹‚Ìƒnƒ“ƒhƒ‹
+	// ãƒ¢ãƒ‡ãƒ«æƒ…å ±
+	// ãƒ¢ãƒ‡ãƒ«ã®ãƒãƒ³ãƒ‰ãƒ«
 	int modelId_;
 
-	// À•W
+	// åº§æ¨™
 	VECTOR pos_;
 
-	// Šp“x
+	// è§’åº¦
 	VECTOR angle_;
 
-	// ƒ[ƒJƒ‹Šp“x
+	// ãƒ­ãƒ¼ã‚«ãƒ«è§’åº¦
 	VECTOR localAngle_;
 	
-	// ‘å‚«‚³
+	// å¤§ãã•
 	VECTOR scale_;
 
-	// ‘«Œ³‚Ìü•ª(’n–Ê”»’è—p)
+	// è¶³å…ƒã®ç·šåˆ†(åœ°é¢åˆ¤å®šç”¨)
 	ColliderLine* groundLine_;
 
-	// ‘Ì‚ÌƒJƒvƒZƒ‹(•Ç”»’è—p)
+	// ä½“ã®ã‚«ãƒ—ã‚»ãƒ«(å£åˆ¤å®šç”¨)
 	ColliderCapsule* bodyCapsule_;
 
-	// ’n–Ê”»’è‚Ì‘Šè
+	// åœ°é¢åˆ¤å®šã®ç›¸æ‰‹
 	std::vector<const ColliderModel*> groundModels_;
 
-	// •Ç”»’è‚Ì‘Šè
+	// å£åˆ¤å®šã®ç›¸æ‰‹
 	std::vector<const ColliderModel*> wallModels_;
 
-	// ‰Ÿ‚µo‚µ”»’è‚Ì‘Šè
+	// æŠ¼ã—å‡ºã—åˆ¤å®šã®ç›¸æ‰‹
 	std::vector<const Pushbox*> pushTargets_;
 
-	// ƒpƒbƒh“ü—Í’l‚Ì•âŠÔ
+	// ãƒ‘ãƒƒãƒ‰å…¥åŠ›å€¤ã®è£œé–“
 	VECTOR preInputDir_;
 
-	// ˆÚ“®•ûŒü
+	// ç§»å‹•æ–¹å‘
 	VECTOR moveDir_;
 
-	// ƒWƒƒƒ“ƒv—Í
+	// ã‚¸ãƒ£ãƒ³ãƒ—åŠ›
 	float jumpPow_;
 
-	// ƒŠƒ\[ƒXƒ[ƒh
+	// ãƒªã‚½ãƒ¼ã‚¹ãƒ­ãƒ¼ãƒ‰
 	virtual void InitLoad(void) = 0;
 
-	// ‘å‚«‚³A‰ñ“]AÀ•W‚Ì‰Šú‰»
+	// å¤§ãã•ã€å›è»¢ã€åº§æ¨™ã®åˆæœŸåŒ–
 	virtual void InitTransform(void) = 0;
 
-	// “–‚½‚è”»’è‚Ìì¬(”h¶ƒNƒ‰ƒX‚ÅŒ`‚Æ‘å‚«‚³‚ğŒˆ‚ß‚é)
+	// å½“ãŸã‚Šåˆ¤å®šã®ä½œæˆ(æ´¾ç”Ÿã‚¯ãƒ©ã‚¹ã§å½¢ã¨å¤§ãã•ã‚’æ±ºã‚ã‚‹)
 	virtual void InitCollider(void) = 0;
 
-	// ƒAƒjƒ[ƒVƒ‡ƒ“‚Ì‰Šú‰»
+	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®åˆæœŸåŒ–
 	virtual void InitAnimation(void) = 0;
 
-	// ‰Šú‰»Œã‚ÌŒÂ•Êˆ—
+	// åˆæœŸåŒ–å¾Œã®å€‹åˆ¥å‡¦ç†
 	virtual void InitPost(void) = 0;
 
-	// ’x‰„‰ñ“]ˆ—
+	// é…å»¶å›è»¢å‡¦ç†
 	void DelayRotate(void);
 
-	// ƒŠƒ\[ƒX‚©‚çƒAƒjƒ[ƒVƒ‡ƒ“‚ğ“o˜^‚·‚é
+	// ãƒªã‚½ãƒ¼ã‚¹ã‹ã‚‰ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’ç™»éŒ²ã™ã‚‹
 	void AddAnimation(int type, ResourceManager::SRC src, float speed);
 
-	// ƒAƒjƒ[ƒVƒ‡ƒ“’Ç‰Á‚Ìƒeƒ“ƒvƒŒ[ƒg
+	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³è¿½åŠ ã®ãƒ†ãƒ³ãƒ—ãƒ¬ãƒ¼ãƒˆ
 	template <typename T>
 	void AddAnimation(T type, ResourceManager::SRC src, float speed)
 	{
 		AddAnimation(static_cast<int>(type), src, speed);
 	}
 
-	// ˜‚ÌeƒtƒŒ[ƒ€‚Ìs—ñ
+	// è…°ã®è¦ªãƒ•ãƒ¬ãƒ¼ãƒ ã®è¡Œåˆ—
 	MATRIX CalcRootParentMatrix(void) const;
 
 private:
 	
-	// ‰Ÿ‚µo‚µ”»’è‚Ì‘Šè‚©‚ç‰Ÿ‚µo‚³‚ê‚é
+	// æŠ¼ã—å‡ºã—åˆ¤å®šã®ç›¸æ‰‹ã‹ã‚‰æŠ¼ã—å‡ºã•ã‚Œã‚‹
 	void CollisionPush(void);
 
-	// ‘Šè‚ÌƒJƒvƒZƒ‹1‚Â‚©‚ç‰Ÿ‚µo‚³‚ê‚é
+	// ç›¸æ‰‹ã®ã‚«ãƒ—ã‚»ãƒ«1ã¤ã‹ã‚‰æŠ¼ã—å‡ºã•ã‚Œã‚‹
 	void PushOutFrom(const Pushbox& pushbox);
 
-	// ‰Ÿ‚µo‚·Œü‚«iXZ•½–Êj
+	// æŠ¼ã—å‡ºã™å‘ãï¼ˆXZå¹³é¢ï¼‰
 	VECTOR CalcPushDir(const VECTOR& diffXZ, float distXZ) const;
 
-	// •Ç‚©‚ç‰Ÿ‚µo‚·
+	// å£ã‹ã‚‰æŠ¼ã—å‡ºã™
 	void CollisionWall(void);
 
-	// ’n–Ê‚É‡‚í‚¹‚é
+	// åœ°é¢ã«åˆã‚ã›ã‚‹
 	void CollisionGround(void);
 
-	// “–‚½‚è”»’è‚Ì‰ğ•ú
+	// å½“ãŸã‚Šåˆ¤å®šã®è§£æ”¾
 	void ReleaseCollider(void);
 
-	// ƒ‚ƒfƒ‹‚É‰ñ“]‚ğİ’è
+	// ãƒ¢ãƒ‡ãƒ«ã«å›è»¢ã‚’è¨­å®š
 	void ApplyModelRot(void);
 
-	// ƒ‚ƒfƒ‹‚ÉÀ•W‚ğİ’è
+	// ãƒ¢ãƒ‡ãƒ«ã«åº§æ¨™ã‚’è¨­å®š
 	void ApplyModelPos(void);
 };

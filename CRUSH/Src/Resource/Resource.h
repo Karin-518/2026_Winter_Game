@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include <string>
 #include <vector>
 
@@ -6,7 +6,7 @@ class Resource
 {
 public:
 	
-	// ƒŠƒ\[ƒXƒ^ƒCƒv
+	// ãƒªã‚½ãƒ¼ã‚¹ã‚¿ã‚¤ãƒ—
 	enum class TYPE
 	{
 		NONE,
@@ -16,68 +16,68 @@ public:
 		EFFEKSEER,
 	};
 
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	Resource(void);
 
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	Resource(TYPE type, const std::string& path);
 	
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^(IMGS—p)
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿(IMGSç”¨)
 	Resource(TYPE type, const std::string& path, int numX, int numY, int sizeX, int sizeY);
 
-	// ƒfƒXƒgƒ‰ƒNƒ^
+	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	~Resource(void);
 
-	// “Ç‚İ‚İ
+	// èª­ã¿è¾¼ã¿
 	void Load(void);
 
-	// ‰ğ•ú
+	// è§£æ”¾
 	void Release(void);
 
-	// ƒ‚ƒfƒ‹‚ğ•¡»‚µ‚ÄA‚»‚Ìƒnƒ“ƒhƒ‹‚ğ•Ô‚·
+	// ãƒ¢ãƒ‡ãƒ«ã‚’è¤‡è£½ã—ã¦ã€ãã®ãƒãƒ³ãƒ‰ãƒ«ã‚’è¿”ã™
 	int DuplicateModel(void);
 
-	// •¡”‰æ‘œƒnƒ“ƒhƒ‹‚ğ•Ê”z—ñ‚ÉƒRƒs[
+	// è¤‡æ•°ç”»åƒãƒãƒ³ãƒ‰ãƒ«ã‚’åˆ¥é…åˆ—ã«ã‚³ãƒ”ãƒ¼
 	void CopyHandle(int* imgs) const;
 
-	// í—Ş
+	// ç¨®é¡
 	TYPE GetType(void) const { return type_; }
 
-	// ‰æ‘œEƒ‚ƒfƒ‹‚Ìƒnƒ“ƒhƒ‹
+	// ç”»åƒãƒ»ãƒ¢ãƒ‡ãƒ«ã®ãƒãƒ³ãƒ‰ãƒ«
 	int GetHandleId(void) const { return handleId_; }
 
-	// “Ç‚İ‚İÏ‚İ‚©
+	// èª­ã¿è¾¼ã¿æ¸ˆã¿ã‹
 	bool IsLoaded(void) const;
 
 private:
 
-	// ƒŠƒ\[ƒXƒ^ƒCƒv
+	// ãƒªã‚½ãƒ¼ã‚¹ã‚¿ã‚¤ãƒ—
 	TYPE type_;
 
-	// ƒŠƒ\[ƒX‚Ì“Ç‚İ‚İæ
+	// ãƒªã‚½ãƒ¼ã‚¹ã®èª­ã¿è¾¼ã¿å…ˆ
 	std::string path_;
 
-	// ‰æ‘œ‚Æƒ‚ƒfƒ‹‚Ìƒnƒ“ƒhƒ‹ID
+	// ç”»åƒã¨ãƒ¢ãƒ‡ãƒ«ã®ãƒãƒ³ãƒ‰ãƒ«ID
 	int handleId_;
 
-	// •ªŠ„‰æ‘œ‚Ìƒnƒ“ƒhƒ‹
+	// åˆ†å‰²ç”»åƒã®ãƒãƒ³ãƒ‰ãƒ«
 	std::vector<int> handleIds_;
 
-	// •ªŠ„‰æ‘œ‚Ì•ªŠ„”‚ÆƒTƒCƒY
+	// åˆ†å‰²ç”»åƒã®åˆ†å‰²æ•°ã¨ã‚µã‚¤ã‚º
 	int numX_;
 	int numY_;
 	int sizeX_;
 	int sizeY_;
 
-	// ƒ‚ƒfƒ‹•¡»—p
+	// ãƒ¢ãƒ‡ãƒ«è¤‡è£½ç”¨
 	std::vector<int> duplicateModelIds_;
 
-	// •ªŠ„‰æ‘œ‚Ì“Ç‚İ‚İ
+	// åˆ†å‰²ç”»åƒã®èª­ã¿è¾¼ã¿
 	void LoadImgs(void);
 
-	// •ªŠ„‰æ‘œ‚Ì‰ğ•ú
+	// åˆ†å‰²ç”»åƒã®è§£æ”¾
 	void ReleaseImgs(void);
 
-	// ƒ‚ƒfƒ‹(•¡»‚ğŠÜ‚Ş)‚Ì‰ğ•ú
+	// ãƒ¢ãƒ‡ãƒ«(è¤‡è£½ã‚’å«ã‚€)ã®è§£æ”¾
 	void ReleaseModel(void);
 };

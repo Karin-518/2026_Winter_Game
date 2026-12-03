@@ -1,56 +1,56 @@
-#pragma once
+ï»¿#pragma once
 
 class Loading
 {
 public:
 
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	Loading(void);
 
-	// ƒfƒXƒgƒ‰ƒNƒ^
+	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	~Loading(void);
 
-	// ‰Šú‰»
+	// åˆæœŸåŒ–
 	void Init(void);
 
-	// “Ç‚İ‚İ
+	// èª­ã¿è¾¼ã¿
 	void Load(void);
 
-	// XV
+	// æ›´æ–°
 	void Update(void);
 
-	// •`‰æ
+	// æç”»
 	void Draw(void);
 
-	// ‰ğ•ú
+	// è§£æ”¾
 	void Release(void);
 	
-	// ”ñ“¯Šúƒ[ƒh‚ÌŠJn
+	// éåŒæœŸãƒ­ãƒ¼ãƒ‰ã®é–‹å§‹
 	void StartAsyncLoad(void);
 	
-	// ”ñ“¯Šúƒ[ƒh‚ÌI—¹
+	// éåŒæœŸãƒ­ãƒ¼ãƒ‰ã®çµ‚äº†
 	void EndAsyncLoad(void);
 
-	// ƒ[ƒh’†‚©‚ğ•Ô‚·
+	// ãƒ­ãƒ¼ãƒ‰ä¸­ã‹ã‚’è¿”ã™
 	bool IsLoading(void) { return isLoading_; }
 
 private:
 
-	// Å’á‚Å‚àƒ[ƒh‰æ–Ê‚ğ•\¦‚·‚éŠÔ
-	static constexpr int MIN_LOAD_TIME = 60;	// 60fps(1•b) * x
+	// æœ€ä½ã§ã‚‚ãƒ­ãƒ¼ãƒ‰ç”»é¢ã‚’è¡¨ç¤ºã™ã‚‹æ™‚é–“
+	static constexpr int MIN_LOAD_TIME = 60;	// 60fps(1ç§’) * x
 
-	// ‰æ‘œƒnƒ“ƒhƒ‹
+	// ç”»åƒãƒãƒ³ãƒ‰ãƒ«
 	int handle_;
 
-	// XÀ•W
+	// Xåº§æ¨™
 	float posX_;
 
-	// YÀ•W
+	// Yåº§æ¨™
 	float posY_;
 
-	// ƒ[ƒh’†‚Ì”»’è—p
+	// ãƒ­ãƒ¼ãƒ‰ä¸­ã®åˆ¤å®šç”¨
 	bool isLoading_;
 
-	// Å’á‚Å‚àƒ[ƒh‰æ–Ê‚ğ•\¦‚·‚éŠÔ‚Ì”ÍˆÍ
+	// æœ€ä½ã§ã‚‚ãƒ­ãƒ¼ãƒ‰ç”»é¢ã‚’è¡¨ç¤ºã™ã‚‹æ™‚é–“ã®ç¯„å›²
 	int loadTimer_;
 };

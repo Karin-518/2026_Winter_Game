@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "../../../Common/State/StateBase.h"
 #include "PlayerState.h"
 
@@ -14,6 +14,6 @@ public:
 
 private:
 
-	// ‰ñ”ğ‚ğn‚ß‚Ä‚©‚ç‚ÌŒo‰ßƒtƒŒ[ƒ€
+	// å›é¿ã‚’å§‹ã‚ã¦ã‹ã‚‰ã®çµŒéãƒ•ãƒ¬ãƒ¼ãƒ 
 	int frame_ = 0;
 };

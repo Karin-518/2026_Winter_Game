@@ -1,14 +1,14 @@
-#include "../../../Resource/ResourceManager.h"
+ï»¿#include "../../../Resource/ResourceManager.h"
 #include "../../../Common/Math/Math.h"
 
 #include "SkyDome.h"
 
 namespace
 {
-	// ƒ‚ƒfƒ‹‚Ì‘å‚«‚³
+	// ãƒ¢ãƒ‡ãƒ«ã®å¤§ãã•
 	constexpr float SCALE = 50.0f;
 
-	// ƒ‚ƒfƒ‹‚Ì‰ñ“]
+	// ãƒ¢ãƒ‡ãƒ«ã®å›è»¢
 	constexpr float ANGLE = 0.01f;
 }
 
@@ -39,7 +39,7 @@ void SkyDome::Init(void)
 
 void SkyDome::Load(void)
 {
-	// ƒXƒe[ƒWƒ‚ƒfƒ‹‚Ì“Ç‚İ‚İ
+	// ã‚¹ãƒ†ãƒ¼ã‚¸ãƒ¢ãƒ‡ãƒ«ã®èª­ã¿è¾¼ã¿
 	modelId_ = ResourceManager::GetInstance()->Load(ResourceManager::SRC::SKYDOME).GetHandleId();
 }
 
@@ -56,7 +56,7 @@ void SkyDome::Update(void)
 
 void SkyDome::Draw(void)
 {
-	// ƒXƒe[ƒWƒ‚ƒfƒ‹•`‰æ
+	// ã‚¹ãƒ†ãƒ¼ã‚¸ãƒ¢ãƒ‡ãƒ«æç”»
 	MV1DrawModel(modelId_);
 }
 

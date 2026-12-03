@@ -1,4 +1,4 @@
-#include <cmath>
+ï»¿#include <cmath>
 #include "../../Application.h"
 #include "../../Common/Math/Math.h"
 #include "../../Common/Math/MatrixUtility.h"
@@ -12,10 +12,10 @@
 
 namespace
 {
-	// d—Í
+	// é‡åŠ›
 	constexpr float GRAVITY = 0.8f;
 
-	// ‚±‚ê‚æ‚è‰¡‚Ì‚¸‚ê‚ª¬‚³‚¢‚Æ‚«‚ÍA‰Ÿ‚µo‚·Œü‚«‚ªŒˆ‚ß‚ç‚ê‚È‚¢‚Æ‚İ‚È‚·
+	// ã“ã‚Œã‚ˆã‚Šæ¨ªã®ãšã‚ŒãŒå°ã•ã„ã¨ãã¯ã€æŠ¼ã—å‡ºã™å‘ããŒæ±ºã‚ã‚‰ã‚Œãªã„ã¨ã¿ãªã™
 	constexpr float PUSH_DIR_MIN_DIST = 0.001f;
 }
 
@@ -42,62 +42,62 @@ ActorBase::~ActorBase(void)
 
 void ActorBase::Init(void)
 {
-	// Transform‰Šú‰»
+	// TransformåˆæœŸåŒ–
 	InitTransform();
 
-	// “–‚½‚è”»’è‚Ìì¬
+	// å½“ãŸã‚Šåˆ¤å®šã®ä½œæˆ
 	if (groundLine_ == nullptr &&
 		bodyCapsule_ == nullptr)
 	{
 		InitCollider();
 	}
 
-	// ƒAƒjƒ[ƒVƒ‡ƒ“‚Ì‰Šú‰»
+	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®åˆæœŸåŒ–
 	InitAnimation();
 
-	// ‰Šú‰»Œã‚ÌŒÂ•Êˆ—
+	// åˆæœŸåŒ–å¾Œã®å€‹åˆ¥å‡¦ç†
 	InitPost();
 }
 
 void ActorBase::Load(void)
 {
-	// ƒŠƒ\[ƒXƒ[ƒh
+	// ãƒªã‚½ãƒ¼ã‚¹ãƒ­ãƒ¼ãƒ‰
 	InitLoad();
 }
 
 void ActorBase::LoadEnd(void)
 {
-	// ‰Šú‰»
+	// åˆæœŸåŒ–
 	Init();
 }
 
 void ActorBase::Update(void)
 {
-	// ƒvƒŒƒCƒ„[‚Ì’x‰„‰ñ“]ˆ—
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®é…å»¶å›è»¢å‡¦ç†
 	DelayRotate();
 
-	// d—Í(‰Á‘¬“x‚ğ‘¬“x‚É‰ÁZ‚µ‚Ä‚¢‚­)
+	// é‡åŠ›(åŠ é€Ÿåº¦ã‚’é€Ÿåº¦ã«åŠ ç®—ã—ã¦ã„ã)
 	jumpPow_ -= GRAVITY;
 
-	// ƒvƒŒƒCƒ„[‚ÌÀ•W‚ÉˆÚ“®—Ê(‘¬“xAƒWƒƒƒ“ƒv—Í)‚ğ‰ÁZ‚·‚é
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®åº§æ¨™ã«ç§»å‹•é‡(é€Ÿåº¦ã€ã‚¸ãƒ£ãƒ³ãƒ—åŠ›)ã‚’åŠ ç®—ã™ã‚‹
 	pos_.y += jumpPow_;
 
-	// ‘Šè‚Ì‘Ì‚©‚ç‰Ÿ‚µo‚·
-	// •Ç”»’è‚æ‚èæ‚És‚¤‚Ì‚ÅA‰Ÿ‚µo‚³‚ê‚½æ‚ª•Ç‚Ì’†‚Å‚à•Ç”»’è‚Å–ß‚³‚ê‚é
+	// ç›¸æ‰‹ã®ä½“ã‹ã‚‰æŠ¼ã—å‡ºã™
+	// å£åˆ¤å®šã‚ˆã‚Šå…ˆã«è¡Œã†ã®ã§ã€æŠ¼ã—å‡ºã•ã‚ŒãŸå…ˆãŒå£ã®ä¸­ã§ã‚‚å£åˆ¤å®šã§æˆ»ã•ã‚Œã‚‹
 	CollisionPush();
 
-	// ƒXƒe[ƒW‚Æ‚Ì“–‚½‚è”»’è(•Ç ¨ ’n–Ê‚Ì‡)
-	// ƒ‚ƒfƒ‹‚ÉÀ•W‚ğ“n‚·‘O‚És‚¤‚Ì‚ÅA‰Ÿ‚µ–ß‚µ‚½ˆÊ’u‚ª‚»‚ÌƒtƒŒ[ƒ€‚Å”½‰f‚³‚ê‚é
+	// ã‚¹ãƒ†ãƒ¼ã‚¸ã¨ã®å½“ãŸã‚Šåˆ¤å®š(å£ â†’ åœ°é¢ã®é †)
+	// ãƒ¢ãƒ‡ãƒ«ã«åº§æ¨™ã‚’æ¸¡ã™å‰ã«è¡Œã†ã®ã§ã€æŠ¼ã—æˆ»ã—ãŸä½ç½®ãŒãã®ãƒ•ãƒ¬ãƒ¼ãƒ ã§åæ˜ ã•ã‚Œã‚‹
 	CollisionWall();
 	CollisionGround();
 
-	// ƒAƒjƒ[ƒVƒ‡ƒ“‚ÌXV
+	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®æ›´æ–°
 	animationController_->Update();
 
-	// ƒ‚ƒfƒ‹‚É‰ñ“]‚ğİ’è
+	// ãƒ¢ãƒ‡ãƒ«ã«å›è»¢ã‚’è¨­å®š
 	ApplyModelRot();
 
-	// ƒ‚ƒfƒ‹‚ÉÀ•W‚ğİ’è
+	// ãƒ¢ãƒ‡ãƒ«ã«åº§æ¨™ã‚’è¨­å®š
 	ApplyModelPos();
 }
 
@@ -107,7 +107,7 @@ void ActorBase::Draw(void)
 
 #ifdef _DEBUG
 
-	// “–‚½‚è”»’è‚ÌƒfƒoƒbƒO•\¦
+	// å½“ãŸã‚Šåˆ¤å®šã®ãƒ‡ãƒãƒƒã‚°è¡¨ç¤º
 	if (bodyCapsule_ != nullptr)
 	{
 		bodyCapsule_->Draw();
@@ -134,7 +134,7 @@ void ActorBase::Release(void)
 
 void ActorBase::AddGroundModel(const ColliderModel* model)
 {
-	// nullptr ‚Í“o˜^‚µ‚È‚¢
+	// nullptr ã¯ç™»éŒ²ã—ãªã„
 	if (model == nullptr) return;
 
 	groundModels_.push_back(model);
@@ -142,7 +142,7 @@ void ActorBase::AddGroundModel(const ColliderModel* model)
 
 void ActorBase::AddWallModel(const ColliderModel* model)
 {
-	// nullptr ‚Í“o˜^‚µ‚È‚¢
+	// nullptr ã¯ç™»éŒ²ã—ãªã„
 	if (model == nullptr) return;
 
 	wallModels_.push_back(model);
@@ -150,7 +150,7 @@ void ActorBase::AddWallModel(const ColliderModel* model)
 
 void ActorBase::AddPushTarget(const Pushbox* pushbox)
 {
-	// nullptr ‚Í“o˜^‚µ‚È‚¢
+	// nullptr ã¯ç™»éŒ²ã—ãªã„
 	if (pushbox == nullptr) return;
 
 	pushTargets_.push_back(pushbox);
@@ -158,7 +158,7 @@ void ActorBase::AddPushTarget(const Pushbox* pushbox)
 
 float ActorBase::GetBodyRadius(void) const
 {
-	// ƒJƒvƒZƒ‹‚ª‚È‚¯‚ê‚Î0
+	// ã‚«ãƒ—ã‚»ãƒ«ãŒãªã‘ã‚Œã°0
 	if (bodyCapsule_ == nullptr) return 0.0f;
 
 	return bodyCapsule_->GetRadius();
@@ -166,16 +166,16 @@ float ActorBase::GetBodyRadius(void) const
 
 void ActorBase::MoveByDir(float speed)
 {
-	// •ûŒü~ƒXƒs[ƒh‚ÅˆÚ“®—Ê‚ğì‚Á‚ÄAÀ•W‚É‘«‚µ‚ÄˆÚ“®
+	// æ–¹å‘Ã—ã‚¹ãƒ”ãƒ¼ãƒ‰ã§ç§»å‹•é‡ã‚’ä½œã£ã¦ã€åº§æ¨™ã«è¶³ã—ã¦ç§»å‹•
 	pos_ = VAdd(pos_, VScale(moveDir_, speed));
 }
 
 void ActorBase::DelayRotate(void)
 {
-	// ˆÚ“®•ûŒü‚©‚çŠp“x‚É•ÏŠ·‚·‚é
+	// ç§»å‹•æ–¹å‘ã‹ã‚‰è§’åº¦ã«å¤‰æ›ã™ã‚‹
 	float goal = atan2f(moveDir_.x, moveDir_.z);
 
-	// í‚ÉÅ’ZŒo˜H‚Å•âŠÔ
+	// å¸¸ã«æœ€çŸ­çµŒè·¯ã§è£œé–“
 	angle_.y = Math::LerpAngle(angle_.y, goal, 0.2f);
 }
 
@@ -197,51 +197,51 @@ void ActorBase::CollisionPush(void)
 
 void ActorBase::PushOutFrom(const Pushbox& pushbox)
 {
-	// ‘Šè‚Ìƒ{[ƒ“‚ÌˆÊ’u‚ª‚Ü‚¾æ‚ê‚Ä‚¢‚È‚¢
+	// ç›¸æ‰‹ã®ãƒœãƒ¼ãƒ³ã®ä½ç½®ãŒã¾ã å–ã‚Œã¦ã„ãªã„
 	if (!pushbox.IsReady()) return;
 
-	// ©•ª‚Ì‘Ì‚Ìü•ª‚Ì—¼’[ipos_ ‚É’Ç]‚·‚é‚Ì‚ÅA‰Ÿ‚µo‚µ‚½Œã‚ÌˆÊ’u‚ÅŒvZ‚³‚ê‚éj
+	// è‡ªåˆ†ã®ä½“ã®ç·šåˆ†ã®ä¸¡ç«¯ï¼ˆpos_ ã«è¿½å¾“ã™ã‚‹ã®ã§ã€æŠ¼ã—å‡ºã—ãŸå¾Œã®ä½ç½®ã§è¨ˆç®—ã•ã‚Œã‚‹ï¼‰
 	VECTOR bodyDownPos = bodyCapsule_->GetPosDown();
 	VECTOR bodyTopPos = bodyCapsule_->GetPosTop();
 
-	// ‘Šè‚Ìü•ª‚Ì—¼’[
+	// ç›¸æ‰‹ã®ç·šåˆ†ã®ä¸¡ç«¯
 	VECTOR targetStartPos = pushbox.GetStartPos();
 	VECTOR targetEndPos = pushbox.GetEndPos();
 
-	// 2–{‚Ìü•ª‚ªˆê”Ô‹ß‚Ã‚­“_‚ÆA‚»‚Ì‹——£‚Ì2æ‚ğ’²‚×‚é
+	// 2æœ¬ã®ç·šåˆ†ãŒä¸€ç•ªè¿‘ã¥ãç‚¹ã¨ã€ãã®è·é›¢ã®2ä¹—ã‚’èª¿ã¹ã‚‹
 	SEGMENT_SEGMENT_RESULT segmentResult;
 	Segment_Segment_Analyse(&bodyDownPos, &bodyTopPos, &targetStartPos, &targetEndPos, &segmentResult);
 
-	// —£‚ê‚Ä‚¢‚È‚¢‚Æ‚¢‚¯‚È‚¢‹——£i”¼Œa‚Ì‡Œvj
+	// é›¢ã‚Œã¦ã„ãªã„ã¨ã„ã‘ãªã„è·é›¢ï¼ˆåŠå¾„ã®åˆè¨ˆï¼‰
 	float needDist = bodyCapsule_->GetRadius() + pushbox.GetRadius();
 
-	// d‚È‚Á‚Ä‚¢‚È‚¯‚ê‚Î‰Ÿ‚µo‚³‚È‚¢
+	// é‡ãªã£ã¦ã„ãªã‘ã‚Œã°æŠ¼ã—å‡ºã•ãªã„
 	if (segmentResult.SegA_SegB_MinDist_Square >= needDist * needDist) return;
 
-	// ‘Šè‚Ìˆê”Ô‹ß‚¢“_‚©‚çA©•ª‚Ìˆê”Ô‹ß‚¢“_‚Ö‚ÌƒxƒNƒgƒ‹
+	// ç›¸æ‰‹ã®ä¸€ç•ªè¿‘ã„ç‚¹ã‹ã‚‰ã€è‡ªåˆ†ã®ä¸€ç•ªè¿‘ã„ç‚¹ã¸ã®ãƒ™ã‚¯ãƒˆãƒ«
 	VECTOR diff = VSub(segmentResult.SegA_MinDist_Pos, segmentResult.SegB_MinDist_Pos);
 
-	// ã‰º‚Ì·‚Í‰Ÿ‚µo‚µ‚Å‚Í“®‚©‚³‚È‚¢i•‚‚¢‚½‚è’¾‚ñ‚¾‚è‚µ‚È‚¢‚æ‚¤‚Éj
+	// ä¸Šä¸‹ã®å·®ã¯æŠ¼ã—å‡ºã—ã§ã¯å‹•ã‹ã•ãªã„ï¼ˆæµ®ã„ãŸã‚Šæ²ˆã‚“ã ã‚Šã—ãªã„ã‚ˆã†ã«ï¼‰
 	float diffY = diff.y;
 	diff.y = 0.0f;
 
-	// ¡‚Ì‰¡‚Ì‚¸‚ê
+	// ä»Šã®æ¨ªã®ãšã‚Œ
 	float distXZ = VSize(diff);
 
-	// ã‰º‚Ì·‚ğŠÜ‚ß‚Ä needDist —£‚ê‚é‚½‚ß‚É•K—v‚ÈA‰¡‚Ì‚¸‚ê
+	// ä¸Šä¸‹ã®å·®ã‚’å«ã‚ã¦ needDist é›¢ã‚Œã‚‹ãŸã‚ã«å¿…è¦ãªã€æ¨ªã®ãšã‚Œ
 	float needDistXZ = sqrtf(needDist * needDist - diffY * diffY);
 
-	// ‘«‚è‚È‚¢•ª‚¾‚¯‰¡‚Ö‰Ÿ‚µo‚·
+	// è¶³ã‚Šãªã„åˆ†ã ã‘æ¨ªã¸æŠ¼ã—å‡ºã™
 	VECTOR pushDir = CalcPushDir(diff, distXZ);
 	pos_ = VAdd(pos_, VScale(pushDir, needDistXZ - distXZ));
 }
 
 VECTOR ActorBase::CalcPushDir(const VECTOR& diffXZ, float distXZ) const
 {
-	// ‰¡‚É‚¸‚ê‚Ä‚¢‚ê‚ÎA‘Šè‚©‚ç—£‚ê‚éŒü‚«‚Ö‰Ÿ‚µo‚·
+	// æ¨ªã«ãšã‚Œã¦ã„ã‚Œã°ã€ç›¸æ‰‹ã‹ã‚‰é›¢ã‚Œã‚‹å‘ãã¸æŠ¼ã—å‡ºã™
 	if (distXZ > PUSH_DIR_MIN_DIST) return VScale(diffXZ, 1.0f / distXZ);
 
-	// ^ãE^‰º‚Éd‚È‚Á‚ÄŒü‚«‚ªŒˆ‚Ü‚ç‚È‚¢‚Æ‚«‚ÍA©•ª‚ÌŒã‚ë‚Ö‰Ÿ‚µo‚·
+	// çœŸä¸Šãƒ»çœŸä¸‹ã«é‡ãªã£ã¦å‘ããŒæ±ºã¾ã‚‰ãªã„ã¨ãã¯ã€è‡ªåˆ†ã®å¾Œã‚ã¸æŠ¼ã—å‡ºã™
 	return VScale(GetForward(), -1.0f);
 }
 
@@ -265,7 +265,7 @@ void ActorBase::CollisionGround(void)
 		isGround = groundLine_->SnapToGround(*stage, pos_) || isGround;
 	}
 
-	// ’n–Ê‚É—§‚Á‚Ä‚¢‚ê‚Î—‰º‚ğ~‚ß‚é
+	// åœ°é¢ã«ç«‹ã£ã¦ã„ã‚Œã°è½ä¸‹ã‚’æ­¢ã‚ã‚‹
 	if (isGround) jumpPow_ = 0.0f;
 }
 
@@ -284,17 +284,17 @@ void ActorBase::ReleaseCollider(void)
 
 void ActorBase::ApplyModelRot(void)
 {
-	// s—ñ‚Ì‡¬(q, e‚Æw’è‚·‚é‚ÆeËq‚Ì‡‚É“K—p‚³‚ê‚é)
+	// è¡Œåˆ—ã®åˆæˆ(å­, è¦ªã¨æŒ‡å®šã™ã‚‹ã¨è¦ªâ‡’å­ã®é †ã«é©ç”¨ã•ã‚Œã‚‹)
 	MATRIX mat = Matrix::Multiplication(localAngle_, angle_);
 
-	// ƒAƒjƒ‚ª˜‚ğ¶‰E‚É‰ñ‚µ‚½Šp“x
+	// ã‚¢ãƒ‹ãƒ¡ãŒè…°ã‚’å·¦å³ã«å›ã—ãŸè§’åº¦
 	float rootYaw = animationController_->GetRootYaw(CalcRootParentMatrix());
 
-	// ‚»‚ÌŠp“x‚¾‚¯‹t‚É‰ñ‚µ‚ÄAƒAƒjƒ‚Ì‰ñ“]‚ğ‘Å‚¿Á‚·
+	// ãã®è§’åº¦ã ã‘é€†ã«å›ã—ã¦ã€ã‚¢ãƒ‹ãƒ¡ã®å›è»¢ã‚’æ‰“ã¡æ¶ˆã™
 	MATRIX cancelRotMat = MGetRotY(-rootYaw);
 	mat = Matrix::Multiplication(mat, cancelRotMat);
 
-	// ‰ñ“]s—ñ‚ğƒ‚ƒfƒ‹‚É”½‰f
+	// å›è»¢è¡Œåˆ—ã‚’ãƒ¢ãƒ‡ãƒ«ã«åæ˜ 
 	MV1SetRotationMatrix(modelId_, mat);
 }
 
@@ -302,10 +302,10 @@ void ActorBase::ApplyModelPos(void)
 {
 	VECTOR rootMoveLocal = animationController_->GetRootMove();
 
-	// ˜‚ÌeƒtƒŒ[ƒ€‚ÌŒü‚«E‘å‚«‚³‚ÅAƒ[ƒ‹ƒh‚Å‚ÌˆÚ“®—Ê‚É’¼‚·
+	// è…°ã®è¦ªãƒ•ãƒ¬ãƒ¼ãƒ ã®å‘ããƒ»å¤§ãã•ã§ã€ãƒ¯ãƒ¼ãƒ«ãƒ‰ã§ã®ç§»å‹•é‡ã«ç›´ã™
 	VECTOR rootMoveWorld = VTransformSR(rootMoveLocal, CalcRootParentMatrix());
 
-	// ã‰º‚Ì“®‚«‚ÍŒ©‚½–Ú‚Éc‚·
+	// ä¸Šä¸‹ã®å‹•ãã¯è¦‹ãŸç›®ã«æ®‹ã™
 	rootMoveWorld.y = 0.0f;
 
 	MV1SetPosition(modelId_, VSub(pos_, rootMoveWorld));
@@ -315,12 +315,12 @@ MATRIX ActorBase::CalcRootParentMatrix(void) const
 {
 	int rootFrameIndex = animationController_->GetRootFrame();
 
-	// ˜‚ª–¢İ’è‚È‚çAƒ‚ƒfƒ‹‘S‘Ì‚Ìs—ñ
+	// è…°ãŒæœªè¨­å®šãªã‚‰ã€ãƒ¢ãƒ‡ãƒ«å…¨ä½“ã®è¡Œåˆ—
 	if (rootFrameIndex == -1) return MV1GetLocalWorldMatrix(modelId_);
 
 	int parentFrameIndex = MV1GetFrameParent(modelId_, rootFrameIndex);
 
-	// ˜‚Ée‚ª‚È‚¢‚È‚çAƒ‚ƒfƒ‹‘S‘Ì‚Ìs—ñ
+	// è…°ã«è¦ªãŒãªã„ãªã‚‰ã€ãƒ¢ãƒ‡ãƒ«å…¨ä½“ã®è¡Œåˆ—
 	if (parentFrameIndex < 0) return MV1GetLocalWorldMatrix(modelId_);
 
 	return MV1GetFrameLocalWorldMatrix(modelId_, parentFrameIndex);

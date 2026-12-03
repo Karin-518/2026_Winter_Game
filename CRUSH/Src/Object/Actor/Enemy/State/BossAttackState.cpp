@@ -1,4 +1,4 @@
-#include "../../../../Audio/AudioManager.h"
+ï»¿#include "../../../../Audio/AudioManager.h"
 #include "../../../../Effect/EffectManager.h"
 #include "../../../Common/AnimationController/AnimationController.h"
 #include "../Action/BossAttackAction.h"
@@ -8,11 +8,11 @@
 
 void BossAttackState::Enter(Boss& owner)
 {
-    // Œü‚­EUŒ‚ƒAƒjƒÄ¶E”»’è‚Ì€”õ
+    // å‘ããƒ»æ”»æ’ƒã‚¢ãƒ‹ãƒ¡å†ç”Ÿãƒ»åˆ¤å®šã®æº–å‚™
    owner.StartAttack();
    action_ = owner.GetCurrentAction();
 
-   // —­‚ß‚ÌŠÔ‚¾‚¯ƒAƒjƒ‚Ì‘¬‚³‚ğ•ÏX
+   // æºœã‚ã®é–“ã ã‘ã‚¢ãƒ‹ãƒ¡ã®é€Ÿã•ã‚’å¤‰æ›´
    const AttackParam& param = owner.GetCurrentAttackParam();
    owner.GetAnimationController()->ChangeSpeedForFrame(param.windupAnimRate, param.windupFrame);
 
@@ -47,11 +47,11 @@ void BossAttackState::Exit(Boss& owner)
 void BossAttackState::UpdateWindup(Boss& owner)
 {
 	action_->UpdateWindup(owner);
-	// —­‚ß‚ªI‚í‚Á‚Ä‚¢‚È‚¯‚ê‚Î‘Ò‚Â
+	// æºœã‚ãŒçµ‚ã‚ã£ã¦ã„ãªã‘ã‚Œã°å¾…ã¤
 
 	if (phaseFrame_ < owner.GetCurrentAttackParam().windupFrame) return;
 
-	// UŒ‚–{‘Ì‚Ö
+	// æ”»æ’ƒæœ¬ä½“ã¸
 	owner.SetAttackActive(true);
 	PlayActiveAnim(owner);
 	action_->OnActiveStart(owner);
@@ -60,14 +60,14 @@ void BossAttackState::UpdateWindup(Boss& owner)
 
 void BossAttackState::UpdateActive(Boss& owner)
 {
-	// UŒ‚–{‘Ì‚ªI‚í‚Á‚Ä‚¢‚È‚¯‚ê‚Î‘±‚¯‚é
+	// æ”»æ’ƒæœ¬ä½“ãŒçµ‚ã‚ã£ã¦ã„ãªã‘ã‚Œã°ç¶šã‘ã‚‹
 	if (!action_->UpdateActive(owner)) return;
 
-	// Œ„‚Ö
+	// éš™ã¸
 	owner.SetAttackActive(false);
 	owner.EndAttack();
 
-	// Œ„‚ÌƒAƒjƒ‚ğÄ¶‚·‚é
+	// éš™ã®ã‚¢ãƒ‹ãƒ¡ã‚’å†ç”Ÿã™ã‚‹
 	PlayRecoveryAnim(owner);
 
 	ChangePhase(ATTACK_PHASE::RECOVERY);
@@ -75,7 +75,7 @@ void BossAttackState::UpdateActive(Boss& owner)
 
 BOSS_STATE BossAttackState::UpdateRecovery(Boss& owner)
 {
-	// Œ„‚ªI‚í‚Á‚Ä‚¢‚È‚¯‚ê‚Î‘Ò‚Â
+	// éš™ãŒçµ‚ã‚ã£ã¦ã„ãªã‘ã‚Œã°å¾…ã¤
 	if (phaseFrame_ < owner.GetCurrentAttackParam().recoveryFrame) return BOSS_STATE::NONE;
 
 	return BOSS_STATE::IDLE;
@@ -103,10 +103,10 @@ void BossAttackState::PlayActiveAnim(Boss& owner)
 {
 	const AttackParam& param = owner.GetCurrentAttackParam();
 
-	// —­‚ßê—p‚ÌƒAƒjƒ‚ª‚È‚¯‚ê‚ÎA–{‘Ì‚ÌƒAƒjƒ‚ª—­‚ß‚©‚ç—¬‚ê‚Ä‚¢‚é‚Ì‚Å‰½‚à‚µ‚È‚¢
+	// æºœã‚å°‚ç”¨ã®ã‚¢ãƒ‹ãƒ¡ãŒãªã‘ã‚Œã°ã€æœ¬ä½“ã®ã‚¢ãƒ‹ãƒ¡ãŒæºœã‚ã‹ã‚‰æµã‚Œã¦ã„ã‚‹ã®ã§ä½•ã‚‚ã—ãªã„
 	if (param.windupAnimType == NO_ANIM) return;
 
-	// –{‘Ì‚ÌƒAƒjƒ‚ÉØ‚è‘Ö‚¦‚é
+	// æœ¬ä½“ã®ã‚¢ãƒ‹ãƒ¡ã«åˆ‡ã‚Šæ›¿ãˆã‚‹
 	AnimationController::PlayParam playParam;
 	playParam.isLoop = false;
 	playParam.blendFrame = 10;
@@ -118,11 +118,11 @@ void BossAttackState::PlayRecoveryAnim(Boss& owner)
 {
 	const AttackParam& param = owner.GetCurrentAttackParam();
 
-	// Œ„ê—p‚ÌƒAƒjƒ‚ª‚È‚¯‚ê‚ÎA‘Ò‹@ƒAƒjƒ‚ğƒ‹[ƒv‚Å—¬‚·
+	// éš™å°‚ç”¨ã®ã‚¢ãƒ‹ãƒ¡ãŒãªã‘ã‚Œã°ã€å¾…æ©Ÿã‚¢ãƒ‹ãƒ¡ã‚’ãƒ«ãƒ¼ãƒ—ã§æµã™
 	int recoveryAnim = static_cast<int>(Boss::ANIM_TYPE::IDLE);
 	bool isLoop = true;
 
-	// Œ„ê—p‚ÌƒAƒjƒ‚ª‚ ‚ê‚ÎA‚»‚ê‚ğ1‰ñ‚¾‚¯—¬‚·
+	// éš™å°‚ç”¨ã®ã‚¢ãƒ‹ãƒ¡ãŒã‚ã‚Œã°ã€ãã‚Œã‚’1å›ã ã‘æµã™
 	if (param.recoveryAnimType != NO_ANIM)
 	{
 		recoveryAnim = param.recoveryAnimType;

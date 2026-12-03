@@ -1,4 +1,4 @@
-#include "../../Collider/Hurtbox.h"
+ï»¿#include "../../Collider/Hurtbox.h"
 #include "../AnimationController/AnimationController.h"
 #include "AttackParam.h"
 
@@ -6,13 +6,13 @@
 
 namespace
 {
-    // ƒfƒoƒbƒO•`‰æ‚ÌƒJƒvƒZƒ‹‚Ì•ªŠ„”
+    // ãƒ‡ãƒãƒƒã‚°æç”»ã®ã‚«ãƒ—ã‚»ãƒ«ã®åˆ†å‰²æ•°
     constexpr int DEBUG_CAPSULE_DIV_NUM = 8;
 
-    // ƒfƒoƒbƒO•`‰æ‚ÌF
-    constexpr unsigned int COLOR_WAIT = 0x808080; // ‹æŠÔŠO
-    constexpr unsigned int COLOR_ACTIVE = 0xff3030; // ‹æŠÔ“à
-    constexpr unsigned int COLOR_HIT = 0xffff00; // “–‚½‚Á‚½Œã
+    // ãƒ‡ãƒãƒƒã‚°æç”»ã®è‰²
+    constexpr unsigned int COLOR_WAIT = 0x808080; // åŒºé–“å¤–
+    constexpr unsigned int COLOR_ACTIVE = 0xff3030; // åŒºé–“å†…
+    constexpr unsigned int COLOR_HIT = 0xffff00; // å½“ãŸã£ãŸå¾Œ
 }
 
 AttackController::AttackController(void)
@@ -36,7 +36,7 @@ void AttackController::Start(const AttackParam& param)
     hasHit_ = false;
     manualActive_ = false;
 
-    // ”»’è‚Ì”‚¾‚¯ƒJƒvƒZƒ‹‚ğ—pˆÓ
+    // åˆ¤å®šã®æ•°ã ã‘ã‚«ãƒ—ã‚»ãƒ«ã‚’ç”¨æ„
     capsules_.assign(param.hitVolumes.size(), HitCapsule{});
 }
 
@@ -46,7 +46,7 @@ void AttackController::Stop(void)
     isActive_ = false;
     manualActive_ = false;
 
-    // ‘O‚ÌUŒ‚‚ÌƒJƒvƒZƒ‹‚ğc‚³‚È‚¢
+    // å‰ã®æ”»æ’ƒã®ã‚«ãƒ—ã‚»ãƒ«ã‚’æ®‹ã•ãªã„
     capsules_.clear();
 }
 
@@ -54,10 +54,10 @@ void AttackController::Update(const AnimationController& anim)
 {
     isActive_ = false;
 
-    // UŒ‚’†‚Å‚È‚¯‚ê‚Î‰½‚à‚µ‚È‚¢
+    // æ”»æ’ƒä¸­ã§ãªã‘ã‚Œã°ä½•ã‚‚ã—ãªã„
     if (param_ == nullptr) return;
 
-    // ƒJƒvƒZƒ‹‚²‚Æ‚É”»’è‚ªo‚Ä‚¢‚é‚©Œˆ‚ß‚é
+    // ã‚«ãƒ—ã‚»ãƒ«ã”ã¨ã«åˆ¤å®šãŒå‡ºã¦ã„ã‚‹ã‹æ±ºã‚ã‚‹
     UpdateCapsuleActive(anim);
 }
 
@@ -72,16 +72,16 @@ bool AttackController::IsHit(const Hurtbox& hurtbox) const
 
     for (int volumeIndex = 0; volumeIndex < static_cast<int>(capsules_.size()); volumeIndex++)
     {
-        // ƒJƒvƒZƒ‹‚Ì¡‚ÌˆÊ’u
+        // ã‚«ãƒ—ã‚»ãƒ«ã®ä»Šã®ä½ç½®
         const HitCapsule& capsule = capsules_[volumeIndex];
 
-        // ”»’è‚ªo‚Ä‚¢‚È‚¢ƒJƒvƒZƒ‹‚Í”ò‚Î‚·
+        // åˆ¤å®šãŒå‡ºã¦ã„ãªã„ã‚«ãƒ—ã‚»ãƒ«ã¯é£›ã°ã™
         if (!capsule.isActive) continue;
 
-        // UŒ‚‚ÌƒJƒvƒZƒ‹‚Ì”¼Œa
+        // æ”»æ’ƒã®ã‚«ãƒ—ã‚»ãƒ«ã®åŠå¾„
         float attackRadius = param_->hitVolumes[volumeIndex].radius;
 
-        // UŒ‚‚ÌƒJƒvƒZƒ‹‚ÆH‚ç‚¢”»’è‚ÌƒJƒvƒZƒ‹‚ªd‚È‚Á‚Ä‚¢‚é‚©
+        // æ”»æ’ƒã®ã‚«ãƒ—ã‚»ãƒ«ã¨é£Ÿã‚‰ã„åˆ¤å®šã®ã‚«ãƒ—ã‚»ãƒ«ãŒé‡ãªã£ã¦ã„ã‚‹ã‹
         int hitResult = HitCheck_Capsule_Capsule(
             capsule.startPos, capsule.endPos, attackRadius,
             hurtbox.GetStartPos(), hurtbox.GetEndPos(), hurtbox.GetRadius());
@@ -94,7 +94,7 @@ bool AttackController::IsHit(const Hurtbox& hurtbox) const
 
 void AttackController::SetCapsulePos(int index, const VECTOR& startPos, const VECTOR& endPos)
 {
-    // ”ÍˆÍŠO‚Ì”Ô†‚Í–³‹
+    // ç¯„å›²å¤–ã®ç•ªå·ã¯ç„¡è¦–
     if (index < 0) return;
     if (index >= static_cast<int>(capsules_.size())) return;
 
@@ -109,15 +109,15 @@ void AttackController::NotifyHit(void)
 
 void AttackController::DrawDebug(void) const
 {
-    // UŒ‚’†‚Å‚È‚¯‚ê‚Î•`‚©‚È‚¢
+    // æ”»æ’ƒä¸­ã§ãªã‘ã‚Œã°æã‹ãªã„
     if (param_ == nullptr) return;
 
     for (int volumeIndex = 0; volumeIndex < static_cast<int>(capsules_.size()); volumeIndex++)
     {
-        // ƒJƒvƒZƒ‹‚Ì¡‚ÌˆÊ’u
+        // ã‚«ãƒ—ã‚»ãƒ«ã®ä»Šã®ä½ç½®
         const HitCapsule& capsule = capsules_[volumeIndex];
 
-        // ‹æŠÔŠO‚ÍŠDFA”»’è’†‚ÍÔA“–‚Ä‚½Œã‚Í‰©F
+        // åŒºé–“å¤–ã¯ç°è‰²ã€åˆ¤å®šä¸­ã¯èµ¤ã€å½“ã¦ãŸå¾Œã¯é»„è‰²
         unsigned int color = GetDebugColor(capsule);
 
         DrawCapsule3D(capsule.startPos, capsule.endPos,
@@ -132,17 +132,17 @@ void AttackController::UpdateCapsuleActive(const AnimationController& anim)
         bool isVolumeActive = IsVolumeActive(volumeIndex, anim);
         capsules_[volumeIndex].isActive = isVolumeActive;
 
-        // ‚Ç‚ê‚©1‚Â‚Å‚ào‚Ä‚¢‚ê‚ÎA‚±‚ÌUŒ‚‚Í”»’è’†
+        // ã©ã‚Œã‹1ã¤ã§ã‚‚å‡ºã¦ã„ã‚Œã°ã€ã“ã®æ”»æ’ƒã¯åˆ¤å®šä¸­
         if (isVolumeActive) isActive_ = true;
     }
 }
 
 bool AttackController::IsVolumeActive(int volumeIndex, const AnimationController& anim) const
 {
-    // è“®‚ÌUŒ‚‚ÍAƒXƒe[ƒg‚ªŒˆ‚ß‚½’l‚ğ‚»‚Ì‚Ü‚Üg‚¤
+    // æ‰‹å‹•ã®æ”»æ’ƒã¯ã€ã‚¹ãƒ†ãƒ¼ãƒˆãŒæ±ºã‚ãŸå€¤ã‚’ãã®ã¾ã¾ä½¿ã†
     if (param_->isManualActive) return manualActive_;
 
-    // ‚»‚êˆÈŠO‚ÍAÄ¶ˆÊ’u‚ªƒJƒvƒZƒ‹‚Ì”»’è‹æŠÔ‚É“ü‚Á‚Ä‚¢‚é‚©
+    // ãã‚Œä»¥å¤–ã¯ã€å†ç”Ÿä½ç½®ãŒã‚«ãƒ—ã‚»ãƒ«ã®åˆ¤å®šåŒºé–“ã«å…¥ã£ã¦ã„ã‚‹ã‹
     const AttackHitVolume& volume = param_->hitVolumes[volumeIndex];
     return anim.IsInRange(volume.activeStart, volume.activeEnd);
 }

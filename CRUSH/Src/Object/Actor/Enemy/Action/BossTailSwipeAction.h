@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "BossAttackAction.h"
 
 class BossTailSwipeAction : public BossAttackAction

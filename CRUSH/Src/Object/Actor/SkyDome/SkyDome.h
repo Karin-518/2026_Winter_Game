@@ -1,37 +1,37 @@
-#pragma once
+ï»¿#pragma once
 #include <DxLib.h>
 
 class SkyDome
 {
 public:
 
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	SkyDome(void);
 
-	// ƒfƒXƒgƒ‰ƒNƒ^
+	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	~SkyDome(void);
 
-	// ‰Šú‰»
+	// åˆæœŸåŒ–
 	void Init(void);
 
-	// ƒ[ƒh
+	// ãƒ­ãƒ¼ãƒ‰
 	void Load(void);
 
-	// ƒ[ƒhŒã
+	// ãƒ­ãƒ¼ãƒ‰å¾Œ
 	void LoadEnd(void);
 
-	// XV
+	// æ›´æ–°
 	void Update(void);
 
-	// •`‰æ
+	// æç”»
 	void Draw(void);
 
-	// ‰ğ•ú
+	// è§£æ”¾
 	void Release(void);
 
 private:
 
-	// ƒ‚ƒfƒ‹ID
+	// ãƒ¢ãƒ‡ãƒ«ID
 	int modelId_;
 
 	VECTOR pos_;

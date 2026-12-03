@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include<string>
 #include<vector>
@@ -8,23 +8,23 @@ class ColliderModel : public ColliderBase
 {
 public:
 
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	ColliderModel(TAG tag, int modelId);
 
-	// ƒfƒXƒgƒ‰ƒNƒ^
+	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	~ColliderModel(void) override;
 
-	// ƒ‚ƒfƒ‹‚Ìƒnƒ“ƒhƒ‹ID
+	// ãƒ¢ãƒ‡ãƒ«ã®ãƒãƒ³ãƒ‰ãƒ«ID
 	int GetModelId(void) const { return modelId_; }
 
-	// ü•ª‚Æƒ‚ƒfƒ‹‚ÌÕ“Ë‚Ì‚¤‚¿Astart ‚Éˆê”Ô‹ß‚¢‚à‚Ì‚ğ•Ô‚·
-	// “–‚½‚ç‚È‚¯‚ê‚Î HitFlag ‚ª 0 ‚Ì‚à‚Ì‚ğ•Ô‚·
+	// ç·šåˆ†ã¨ãƒ¢ãƒ‡ãƒ«ã®è¡çªã®ã†ã¡ã€start ã«ä¸€ç•ªè¿‘ã„ã‚‚ã®ã‚’è¿”ã™
+	// å½“ãŸã‚‰ãªã‘ã‚Œã° HitFlag ãŒ 0 ã®ã‚‚ã®ã‚’è¿”ã™
 	MV1_COLL_RESULT_POLY GetNearestHitPolyLine(
 		const VECTOR& start, 
 		const VECTOR& end) const;
 
 private:
 	
-	// ƒ‚ƒfƒ‹‚Ìƒnƒ“ƒhƒ‹ID
+	// ãƒ¢ãƒ‡ãƒ«ã®ãƒãƒ³ãƒ‰ãƒ«ID
 	int modelId_;
 };

@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "../../Collider/Hurtbox.h"
 #include "../../Common/Bone/BoneSegment.h"
 #include "../../Common/Gauge/Gauge.h"
@@ -10,41 +10,41 @@ class ColliderPart : public Hurtbox
 {
 public:
 
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	ColliderPart(int modelId, const BossPartParam& param, ActorBase* owner);
 
-	// ƒfƒXƒgƒ‰ƒNƒ^
+	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	~ColliderPart(void) override;
 
-	// XV
+	// æ›´æ–°
 	void Update(void) override;
 
-	// •”ˆÊ‚ğæ“¾
+	// éƒ¨ä½ã‚’å–å¾—
 	BOSS_PART GetPart(void) const { return part_; }
 
-	// ŒûƒQ[ƒW‚Éƒ_ƒ[ƒW‚ğ—­‚ß‚é
+	// å‚·å£ã‚²ãƒ¼ã‚¸ã«ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚’æºœã‚ã‚‹
 	void AddWoundDamage(float damage);
 
-	// Œû‚©‚Ç‚¤‚©
+	// å‚·å£ã‹ã©ã†ã‹
 	bool IsWound(void) const { return isWound_; }
 
-	// Œû‚ğ•Â‚¶‚ÄAƒQ[ƒW‚ğ 0 ‚É–ß‚·
+	// å‚·å£ã‚’é–‰ã˜ã¦ã€ã‚²ãƒ¼ã‚¸ã‚’ 0 ã«æˆ»ã™
 	void CloseWound(void);
 
-	// ŒûƒQ[ƒW‚Ìæ“¾iƒfƒoƒbƒO•\¦—pj
+	// å‚·å£ã‚²ãƒ¼ã‚¸ã®å–å¾—ï¼ˆãƒ‡ãƒãƒƒã‚°è¡¨ç¤ºç”¨ï¼‰
 	const Gauge& GetWoundGauge(void) const { return woundGauge_; }
 
 private:
 
-	// •”ˆÊ
+	// éƒ¨ä½
 	BOSS_PART part_;
 
-	// •”ˆÊ‚ÌƒJƒvƒZƒ‹‚Ìc‚É‚È‚éƒ{[ƒ“
+	// éƒ¨ä½ã®ã‚«ãƒ—ã‚»ãƒ«ã®èŠ¯ã«ãªã‚‹ãƒœãƒ¼ãƒ³
 	BoneSegment boneSegment_;
 
-	// Œû‚É‚È‚é‚Ü‚Å‚ÌƒQ[ƒW
+	// å‚·å£ã«ãªã‚‹ã¾ã§ã®ã‚²ãƒ¼ã‚¸
 	Gauge woundGauge_;
 
-	// Œû‚©‚Ç‚¤‚©
+	// å‚·å£ã‹ã©ã†ã‹
 	bool isWound_;
 };

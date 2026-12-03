@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include <windows.h>
 #include <Dxlib.h>
 #include <string>
@@ -6,53 +6,53 @@
 
 namespace INPUT_INFO
 {
-	// ƒQ[ƒ€“à‚Ì‘€ìƒAƒNƒVƒ‡ƒ“
+	// ã‚²ãƒ¼ãƒ å†…ã®æ“ä½œã‚¢ã‚¯ã‚·ãƒ§ãƒ³
 	enum class ACTION
 	{
-		// ƒvƒŒƒCƒ„[‘€ì
-		MOVE_UP,		// ‘Oi
-		MOVE_DOWN,		// Œã‘Þ
-		MOVE_LEFT,		// ¶ˆÚ“®
-		MOVE_RIGHT,		// ‰EˆÚ“®
-		ATTACK,			// UŒ‚
-		DODGE,			// ‰ñ”ð
-		SPRINT,			// ƒ_ƒbƒVƒ…
-		LOCK_ON,		// ƒƒbƒNƒIƒ“	
-		CAMERA_RESET,	// ƒJƒƒ‰ƒŠƒZƒbƒg
-		ITEM,			// ƒAƒCƒeƒ€Žg—p
-		CAMERA_UP,		// ƒJƒƒ‰ã
-		CAMERA_DOWN,	// ƒJƒƒ‰‰º
-		CAMERA_LEFT,	// ƒJƒƒ‰¶
-		CAMERA_RIGHT,	// ƒJƒƒ‰‰E
+		// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼æ“ä½œ
+		MOVE_UP,		// å‰é€²
+		MOVE_DOWN,		// å¾Œé€€
+		MOVE_LEFT,		// å·¦ç§»å‹•
+		MOVE_RIGHT,		// å³ç§»å‹•
+		ATTACK,			// æ”»æ’ƒ
+		DODGE,			// å›žé¿
+		SPRINT,			// ãƒ€ãƒƒã‚·ãƒ¥
+		LOCK_ON,		// ãƒ­ãƒƒã‚¯ã‚ªãƒ³	
+		CAMERA_RESET,	// ã‚«ãƒ¡ãƒ©ãƒªã‚»ãƒƒãƒˆ
+		ITEM,			// ã‚¢ã‚¤ãƒ†ãƒ ä½¿ç”¨
+		CAMERA_UP,		// ã‚«ãƒ¡ãƒ©ä¸Š
+		CAMERA_DOWN,	// ã‚«ãƒ¡ãƒ©ä¸‹
+		CAMERA_LEFT,	// ã‚«ãƒ¡ãƒ©å·¦
+		CAMERA_RIGHT,	// ã‚«ãƒ¡ãƒ©å³
 
-		// UI‘€ì
-		UI_MOVE_UP,		// ã
-		UI_MOVE_DOWN,	// ‰º
-		UI_MOVE_LEFT,	// ¶
-		UI_MOVE_RIGHT,	// ‰E
-		DECIDE,			// Œˆ’è
-		CANCEL,			// ƒLƒƒƒ“ƒZƒ‹
+		// UIæ“ä½œ
+		UI_MOVE_UP,		// ä¸Š
+		UI_MOVE_DOWN,	// ä¸‹
+		UI_MOVE_LEFT,	// å·¦
+		UI_MOVE_RIGHT,	// å³
+		DECIDE,			// æ±ºå®š
+		CANCEL,			// ã‚­ãƒ£ãƒ³ã‚»ãƒ«
 
-		// ƒVƒXƒeƒ€‘€ì
-		PAUSE,			// ƒ|[ƒY
+		// ã‚·ã‚¹ãƒ†ãƒ æ“ä½œ
+		PAUSE,			// ãƒãƒ¼ã‚º
 
-		MAX				// Å‘å’l
+		MAX				// æœ€å¤§å€¤
 	};
 
-	// ƒAƒNƒVƒ‡ƒ“ƒJƒeƒSƒŠ
+	// ã‚¢ã‚¯ã‚·ãƒ§ãƒ³ã‚«ãƒ†ã‚´ãƒª
 	enum class ACTION_CATEGORY
 	{
-		PLAYER,	// ƒvƒŒƒCƒ„[‘€ì
-		UI,		// UI‘€ì
-		SYSTEM	// ƒVƒXƒeƒ€‘€ì
+		PLAYER,	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼æ“ä½œ
+		UI,		// UIæ“ä½œ
+		SYSTEM	// ã‚·ã‚¹ãƒ†ãƒ æ“ä½œ
 	};
 
-	// ƒAƒNƒVƒ‡ƒ“‚©‚çƒJƒeƒSƒŠ‚ðŽæ“¾‚·‚é
+	// ã‚¢ã‚¯ã‚·ãƒ§ãƒ³ã‹ã‚‰ã‚«ãƒ†ã‚´ãƒªã‚’å–å¾—ã™ã‚‹
 	inline ACTION_CATEGORY GetActionCategory(ACTION action)
 	{
 		switch (action)
 		{
-			// ƒvƒŒƒCƒ„[‘€ì
+			// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼æ“ä½œ
 		case INPUT_INFO::ACTION::MOVE_UP:
 		case INPUT_INFO::ACTION::MOVE_DOWN:
 		case INPUT_INFO::ACTION::MOVE_LEFT:
@@ -69,7 +69,7 @@ namespace INPUT_INFO
 		case INPUT_INFO::ACTION::CAMERA_RIGHT:
 			return ACTION_CATEGORY::PLAYER;
 
-			// UI‘€ì
+			// UIæ“ä½œ
 		case INPUT_INFO::ACTION::UI_MOVE_UP:
 		case INPUT_INFO::ACTION::UI_MOVE_DOWN:
 		case INPUT_INFO::ACTION::UI_MOVE_LEFT:
@@ -78,11 +78,11 @@ namespace INPUT_INFO
 		case INPUT_INFO::ACTION::CANCEL:
 			return ACTION_CATEGORY::UI;
 
-			// ƒVƒXƒeƒ€‘€ì
+			// ã‚·ã‚¹ãƒ†ãƒ æ“ä½œ
 		case INPUT_INFO::ACTION::PAUSE:
 			return ACTION_CATEGORY::SYSTEM;
 
-			// Å‘å’l‚È‚Ç
+			// æœ€å¤§å€¤ãªã©
 		case INPUT_INFO::ACTION::MAX:
 
 		default:
@@ -90,17 +90,17 @@ namespace INPUT_INFO
 		}
 	}
 
-	// ƒ}ƒEƒXŠÖ˜A
+	// ãƒžã‚¦ã‚¹é–¢é€£
 	enum class MouseBtn { LEFT, RIGHT, MIDDLE, WHEEL_UP, WHEEL_DOWN, MAX };
 
-	// ƒQ[ƒ€ƒpƒbƒhŠÖ˜A
+	// ã‚²ãƒ¼ãƒ ãƒ‘ãƒƒãƒ‰é–¢é€£
 	enum class JOYPAD_NO { PAD1 = 0, PAD2, PAD3, PAD4, MAX };
 	enum class PAD_DIR { UP, DOWN, LEFT, RIGHT, MAX };
 	enum class PAD_STICK { LEFT_UP, LEFT_DOWN, LEFT_LEFT, LEFT_RIGHT, RIGHT_UP, RIGHT_DOWN, RIGHT_LEFT, RIGHT_RIGHT, MAX };
 	enum class PAD_BTN { START, BACK, LB, RB, L3, R3, A, B, X, Y, MAX };
 	enum class PAD_TRIGGER { LT, RT, MAX };
 
-	// ƒpƒbƒh‚Ì•ûŒüƒL[‚É‘Î‰ž‚·‚éXInputƒ{ƒ^ƒ“ƒ}ƒbƒv
+	// ãƒ‘ãƒƒãƒ‰ã®æ–¹å‘ã‚­ãƒ¼ã«å¯¾å¿œã™ã‚‹XInputãƒœã‚¿ãƒ³ãƒžãƒƒãƒ—
 	static constexpr int PAD_DIR_MAP[(int)PAD_DIR::MAX] =
 	{
 		XINPUT_BUTTON_DPAD_UP,
@@ -109,7 +109,7 @@ namespace INPUT_INFO
 		XINPUT_BUTTON_DPAD_RIGHT,
 	};
 
-	// ƒpƒbƒh‚Ìƒ{ƒ^ƒ“‚É‘Î‰ž‚·‚éXInputƒ{ƒ^ƒ“ƒ}ƒbƒv
+	// ãƒ‘ãƒƒãƒ‰ã®ãƒœã‚¿ãƒ³ã«å¯¾å¿œã™ã‚‹XInputãƒœã‚¿ãƒ³ãƒžãƒƒãƒ—
 	static constexpr int PAD_BTN_MAP[(int)PAD_BTN::MAX] =
 	{
 		XINPUT_BUTTON_START,
@@ -124,56 +124,56 @@ namespace INPUT_INFO
 		XINPUT_BUTTON_Y,
 	};
 
-	// •¶Žš—ñ•ÏŠ·—pƒ}ƒbƒv ƒAƒNƒVƒ‡ƒ“Ì •¶Žš—ñ•ÏŠ·
+	// æ–‡å­—åˆ—å¤‰æ›ç”¨ãƒžãƒƒãƒ— ã‚¢ã‚¯ã‚·ãƒ§ãƒ³â‡” æ–‡å­—åˆ—å¤‰æ›
 	inline const std::unordered_map<ACTION, std::string> ACTION_TO_STRING =
 	{
-		{ACTION::MOVE_UP,		"‘Oi"},
-		{ACTION::MOVE_DOWN,		"Œã‘Þ"},
-		{ACTION::MOVE_LEFT,		"¶ˆÚ“®"},
-		{ACTION::MOVE_RIGHT,	"‰EˆÚ“®"},
-		{ACTION::ATTACK,		"UŒ‚"},
-		{ACTION::DODGE,			"‰ñ”ð"},
-		{ACTION::SPRINT,		"ƒ_ƒbƒVƒ…"},
-		{ACTION::LOCK_ON,		"ƒƒbƒNƒIƒ“"},
-		{ACTION::CAMERA_RESET,	"ƒJƒƒ‰ƒŠƒZƒbƒg"},
-		{ACTION::ITEM,			"ƒAƒCƒeƒ€Žg—p"},
-		{ACTION::CAMERA_UP,		"ƒJƒƒ‰ã"},
-		{ACTION::CAMERA_DOWN,	"ƒJƒƒ‰‰º"},
-		{ACTION::CAMERA_LEFT,	"ƒJƒƒ‰¶"},
-		{ACTION::CAMERA_RIGHT,	"ƒJƒƒ‰‰E"},
+		{ACTION::MOVE_UP,		"å‰é€²"},
+		{ACTION::MOVE_DOWN,		"å¾Œé€€"},
+		{ACTION::MOVE_LEFT,		"å·¦ç§»å‹•"},
+		{ACTION::MOVE_RIGHT,	"å³ç§»å‹•"},
+		{ACTION::ATTACK,		"æ”»æ’ƒ"},
+		{ACTION::DODGE,			"å›žé¿"},
+		{ACTION::SPRINT,		"ãƒ€ãƒƒã‚·ãƒ¥"},
+		{ACTION::LOCK_ON,		"ãƒ­ãƒƒã‚¯ã‚ªãƒ³"},
+		{ACTION::CAMERA_RESET,	"ã‚«ãƒ¡ãƒ©ãƒªã‚»ãƒƒãƒˆ"},
+		{ACTION::ITEM,			"ã‚¢ã‚¤ãƒ†ãƒ ä½¿ç”¨"},
+		{ACTION::CAMERA_UP,		"ã‚«ãƒ¡ãƒ©ä¸Š"},
+		{ACTION::CAMERA_DOWN,	"ã‚«ãƒ¡ãƒ©ä¸‹"},
+		{ACTION::CAMERA_LEFT,	"ã‚«ãƒ¡ãƒ©å·¦"},
+		{ACTION::CAMERA_RIGHT,	"ã‚«ãƒ¡ãƒ©å³"},
 
-		{ACTION::UI_MOVE_UP,	"ã"},
-		{ACTION::UI_MOVE_DOWN,	"‰º"},
-		{ACTION::UI_MOVE_LEFT,	"¶"},
-		{ACTION::UI_MOVE_RIGHT,	"‰E"},
-		{ACTION::DECIDE,		"Œˆ’è" },
-		{ACTION::CANCEL,		"ƒLƒƒƒ“ƒZƒ‹"},
+		{ACTION::UI_MOVE_UP,	"ä¸Š"},
+		{ACTION::UI_MOVE_DOWN,	"ä¸‹"},
+		{ACTION::UI_MOVE_LEFT,	"å·¦"},
+		{ACTION::UI_MOVE_RIGHT,	"å³"},
+		{ACTION::DECIDE,		"æ±ºå®š" },
+		{ACTION::CANCEL,		"ã‚­ãƒ£ãƒ³ã‚»ãƒ«"},
 
-		{ACTION::PAUSE,			"ƒ|[ƒY"},
+		{ACTION::PAUSE,			"ãƒãƒ¼ã‚º"},
 	};
 
-	// ‹tˆø‚«—pƒ}ƒbƒv‚ðŽ©“®¶¬
+	// é€†å¼•ãç”¨ãƒžãƒƒãƒ—ã‚’è‡ªå‹•ç”Ÿæˆ
 	inline const std::unordered_map<std::string, ACTION> STRING_TO_ACTION = [] {
 		std::unordered_map<std::string, ACTION> m;
 		for (auto& kv : ACTION_TO_STRING) m[kv.second] = kv.first;
 		return m;
 		}();
 
-	// ACTION ¨ •¶Žš—ñ
+	// ACTION â†’ æ–‡å­—åˆ—
 	inline std::string ActionToString(ACTION a)
 	{
 		auto it = ACTION_TO_STRING.find(a);
 		return it != ACTION_TO_STRING.end() ? it->second : "UNKNOWN";
 	}
 
-	// •¶Žš—ñ ¨ ACTION
+	// æ–‡å­—åˆ— â†’ ACTION
 	inline ACTION StringToAction(const std::string& s)
 	{
 		auto it = STRING_TO_ACTION.find(s);
 		return it != STRING_TO_ACTION.end() ? it->second : ACTION::MOVE_UP;
 	}
 
-	// ACTION_CATEGORY ¨ •¶Žš—ñ
+	// ACTION_CATEGORY â†’ æ–‡å­—åˆ—
 	inline std::string CategoryToString(ACTION_CATEGORY c)
 	{
 		switch (c)
@@ -185,7 +185,7 @@ namespace INPUT_INFO
 		}
 	}
 
-	// ƒ}ƒEƒXƒ{ƒ^ƒ“ ¨ •¶Žš—ñ
+	// ãƒžã‚¦ã‚¹ãƒœã‚¿ãƒ³ â†’ æ–‡å­—åˆ—
 	inline std::string MouseToString(INPUT_INFO::MouseBtn btn)
 	{
 		switch (btn)
@@ -199,7 +199,7 @@ namespace INPUT_INFO
 		}
 	}
 
-	// ƒpƒbƒh”Ô†•¶Žš—ñ•ÏŠ·
+	// ãƒ‘ãƒƒãƒ‰ç•ªå·æ–‡å­—åˆ—å¤‰æ›
 	inline JOYPAD_NO StringToPadNo(const std::string& s)
 	{
 		if (s == "PAD1") return JOYPAD_NO::PAD1;
@@ -209,7 +209,7 @@ namespace INPUT_INFO
 		return JOYPAD_NO::PAD1;
 	}
 
-	// ƒpƒbƒhƒ{ƒ^ƒ“ ¨ •¶Žš—ñ
+	// ãƒ‘ãƒƒãƒ‰ãƒœã‚¿ãƒ³ â†’ æ–‡å­—åˆ—
 	inline std::string PadBtnToString(INPUT_INFO::PAD_BTN btn)
 	{
 		switch (btn)
@@ -228,20 +228,20 @@ namespace INPUT_INFO
 		}
 	}
 
-	// ƒpƒbƒh•ûŒü ¨ •¶Žš—ñ
+	// ãƒ‘ãƒƒãƒ‰æ–¹å‘ â†’ æ–‡å­—åˆ—
 	inline std::string PadDirToString(INPUT_INFO::PAD_DIR dir)
 	{
 		switch (dir)
 		{
-		case INPUT_INFO::PAD_DIR::UP:    return "ª";
-		case INPUT_INFO::PAD_DIR::DOWN:  return "«";
-		case INPUT_INFO::PAD_DIR::LEFT:  return "©";
-		case INPUT_INFO::PAD_DIR::RIGHT: return "¨";
+		case INPUT_INFO::PAD_DIR::UP:    return "â†‘";
+		case INPUT_INFO::PAD_DIR::DOWN:  return "â†“";
+		case INPUT_INFO::PAD_DIR::LEFT:  return "â†";
+		case INPUT_INFO::PAD_DIR::RIGHT: return "â†’";
 		default: return "Controller ?";
 		}
 	}
 
-	// ƒgƒŠƒK[ ¨ •¶Žš—ñ
+	// ãƒˆãƒªã‚¬ãƒ¼ â†’ æ–‡å­—åˆ—
 	inline std::string PadTriggerToString(INPUT_INFO::PAD_TRIGGER t)
 	{
 		switch (t)
@@ -252,48 +252,48 @@ namespace INPUT_INFO
 		}
 	}
 
-	// ƒXƒeƒBƒbƒN•ûŒü ¨ •¶Žš—ñ
+	// ã‚¹ãƒ†ã‚£ãƒƒã‚¯æ–¹å‘ â†’ æ–‡å­—åˆ—
 	inline std::string PadStickToString(INPUT_INFO::PAD_STICK s)
 	{
 		switch (s)
 		{
-		case INPUT_INFO::PAD_STICK::LEFT_UP:     return "¶ƒXƒeƒBƒbƒNª";
-		case INPUT_INFO::PAD_STICK::LEFT_DOWN:   return "¶ƒXƒeƒBƒbƒN«";
-		case INPUT_INFO::PAD_STICK::LEFT_LEFT:   return "¶ƒXƒeƒBƒbƒN©";
-		case INPUT_INFO::PAD_STICK::LEFT_RIGHT:  return "¶ƒXƒeƒBƒbƒN¨";
+		case INPUT_INFO::PAD_STICK::LEFT_UP:     return "å·¦ã‚¹ãƒ†ã‚£ãƒƒã‚¯â†‘";
+		case INPUT_INFO::PAD_STICK::LEFT_DOWN:   return "å·¦ã‚¹ãƒ†ã‚£ãƒƒã‚¯â†“";
+		case INPUT_INFO::PAD_STICK::LEFT_LEFT:   return "å·¦ã‚¹ãƒ†ã‚£ãƒƒã‚¯â†";
+		case INPUT_INFO::PAD_STICK::LEFT_RIGHT:  return "å·¦ã‚¹ãƒ†ã‚£ãƒƒã‚¯â†’";
 
-		case INPUT_INFO::PAD_STICK::RIGHT_UP:    return "‰EƒXƒeƒBƒbƒNª";
-		case INPUT_INFO::PAD_STICK::RIGHT_DOWN:  return "‰EƒXƒeƒBƒbƒN«";
-		case INPUT_INFO::PAD_STICK::RIGHT_LEFT:  return "‰EƒXƒeƒBƒbƒN©";
-		case INPUT_INFO::PAD_STICK::RIGHT_RIGHT: return "‰EƒXƒeƒBƒbƒN¨";
+		case INPUT_INFO::PAD_STICK::RIGHT_UP:    return "å³ã‚¹ãƒ†ã‚£ãƒƒã‚¯â†‘";
+		case INPUT_INFO::PAD_STICK::RIGHT_DOWN:  return "å³ã‚¹ãƒ†ã‚£ãƒƒã‚¯â†“";
+		case INPUT_INFO::PAD_STICK::RIGHT_LEFT:  return "å³ã‚¹ãƒ†ã‚£ãƒƒã‚¯â†";
+		case INPUT_INFO::PAD_STICK::RIGHT_RIGHT: return "å³ã‚¹ãƒ†ã‚£ãƒƒã‚¯â†’";
 
 		default:
-			return "ƒXƒeƒBƒbƒN ?";
+			return "ã‚¹ãƒ†ã‚£ãƒƒã‚¯ ?";
 		}
 	}
 
-	// ƒXƒLƒƒƒ“ƒR[ƒh ¨ ƒL[–¼
-	// Dxlib ‚Ì KEY_INPUT_* ‚ð•¶Žš—ñ‚É•ÏŠ·
+	// ã‚¹ã‚­ãƒ£ãƒ³ã‚³ãƒ¼ãƒ‰ â†’ ã‚­ãƒ¼å
+	// Dxlib ã® KEY_INPUT_* ã‚’æ–‡å­—åˆ—ã«å¤‰æ›
 	inline const std::unordered_map<int, std::string> KEY_NAME_TABLE =
 	{
-		// --- Šî–{ƒL[ ---
+		// --- åŸºæœ¬ã‚­ãƒ¼ ---
 		{KEY_INPUT_BACK, "BackSpace"},
 		{KEY_INPUT_TAB, "Tab"},
 		{KEY_INPUT_RETURN, "Enter"},
 		{KEY_INPUT_ESCAPE, "ESC"},
 		{KEY_INPUT_SPACE, "Space"},
 
-		// --- CüƒL[ ---
+		// --- ä¿®é£¾ã‚­ãƒ¼ ---
 		{KEY_INPUT_LSHIFT, "LShift"},
 		{KEY_INPUT_RSHIFT, "RShift"},
 		{KEY_INPUT_LCONTROL, "LCtrl"},
 		{KEY_INPUT_RCONTROL, "RCtrl"},
 
-		// --- ƒiƒrƒQ[ƒVƒ‡ƒ“ ---
-		{KEY_INPUT_LEFT, "©"},
-		{KEY_INPUT_RIGHT, "¨"},
-		{KEY_INPUT_UP, "ª"},
-		{KEY_INPUT_DOWN, "«"},
+		// --- ãƒŠãƒ“ã‚²ãƒ¼ã‚·ãƒ§ãƒ³ ---
+		{KEY_INPUT_LEFT, "â†"},
+		{KEY_INPUT_RIGHT, "â†’"},
+		{KEY_INPUT_UP, "â†‘"},
+		{KEY_INPUT_DOWN, "â†“"},
 		{KEY_INPUT_HOME, "Home"},
 		{KEY_INPUT_END, "End"},
 		{KEY_INPUT_PGUP, "PageUp"},
@@ -301,7 +301,7 @@ namespace INPUT_INFO
 		{KEY_INPUT_INSERT, "Insert"},
 		{KEY_INPUT_DELETE, "Delete"},
 
-		// --- ƒtƒ@ƒ“ƒNƒVƒ‡ƒ“ƒL[ ---
+		// --- ãƒ•ã‚¡ãƒ³ã‚¯ã‚·ãƒ§ãƒ³ã‚­ãƒ¼ ---
 		{KEY_INPUT_F1, "F1"},
 		{KEY_INPUT_F2, "F2"},
 		{KEY_INPUT_F3, "F3"},
@@ -315,7 +315,7 @@ namespace INPUT_INFO
 		{KEY_INPUT_F11, "F11"},
 		{KEY_INPUT_F12, "F12"},
 
-		// --- ”ŽšƒL[ ---
+		// --- æ•°å­—ã‚­ãƒ¼ ---
 		{KEY_INPUT_0, "0"},
 		{KEY_INPUT_1, "1"},
 		{KEY_INPUT_2, "2"},
@@ -327,7 +327,7 @@ namespace INPUT_INFO
 		{KEY_INPUT_8, "8"},
 		{KEY_INPUT_9, "9"},
 
-		// --- ƒAƒ‹ƒtƒ@ƒxƒbƒg ---
+		// --- ã‚¢ãƒ«ãƒ•ã‚¡ãƒ™ãƒƒãƒˆ ---
 		{KEY_INPUT_A, "A"},
 		{KEY_INPUT_B, "B"},
 		{KEY_INPUT_C, "C"},
@@ -356,7 +356,7 @@ namespace INPUT_INFO
 		{KEY_INPUT_Z, "Z"},
 	};
 
-	// ƒXƒLƒƒƒ“ƒR[ƒh ¨ ƒL[–¼Žæ“¾
+	// ã‚¹ã‚­ãƒ£ãƒ³ã‚³ãƒ¼ãƒ‰ â†’ ã‚­ãƒ¼åå–å¾—
 	inline std::string GetKeyNameFromScanCode(int scanCode)
 	{
 		auto it = KEY_NAME_TABLE.find(scanCode);

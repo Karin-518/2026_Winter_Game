@@ -1,4 +1,4 @@
-#include <DxLib.h>
+ï»¿#include <DxLib.h>
 #include "../Application.h"
 #include "Loading/Loading.h"
 #include "TitleScene/TitleScene.h"
@@ -27,12 +27,12 @@ SceneManager::~SceneManager(void)
 
 void SceneManager::Init(void)
 {
-	// ƒ[ƒh‰æ–Ê¶¬
+	// ãƒ­ãƒ¼ãƒ‰ç”»é¢ç”Ÿæˆ
 	load_ = new Loading();
 	load_->Init();
 	load_->Load();
 
-	// 3Dî•ñ‚Ì‰Šú‰»
+	// 3Dæƒ…å ±ã®åˆæœŸåŒ–
 	Init3D();
 
 	mainScreen_ = MakeScreen(Application::SCREEN_SIZE_X, Application::SCREEN_SIZE_Y, false);
@@ -40,64 +40,64 @@ void SceneManager::Init(void)
 	shader_ = new Shader();
 	shader_->Init();
 
-	// Å‰‚Íƒ^ƒCƒgƒ‹‰æ–Ê‚©‚ç
+	// æœ€åˆã¯ã‚¿ã‚¤ãƒˆãƒ«ç”»é¢ã‹ã‚‰
 	ChangeScene(std::make_shared<TitleScene>());
 }
 
 void SceneManager::Init3D(void)
 {
-	// ”wŒiFİ’è
+	// èƒŒæ™¯è‰²è¨­å®š
 	SetBackgroundColor(0, 0, 0);
 
-	// Zƒoƒbƒtƒ@‚ğ—LŒø‚É‚·‚é
+	// Zãƒãƒƒãƒ•ã‚¡ã‚’æœ‰åŠ¹ã«ã™ã‚‹
 	SetUseZBuffer3D(true);
 
-	// Zƒoƒbƒtƒ@‚Ö‚Ì‘‚«‚İ‚ğ—LŒø‚É‚·‚é
+	// Zãƒãƒƒãƒ•ã‚¡ã¸ã®æ›¸ãè¾¼ã¿ã‚’æœ‰åŠ¹ã«ã™ã‚‹
 	SetWriteZBuffer3D(true);
 
-	// ƒoƒbƒNƒJƒŠƒ“ƒO‚ğ—LŒø‚É‚·‚é
+	// ãƒãƒƒã‚¯ã‚«ãƒªãƒ³ã‚°ã‚’æœ‰åŠ¹ã«ã™ã‚‹
 	SetUseBackCulling(true);
 
-	// ƒ‰ƒCƒg‚Ìİ’è
+	// ãƒ©ã‚¤ãƒˆã®è¨­å®š
 	SetUseLighting(true);
 
-	// ³–Ê‚©‚çÎ‚ß‰º‚ÉŒü‚©‚Á‚½ƒ‰ƒCƒg
+	// æ­£é¢ã‹ã‚‰æ–œã‚ä¸‹ã«å‘ã‹ã£ãŸãƒ©ã‚¤ãƒˆ
 	ChangeLightTypeDir({ 0.00f, -1.00f, 1.00f });
 }
 
-// XV
+// æ›´æ–°
 void SceneManager::Update(void)
 {
 	ApplyRequest();
 
-	// ƒV[ƒ“‚ª‚È‚¯‚ê‚ÎI—¹
+	// ã‚·ãƒ¼ãƒ³ãŒãªã‘ã‚Œã°çµ‚äº†
 	if (scenes_.empty()) { return; }
 
-	// ƒ[ƒh’†
+	// ãƒ­ãƒ¼ãƒ‰ä¸­
 	if (load_->IsLoading())
 	{
-		// ƒ[ƒhXV
+		// ãƒ­ãƒ¼ãƒ‰æ›´æ–°
 		load_->Update();
 
-		// ƒ[ƒh‚ÌXV‚ªI—¹‚µ‚Ä‚¢‚½‚ç
+		// ãƒ­ãƒ¼ãƒ‰ã®æ›´æ–°ãŒçµ‚äº†ã—ã¦ã„ãŸã‚‰
 		if (!load_->IsLoading())
 		{
-			// ƒ[ƒhŒã‚Ì‰Šú‰»
+			// ãƒ­ãƒ¼ãƒ‰å¾Œã®åˆæœŸåŒ–
 			scenes_.back()->LoadEnd();
 		}
 		return;
 	}
 
-	// Œ»İ‚ÌƒV[ƒ“‚ÌXV
+	// ç¾åœ¨ã®ã‚·ãƒ¼ãƒ³ã®æ›´æ–°
 	scenes_.back()->Update();
 }
 
 void SceneManager::Draw(void)
 {
-	// ƒ[ƒh’†‚È‚çƒ[ƒh‰æ–Ê‚ğ•`‰æ
+	// ãƒ­ãƒ¼ãƒ‰ä¸­ãªã‚‰ãƒ­ãƒ¼ãƒ‰ç”»é¢ã‚’æç”»
 	if (load_->IsLoading())
 	{
-		// ƒ[ƒh‚Ì•`‰æ
+		// ãƒ­ãƒ¼ãƒ‰ã®æç”»
 		load_->Draw();
 		return;
 	}
@@ -105,10 +105,10 @@ void SceneManager::Draw(void)
 	SetDrawScreen(mainScreen_);
 	ClearDrawScreen();
 
-	// Ï‚Ü‚ê‚Ä‚¢‚é‚à‚Ì‘S‚Ä‚ğ•`‰æ‚·‚é
+	// ç©ã¾ã‚Œã¦ã„ã‚‹ã‚‚ã®å…¨ã¦ã‚’æç”»ã™ã‚‹
 	for (auto& scene : scenes_)
 	{
-		// ƒV[ƒ“‚Ì•`‰æ
+		// ã‚·ãƒ¼ãƒ³ã®æç”»
 		scene->Draw();
 	}
 
@@ -120,15 +120,15 @@ void SceneManager::Draw(void)
 
 void SceneManager::Delete(void)
 {
-	// ‘S‚Ä‚ÌƒV[ƒ“‚Ì‰ğ•úEíœ
+	// å…¨ã¦ã®ã‚·ãƒ¼ãƒ³ã®è§£æ”¾ãƒ»å‰Šé™¤
 	for (auto& scene : scenes_) { scene->Release(); }
 	scenes_.clear();
 
-	// Às‚³‚ê‚È‚©‚Á‚½—\–ñ‚ğÌ‚Ä‚é
+	// å®Ÿè¡Œã•ã‚Œãªã‹ã£ãŸäºˆç´„ã‚’æ¨ã¦ã‚‹
 	request_ = REQUEST::NONE;
 	nextScene_ = nullptr;
 
-	// ƒ[ƒh‰æ–Ê‚Ìíœ
+	// ãƒ­ãƒ¼ãƒ‰ç”»é¢ã®å‰Šé™¤
 	load_->Release();
 	delete load_;
 	load_ = nullptr;
@@ -160,7 +160,7 @@ void SceneManager::JumpScene(std::shared_ptr<SceneBase> scene)
 
 void SceneManager::Request(REQUEST request, std::shared_ptr<SceneBase> scene)
 {
-	// “¯‚¶ƒtƒŒ[ƒ€‚É2‚Â–Ú‚Ì—\–ñ‚ª—ˆ‚½‚çAÅ‰‚Ì—\–ñ‚ğ—Dæ‚·‚é
+	// åŒã˜ãƒ•ãƒ¬ãƒ¼ãƒ ã«2ã¤ç›®ã®äºˆç´„ãŒæ¥ãŸã‚‰ã€æœ€åˆã®äºˆç´„ã‚’å„ªå…ˆã™ã‚‹
 	if (request_ != REQUEST::NONE) return;
 
 	request_ = request;
@@ -171,7 +171,7 @@ void SceneManager::ApplyRequest(void)
 {
 	if (request_ == REQUEST::NONE) return;
 
-	// Às’†‚ÉV‚µ‚¢—\–ñ‚ª“ü‚Á‚Ä‚àÁ‚³‚È‚¢‚æ‚¤Aæ‚Éæ‚èo‚µ‚Ä‹ó‚É‚·‚é
+	// å®Ÿè¡Œä¸­ã«æ–°ã—ã„äºˆç´„ãŒå…¥ã£ã¦ã‚‚æ¶ˆã•ãªã„ã‚ˆã†ã€å…ˆã«å–ã‚Šå‡ºã—ã¦ç©ºã«ã™ã‚‹
 	REQUEST request = request_;
 	std::shared_ptr<SceneBase> scene = nextScene_;
 	request_ = REQUEST::NONE;
@@ -198,7 +198,7 @@ void SceneManager::ApplyRequest(void)
 
 void SceneManager::ApplyChange(std::shared_ptr<SceneBase> scene)
 {
-	// Å‰‚ÌƒV[ƒ“‚È‚çA‚»‚Ì‚Ü‚ÜÏ‚Ş
+	// æœ€åˆã®ã‚·ãƒ¼ãƒ³ãªã‚‰ã€ãã®ã¾ã¾ç©ã‚€
 	if (scenes_.empty())
 	{
 		scenes_.push_back(scene);
@@ -206,11 +206,11 @@ void SceneManager::ApplyChange(std::shared_ptr<SceneBase> scene)
 		return;
 	}
 
-	// ˆê”Ôã‚ÌƒV[ƒ“‚ğAV‚µ‚¢ƒV[ƒ“‚É“ü‚ê‘Ö‚¦‚é
+	// ä¸€ç•ªä¸Šã®ã‚·ãƒ¼ãƒ³ã‚’ã€æ–°ã—ã„ã‚·ãƒ¼ãƒ³ã«å…¥ã‚Œæ›¿ãˆã‚‹
 	scenes_.back()->Release();
 	scenes_.back() = scene;
 
-	// ‘O‚ÌƒV[ƒ“‚Å“Ç‚İ‚ñ‚¾‰æ‘œEƒ‚ƒfƒ‹‚ğ‚Ü‚Æ‚ß‚Ä‰ğ•ú
+	// å‰ã®ã‚·ãƒ¼ãƒ³ã§èª­ã¿è¾¼ã‚“ã ç”»åƒãƒ»ãƒ¢ãƒ‡ãƒ«ã‚’ã¾ã¨ã‚ã¦è§£æ”¾
 	ResourceManager::GetInstance()->Release();
 
 	LoadBackScene();
@@ -218,10 +218,10 @@ void SceneManager::ApplyChange(std::shared_ptr<SceneBase> scene)
 
 void SceneManager::ApplyPush(std::shared_ptr<SceneBase> scene)
 {
-	// ‰º‚ÌƒV[ƒ“‚Íc‚µ‚½‚Ü‚ÜÏ‚Ş
+	// ä¸‹ã®ã‚·ãƒ¼ãƒ³ã¯æ®‹ã—ãŸã¾ã¾ç©ã‚€
 	scenes_.push_back(scene);
 
-	// “¯Šú‚Å“Ç‚İ‚ñ‚ÅA‚·‚®‰Šú‰»‚·‚é
+	// åŒæœŸã§èª­ã¿è¾¼ã‚“ã§ã€ã™ãåˆæœŸåŒ–ã™ã‚‹
 	scenes_.back()->Load();
 	scenes_.back()->LoadEnd();
 }
@@ -230,28 +230,28 @@ void SceneManager::ApplyPop(void)
 {
 	if (scenes_.empty()) return;
 
-	// ˆê”Ôã‚ğÁ‚µ‚ÄA‰º‚ÌƒV[ƒ“‚É–ß‚é
+	// ä¸€ç•ªä¸Šã‚’æ¶ˆã—ã¦ã€ä¸‹ã®ã‚·ãƒ¼ãƒ³ã«æˆ»ã‚‹
 	scenes_.back()->Release();
 	scenes_.pop_back();
 }
 
 void SceneManager::ApplyJump(std::shared_ptr<SceneBase> scene)
 {
-	// Ï‚ñ‚Å‚ ‚éƒV[ƒ“‚ğ‘S‚Ä‰ğ•ú
+	// ç©ã‚“ã§ã‚ã‚‹ã‚·ãƒ¼ãƒ³ã‚’å…¨ã¦è§£æ”¾
 	for (auto& s : scenes_) { s->Release(); }
 	scenes_.clear();
 
-	// ‘O‚ÌƒV[ƒ“‚Å“Ç‚İ‚ñ‚¾‰æ‘œEƒ‚ƒfƒ‹‚ğ‚Ü‚Æ‚ß‚Ä‰ğ•ú
+	// å‰ã®ã‚·ãƒ¼ãƒ³ã§èª­ã¿è¾¼ã‚“ã ç”»åƒãƒ»ãƒ¢ãƒ‡ãƒ«ã‚’ã¾ã¨ã‚ã¦è§£æ”¾
 	ResourceManager::GetInstance()->Release();
 
-	// V‚µ‚¢ƒV[ƒ“‚¾‚¯‚É‚µ‚Ä“Ç‚İ‚Ş
+	// æ–°ã—ã„ã‚·ãƒ¼ãƒ³ã ã‘ã«ã—ã¦èª­ã¿è¾¼ã‚€
 	scenes_.push_back(scene);
 	LoadBackScene();
 }
 
 void SceneManager::LoadBackScene(void)
 {
-	// “Ç‚İ‚İBI‚í‚Á‚½‚ç Update ‚Å LoadEnd ‚ªŒÄ‚Î‚ê‚é
+	// èª­ã¿è¾¼ã¿ã€‚çµ‚ã‚ã£ãŸã‚‰ Update ã§ LoadEnd ãŒå‘¼ã°ã‚Œã‚‹
 	load_->StartAsyncLoad();
 	scenes_.back()->Load();
 	load_->EndAsyncLoad();

@@ -1,25 +1,25 @@
-#include "../../../Common/Math/Math.h"
+ï»¿#include "../../../Common/Math/Math.h"
 
 #include "BossFireball.h"
 
 namespace
 {
-	// ˆÚ“®‘¬“x
+	// ç§»å‹•é€Ÿåº¦
 	constexpr float SPEED = 30.0f;
 
-	// ”¼Œa
+	// åŠå¾„
 	constexpr float RADIUS = 80.0f;
 
-	// Á‚¦‚é‚Ü‚Å‚ÌƒtƒŒ[ƒ€”
+	// æ¶ˆãˆã‚‹ã¾ã§ã®ãƒ•ãƒ¬ãƒ¼ãƒ æ•°
 	constexpr int LIFE_FRAME = 120;
 
-	// ƒfƒoƒbƒO•\¦‚Ì‹…‚Ì•ªŠ„”
+	// ãƒ‡ãƒãƒƒã‚°è¡¨ç¤ºã®çƒã®åˆ†å‰²æ•°
 	constexpr int DEBUG_SPHERE_DIV_NUM = 8;
 
-	// ƒfƒoƒbƒO•\¦‚ÌF
+	// ãƒ‡ãƒãƒƒã‚°è¡¨ç¤ºã®è‰²
 	constexpr unsigned int DEBUG_COLOR = 0xff8000;
 
-	// ’n–Ê‚Ì‚‚³
+	// åœ°é¢ã®é«˜ã•
 	constexpr float GROUND_HEIGHT = 0.0f;
 }
 
@@ -33,7 +33,7 @@ BossFireball::BossFireball(const VECTOR& startPos, const VECTOR& moveDir, int da
 	lifeFrame_(LIFE_FRAME),
 	isAlive_(true)
 {
-	// Œü‚«‚ª‚È‚¯‚ê‚ÎA‚·‚®Á‚·
+	// å‘ããŒãªã‘ã‚Œã°ã€ã™ãæ¶ˆã™
 	if (Math::EqualsVZero(moveDir))
 	{
 		isAlive_ = false;
@@ -48,41 +48,41 @@ BossFireball::~BossFireball(void)
 
 void BossFireball::Update(void)
 {
-	// Á‚¦‚Ä‚¢‚½‚ç‰½‚à‚µ‚È‚¢
+	// æ¶ˆãˆã¦ã„ãŸã‚‰ä½•ã‚‚ã—ãªã„
 	if (!isAlive_) return;
 
-	// ˆÚ“®‚³‚¹‚é
+	// ç§»å‹•ã•ã›ã‚‹
 	VECTOR moveAmount = VScale(moveDir_, speed_);
 	pos_ = VAdd(pos_, moveAmount);
 
-	// ’n–Ê‚æ‚è‰º‚És‚Á‚½‚çÁ‚¦‚é
+	// åœ°é¢ã‚ˆã‚Šä¸‹ã«è¡Œã£ãŸã‚‰æ¶ˆãˆã‚‹
 	if (pos_.y < GROUND_HEIGHT)
 	{
 		isAlive_ = false;
 		return;
 	}
 
-	// õ–½‚ğŒ¸‚ç‚·
+	// å¯¿å‘½ã‚’æ¸›ã‚‰ã™
 	lifeFrame_--;
 
-	// õ–½‚ªc‚Á‚Ä‚¢‚ê‚ÎA‚Ü‚¾”ò‚Î‚·
+	// å¯¿å‘½ãŒæ®‹ã£ã¦ã„ã‚Œã°ã€ã¾ã é£›ã°ã™
 	if (lifeFrame_ > 0) return;
 
-	// õ–½‚ªØ‚ê‚½‚çÁ‚¦‚é
+	// å¯¿å‘½ãŒåˆ‡ã‚ŒãŸã‚‰æ¶ˆãˆã‚‹
 	isAlive_ = false;
 }
 
 void BossFireball::Draw(void) const
 {
-	// Á‚¦‚Ä‚¢‚½‚ç‰½‚à‚µ‚È‚¢
+	// æ¶ˆãˆã¦ã„ãŸã‚‰ä½•ã‚‚ã—ãªã„
 	if (!isAlive_) return;
 
-	// ‰¼‚ÌŒ©‚½–Ú
+	// ä»®ã®è¦‹ãŸç›®
 	DrawSphere3D(pos_, radius_, DEBUG_SPHERE_DIV_NUM, DEBUG_COLOR, DEBUG_COLOR, false);
 }
 
 void BossFireball::OnHit(void)
 {
-	// “–‚½‚Á‚½‚çÁ‚¦‚é
+	// å½“ãŸã£ãŸã‚‰æ¶ˆãˆã‚‹
 	isAlive_ = false;
 }

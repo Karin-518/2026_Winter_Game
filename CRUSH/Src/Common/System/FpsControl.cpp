@@ -1,20 +1,20 @@
-#include <DxLib.h>
+﻿#include <DxLib.h>
 #include "../../Application.h"
 
 #include "FpsControl.h"
 
 namespace
 {
-	// 1�b�i�}�C�N���b�j
+	// 1秒（マイクロ秒）
 	constexpr long long ONE_SECOND_US = 1000000;
 
-	// 1�t���[���̎��ԁi�}�C�N���b�j�B60FPS �Ȃ� 16666
+	// 1フレームの時間（マイクロ秒）。60FPS なら 16666
 	constexpr long long FRAME_TIME_US = ONE_SECOND_US / 60;
 
-	// �c�肪�����蒷����� Sleep �ŋx�ށB�Z����ΐQ�����Ȃ��悤�A���̂܂ܑ҂�
+	// 残りがこれより長ければ Sleep で休む。短ければ寝すぎないよう、そのまま待つ
 	constexpr long long SLEEP_MARGIN_US = 2000;
 
-	// ����ȏ�x�ꂽ����߂����A�����琔�������i���[�h����Ȃǂň�C�ɐi�܂Ȃ��悤�Ɂj
+	// これ以上遅れたら取り戻さず、今から数え直す（ロード直後などで一気に進まないように）
 	constexpr long long MAX_DELAY_FRAME = 5;
 }
 
@@ -43,13 +43,13 @@ void FpsControl::Init(void)
 
 bool FpsControl::UpdateFrameRate(void)
 {
-	// ���݂̎������擾
+	// 現在の時刻を取得
 	currentTime_ = GetNowHiPerformanceCount();
 
-	// �O�̃t���[������o��������
+	// 前のフレームから経った時間
 	const long long elapsed = currentTime_ - prevFrameTime_;
 
-	// 1�t���[�����o���Ă�����A���������s����
+	// 1フレーム分経っていたら、処理を実行する
 	if (elapsed >= FRAME_TIME_US)
 	{
 		AdvanceFrameTime(elapsed);
@@ -57,7 +57,7 @@ bool FpsControl::UpdateFrameRate(void)
 		return true;
 	}
 
-	// �܂����Ԃɗ]�T������Ƃ������A�V�X�e���ɏ�����Ԃ�
+	// まだ時間に余裕があるときだけ、システムに処理を返す
 	if (FRAME_TIME_US - elapsed > SLEEP_MARGIN_US) { Sleep(1); }
 
 	return false;
@@ -65,38 +65,38 @@ bool FpsControl::UpdateFrameRate(void)
 
 void FpsControl::AdvanceFrameTime(long long elapsed)
 {
-	// �傫���x�ꂽ�Ƃ��́A���߂����Ƃ��������琔������
+	// 大きく遅れたときは、取り戻そうとせず今から数え直す
 	if (elapsed > FRAME_TIME_US * MAX_DELAY_FRAME)
 	{
 		prevFrameTime_ = currentTime_;
 		return;
 	}
 
-	// �u���ۂɎn�߂����ԁv�ł͂Ȃ��u�n�߂�\�肾�������ԁv���玟�𐔂���
-	// ��������ƁA�����x�ꂽ�t���[���������Ă��A���̃t���[���Ŏ��߂���
+	// 「実際に始めた時間」ではなく「始める予定だった時間」から次を数える
+	// こうすると、少し遅れたフレームがあっても、次のフレームで取り戻せる
 	prevFrameTime_ += FRAME_TIME_US;
 }
 
 void FpsControl::CalcFrameRate(void)
 {
-	// �O��̃t���[�����[�g�X�V����̌o�ߎ���
+	// 前回のフレームレート更新からの経過時間
 	const long long difTime = currentTime_ - updateFrameRateTime_;
 
-	// 1�b�ȏ�o���Ă��Ȃ���΁A�܂��X�V���Ȃ�
+	// 1秒以上経っていなければ、まだ更新しない
 	if (difTime <= ONE_SECOND_US) return;
 
-	// ���z�ʂ�Ȃ� 60 �ɂȂ�
+	// 理想通りなら 60 になる
 	frameRate_ = static_cast<float>(
 		static_cast<double>(frameCnt_) * ONE_SECOND_US / static_cast<double>(difTime));
 
-	// �J�E���g�����Z�b�g
+	// カウントをリセット
 	frameCnt_ = 0;
 	updateFrameRateTime_ = currentTime_;
 }
 
 void FpsControl::DrawFrameRate(void)
 {
-	// �X�N���[���̉E�[�ɗ���悤�ɐݒ�
+	// スクリーンの右端に来るように設定
 	DrawFormatString(
 		Application::SCREEN_SIZE_X - 90,
 		0,

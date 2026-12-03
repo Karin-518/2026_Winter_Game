@@ -1,38 +1,38 @@
-#pragma once
+ï»¿#pragma once
 #include "../ColliderBase.h"
 
 class ColliderModel;
 
-// ü•ª‚Ì“–‚½‚è”»’è(‘«Œ³‚Ì’n–Ê’T‚µ‚Ég‚¤)
+// ç·šåˆ†ã®å½“ãŸã‚Šåˆ¤å®š(è¶³å…ƒã®åœ°é¢æ¢ã—ã«ä½¿ã†)
 class ColliderLine : public ColliderBase
 {
 public:
 
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	// localStart / localEndF‚¿å‚ÌˆÊ’u‚©‚çŒ©‚½Aü•ª‚Ìn“_‚ÆI“_
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	// localStart / localEndï¼šæŒã¡ä¸»ã®ä½ç½®ã‹ã‚‰è¦‹ãŸã€ç·šåˆ†ã®å§‹ç‚¹ã¨çµ‚ç‚¹
 	ColliderLine(TAG tag, const VECTOR* followPos, const VECTOR& localStart, const VECTOR& localEnd);
 
-	// ƒfƒXƒgƒ‰ƒNƒ^
+	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	~ColliderLine(void) override;
 
-	// ƒfƒoƒbƒO•`‰æ
+	// ãƒ‡ãƒãƒƒã‚°æç”»
 	void Draw(void) const override;
 
-	// ƒ[ƒ‹ƒhÀ•W‚Å‚Ìn“_
+	// ãƒ¯ãƒ¼ãƒ«ãƒ‰åº§æ¨™ã§ã®å§‹ç‚¹
 	VECTOR GetPosStart(void) const;
 
-	// ƒ[ƒ‹ƒhÀ•W‚Å‚ÌI“_
+	// ãƒ¯ãƒ¼ãƒ«ãƒ‰åº§æ¨™ã§ã®çµ‚ç‚¹
 	VECTOR GetPosEnd(void) const;
 
-	// ‘«Œ³‚Ì’n–Ê‚ğ’T‚µ‚ÄAŒ©‚Â‚©‚Á‚½‚ç pos ‚Ì‚‚³‚ğ’n–Ê‚É‡‚í‚¹‚é
-	// ’n–Ê‚ªŒ©‚Â‚©‚Á‚½‚ç true
+	// è¶³å…ƒã®åœ°é¢ã‚’æ¢ã—ã¦ã€è¦‹ã¤ã‹ã£ãŸã‚‰ pos ã®é«˜ã•ã‚’åœ°é¢ã«åˆã‚ã›ã‚‹
+	// åœ°é¢ãŒè¦‹ã¤ã‹ã£ãŸã‚‰ true
 	bool SnapToGround(const ColliderModel& model, VECTOR& pos) const;
 
 private:
 
-	// ü•ª‚Ìn“_(ƒ[ƒJƒ‹À•W)
+	// ç·šåˆ†ã®å§‹ç‚¹(ãƒ­ãƒ¼ã‚«ãƒ«åº§æ¨™)
 	VECTOR localStart_;
 
-	// ü•ª‚ÌI“_(ƒ[ƒJƒ‹À•W)
+	// ç·šåˆ†ã®çµ‚ç‚¹(ãƒ­ãƒ¼ã‚«ãƒ«åº§æ¨™)
 	VECTOR localEnd_;
 };

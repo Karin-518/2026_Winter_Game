@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include <vector>
 #include <DxLib.h>
 
@@ -9,137 +9,137 @@ class Camera
 {
 public:
 	
-	// �J�������[�h
+	// カメラモード
 	enum class MODE
 	{
 		NONE,
-		FIXED_POINT,	// ��_�J����
-		FREE,			// �t���[���[�h
-		FOLLOW,			// �Ǐ]���[�h
+		FIXED_POINT,	// 定点カメラ
+		FREE,			// フリーモード
+		FOLLOW,			// 追従モード
 	};
 
-	// �R���X�g���N�^
+	// コンストラクタ
 	Camera(void);
 
-	// �f�X�g���N�^
+	// デストラクタ
 	~Camera(void);
 
-	// ������
+	// 初期化
 	void Init(void);
 
-	// �X�V
+	// 更新
 	void Update(void);
 
-	// �`��O�̃J�����ݒ�
+	// 描画前のカメラ設定
 	void SetBeforeDraw(void);
 	void SetBeforeDrawFixedPoint(void);
 	void SetBeforeDrawFree(void);
 	void SetBeforeDrawFollow(void);
 
-	// �f�o�b�O�p�`��
+	// デバッグ用描画
 	void DrawDebug(void);
 
-	// ���
+	// 解放
 	void Release(void);
 
-	// ���W�̎擾
+	// 座標の取得
 	const VECTOR& GetPos(void) const { return pos_; }
 
-	// �p�x�̎擾
+	// 角度の取得
 	const VECTOR& GetAngle(void) const { return angle_; }
 	
-	// �����_�̎擾
+	// 注視点の取得
 	const VECTOR& GetTargetPos(void) const { return targetPos_; }
 
-	// �J�������[�h�̕ύX
+	// カメラモードの変更
 	void ChangeMode(MODE mode);
 
-	// �Ǐ]����̐ݒ�
+	// 追従相手の設定
 	void SetFollow(ActorBase* follow);
 
-	// ���Z�b�g�̌������ݒ�
+	// リセットの向き先を設定
 	void SetLookTarget(ActorBase* target);
 
-	// �Ԃ��鑊��(�X�e�[�W)��o�^
+	// ぶつかる相手(ステージ)を登録
 	void AddHitStage(const ColliderModel* stage);
 
 private:
 
-	// �Ǐ]����
+	// 追従相手
 	ActorBase* follow_;
 
-	// ���Z�b�g�̌�����
+	// リセットの向き先
 	ActorBase* lookTarget_;
 
-	// �Ԃ��鑊��
+	// ぶつかる相手
 	std::vector<const ColliderModel*> hitStages_;
 
-	// �J�������[�h
+	// カメラモード
 	MODE mode_;
 
-	// �J�����̈ʒu
+	// カメラの位置
 	VECTOR pos_;
 	
-	// �����_
+	// 注視点
 	VECTOR targetPos_;
 
-	// �J��������钆�S
+	// カメラが回る中心
 	VECTOR pivotPos_;
 
-	// �J�����̊p�x
+	// カメラの角度
 	VECTOR angle_;
 
-	// ����Ǐ]�p�̃t���O
+	// 初回追従用のフラグ
 	bool isFollowInitialized_;
 
-	// ���Z�b�g����
+	// リセット中か
 	bool isResetting_;
 
-	// ���Z�b�g�̌o�߃t���[��
+	// リセットの経過フレーム
 	int resetFrame_;
 
-	// �J�n���̍��E�̊p�x
+	// 開始時の左右の角度
 	float resetFromYaw_;
 
-	// �J�n���̏㉺�̊p�x
+	// 開始時の上下の角度
 	float resetFromPitch_;
 
-	// �ڕW�̍��E�̊p�x
+	// 目標の左右の角度
 	float resetToYaw_;
 
-	// �ڕW�̏㉺�̊p�x
+	// 目標の上下の角度
 	float resetToPitch_;
 	
-	// ������]�ɂ��XYZ�̈ړ��i�L�[�{�[�h�E�}�E�X�j
+	// 方向回転によるXYZの移動（キーボード・マウス）
 	void MoveXYZDirection(void);
 
-	// ������]�ɂ��XYZ�̈ړ��i�Q�[���p�b�h�j
+	// 方向回転によるXYZの移動（ゲームパッド）
 	void MoveXYZDirectionPad(void);
 
-	// �s�b�`�p�x�̐���
+	// ピッチ角度の制限
 	void ClampPitch(void);
 
-	// �f�o�C�X�̐U�蕪���Ɗp�x�̍X�V
+	// デバイスの振り分けと角度の更新
 	void UpdateInput(void);
 
-	// ��钆�S���A�Ǐ]����֋߂Â���
+	// 回る中心を、追従相手へ近づける
 	void UpdatePivot(void);
 
-	// ��钆�S�Ɗp�x����A�J�����ʒu�ƒ����_���v�Z����
+	// 回る中心と角度から、カメラ位置と注視点を計算する
 	void CalcFollowPos(void);
 
-	// �Ǐ]����ƃJ�����̊Ԃɕǂ�����΁A�J������ǂ̎�O�Ɋ񂹂�
+	// 追従相手とカメラの間に壁があれば、カメラを壁の手前に寄せる
 	void AvoidWall(void);
 
-	// �X�e�[�W1���̕ǂ悯�B�ǂ��Ȃ���� goal �����̂܂ܕԂ�
+	// ステージ1つ分の壁よけ。壁がなければ goal をそのまま返す
 	VECTOR AvoidWallByStage(
 		const ColliderModel& stage, 
 		const VECTOR& start, 
 		const VECTOR& goal) const;
 
-	// ���Z�b�g�J�n
+	// リセット開始
 	void StartReset(void);
 
-	// ���Z�b�g�X�V
+	// リセット更新
 	void UpdateReset(void);
 };

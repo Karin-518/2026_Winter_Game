@@ -1,4 +1,4 @@
-#include <algorithm>
+ï»¿#include <algorithm>
 #include "../Audio/AudioManager.h"
 #include "../Common/Math/Math.h"
 #include "../Input/InputManager.h"
@@ -9,50 +9,50 @@
 
 namespace
 {
-	// ƒJƒƒ‰‚Ì‰ŠúÀ•W
+	// ã‚«ãƒ¡ãƒ©ã®åˆæœŸåº§æ¨™
 	constexpr VECTOR DEFAULT_POS = { 0.0f, 250.0f, -500.0f };
 
-	// ƒŠƒZƒbƒgŒã‚Ìƒsƒbƒ`Šp“xi“xjB0‚Å…•½
+	// ãƒªã‚»ãƒƒãƒˆå¾Œã®ãƒ”ãƒƒãƒè§’åº¦ï¼ˆåº¦ï¼‰ã€‚0ã§æ°´å¹³
 	constexpr float RESET_PITCH_DEG = 5.0f;
 
-	// ƒJƒƒ‰‚Ì‰ŠúŠp“x
+	// ã‚«ãƒ¡ãƒ©ã®åˆæœŸè§’åº¦
 	constexpr VECTOR DEFAULT_ANGLES = { RESET_PITCH_DEG * Math::DEG2RAD, 73.0f * Math::DEG2RAD, 0.0f };
 
-	// ’Ç]‘ÎÛ‚©‚çƒJƒƒ‰‚Ö‚Ì‘Š‘ÎÀ•W
+	// è¿½å¾“å¯¾è±¡ã‹ã‚‰ã‚«ãƒ¡ãƒ©ã¸ã®ç›¸å¯¾åº§æ¨™
 	constexpr VECTOR FOLLOW_CAMERA_LOCAL_POS = { 0.0f, 250.0f, -500.0f };
 
-	// ’Ç]‘ÎÛ‚©‚ç’‹“_‚Ö‚Ì‘Š‘ÎÀ•W
+	// è¿½å¾“å¯¾è±¡ã‹ã‚‰æ³¨è¦–ç‚¹ã¸ã®ç›¸å¯¾åº§æ¨™
 	constexpr VECTOR FOLLOW_TARGET_LOCAL_POS = { 0.0f, 150.0f, 100.0f };
 
-	// ƒJƒƒ‰‚ÌƒNƒŠƒbƒv”ÍˆÍ
+	// ã‚«ãƒ¡ãƒ©ã®ã‚¯ãƒªãƒƒãƒ—ç¯„å›²
 	constexpr float VIEW_NEAR = 20.0f;
 	constexpr float VIEW_FAR = 8000.0f;
 
-	// ƒ}ƒEƒX‚ÌŠ´“x
+	// ãƒã‚¦ã‚¹ã®æ„Ÿåº¦
 	constexpr float MOUSE_SENSITIVITY_DEG = 0.1f;
 
-	// ƒQ[ƒ€ƒpƒbƒh‚ÌŠ´“x
+	// ã‚²ãƒ¼ãƒ ãƒ‘ãƒƒãƒ‰ã®æ„Ÿåº¦
 	constexpr float PAD_ROT_SPEED_DEG = 2.0f;
 
-	// Œ©‰º‚ë‚·‘¤‚Ì§ŒÀ
+	// è¦‹ä¸‹ã‚ã™å´ã®åˆ¶é™
 	constexpr float PITCH_DOWN_LIMIT_DEG = 30.0f;
 
-	// Œ©ã‚°‚é‘¤‚Ì§ŒÀ
+	// è¦‹ä¸Šã’ã‚‹å´ã®åˆ¶é™
 	constexpr float PITCH_UP_LIMIT_DEG = 60.0f;
 
-	// ‰ñ‚é’†S‚ª’Ç]‘Šè‚ğ’Ç‚¢‚©‚¯‚é•âŠÔ—¦
+	// å›ã‚‹ä¸­å¿ƒãŒè¿½å¾“ç›¸æ‰‹ã‚’è¿½ã„ã‹ã‘ã‚‹è£œé–“ç‡
 	constexpr float FOLLOW_SMOOTH = 0.2f;
 
-	// ƒŠƒZƒbƒg‚É‚©‚¯‚éƒtƒŒ[ƒ€”
+	// ãƒªã‚»ãƒƒãƒˆã«ã‹ã‘ã‚‹ãƒ•ãƒ¬ãƒ¼ãƒ æ•°
 	constexpr int RESET_FRAME = 20;
 
-	// •Ç‚ğ’²‚×‚éü•ª‚Ìn“_
+	// å£ã‚’èª¿ã¹ã‚‹ç·šåˆ†ã®å§‹ç‚¹
 	constexpr VECTOR WALL_CHECK_OFFSET = { 0.0f, 200.0f, 0.0f };
 
-	// •Ç‚É“–‚½‚Á‚½‚Æ‚«A•Ç‚©‚ç—£‚·‹——£
+	// å£ã«å½“ãŸã£ãŸã¨ãã€å£ã‹ã‚‰é›¢ã™è·é›¢
 	constexpr float WALL_BACK_DIS = 30.0f;
 
-	// •Ç‚â’n–Ê‚ÉŠñ‚Á‚Ä‚àA“ª‚©‚ç‚±‚êˆÈã‚Í‹ß‚Ã‚©‚È‚¢‹——£
+	// å£ã‚„åœ°é¢ã«å¯„ã£ã¦ã‚‚ã€é ­ã‹ã‚‰ã“ã‚Œä»¥ä¸Šã¯è¿‘ã¥ã‹ãªã„è·é›¢
 	constexpr float MIN_CAMERA_DIS = 30.0f;
 }
 
@@ -81,22 +81,22 @@ Camera::~Camera(void)
 
 void Camera::Init(void)
 {
-	// ƒJƒƒ‰‚Ì‰ŠúˆÊ’u
+	// ã‚«ãƒ¡ãƒ©ã®åˆæœŸä½ç½®
 	pos_ = DEFAULT_POS;
 
-	// ƒJƒƒ‰‚Ì‰ŠúŠp“x
+	// ã‚«ãƒ¡ãƒ©ã®åˆæœŸè§’åº¦
 	angle_ = DEFAULT_ANGLES;
 
-	// Å‰‚Ì’Ç]‚©
+	// æœ€åˆã®è¿½å¾“ã‹
 	isFollowInitialized_ = false;
 }
 
 void Camera::Update(void)
 {
-	// ƒ‚[ƒh‚ªŒÅ’è‚Ü‚½‚ÍA’Ç]‘ÎÛ‚ª‚¢‚È‚¯‚ê‚Îˆ—‚µ‚È‚¢
+	// ãƒ¢ãƒ¼ãƒ‰ãŒå›ºå®šã¾ãŸã¯ã€è¿½å¾“å¯¾è±¡ãŒã„ãªã‘ã‚Œã°å‡¦ç†ã—ãªã„
 	if (mode_ == MODE::FIXED_POINT || follow_ == nullptr) return;
 
-	// ƒŠƒZƒbƒg’†‚Í“ü—Í‚ğó‚¯•t‚¯‚¸AƒŠƒZƒbƒg‚¾‚¯i‚ß‚é
+	// ãƒªã‚»ãƒƒãƒˆä¸­ã¯å…¥åŠ›ã‚’å—ã‘ä»˜ã‘ãšã€ãƒªã‚»ãƒƒãƒˆã ã‘é€²ã‚ã‚‹
 	if (isResetting_)
 	{
 		UpdateReset();
@@ -106,15 +106,15 @@ void Camera::Update(void)
 		UpdateInput();
 	}
 
-	// ‰ñ‚é’†S‚¾‚¯‚ğA’Ç]‘Šè‚Ö­‚µ’x‚ê‚Ä’Ç‚¢‚©‚¯‚³‚¹‚é
+	// å›ã‚‹ä¸­å¿ƒã ã‘ã‚’ã€è¿½å¾“ç›¸æ‰‹ã¸å°‘ã—é…ã‚Œã¦è¿½ã„ã‹ã‘ã•ã›ã‚‹
 	UpdatePivot();
 
-	// ƒJƒƒ‰ˆÊ’u‚Í•âŠÔ‚µ‚È‚¢
+	// ã‚«ãƒ¡ãƒ©ä½ç½®ã¯è£œé–“ã—ãªã„
 	CalcFollowPos();
 
 	const VECTOR lookDir = VSub(targetPos_, pos_);
 
-	// •Ç‚â’n–Ê‚ª‚ ‚ê‚Îè‘O‚ÉŠñ‚¹‚é
+	// å£ã‚„åœ°é¢ãŒã‚ã‚Œã°æ‰‹å‰ã«å¯„ã›ã‚‹
 	AvoidWall();
 
 	targetPos_ = VAdd(pos_, lookDir);
@@ -122,7 +122,7 @@ void Camera::Update(void)
 
 void Camera::SetBeforeDraw(void)
 {
-	// ƒNƒŠƒbƒv‹——£‚ğİ’è‚·‚é
+	// ã‚¯ãƒªãƒƒãƒ—è·é›¢ã‚’è¨­å®šã™ã‚‹
 	SetCameraNearFar(VIEW_NEAR, VIEW_FAR);
 
 	switch (mode_)
@@ -143,7 +143,7 @@ void Camera::SetBeforeDraw(void)
 
 void Camera::SetBeforeDrawFixedPoint(void)
 {
-	// ƒJƒƒ‰‚Ìİ’è
+	// ã‚«ãƒ¡ãƒ©ã®è¨­å®š
 	SetCameraPositionAndAngle(
 		pos_,
 		angle_.x,
@@ -155,7 +155,7 @@ void Camera::SetBeforeDrawFixedPoint(void)
 void Camera::SetBeforeDrawFree(void)
 {
 
-	// ƒJƒƒ‰‚Ìİ’è
+	// ã‚«ãƒ¡ãƒ©ã®è¨­å®š
 	SetCameraPositionAndAngle(
 		pos_,
 		angle_.x,
@@ -169,13 +169,13 @@ void Camera::DrawDebug(void)
 #ifdef _DEBUG
 	DrawFormatString(
 		0, 10, 0xffffff,
-		"ƒJƒƒ‰À•W@ F(%.1f, %.1f, %.1f)",
+		"ã‚«ãƒ¡ãƒ©åº§æ¨™ã€€ ï¼š(%.1f, %.1f, %.1f)",
 		pos_.x, pos_.y, pos_.z
 	);
 
 	DrawFormatString(
 		0, 30, 0xffffff,
-		"ƒJƒƒ‰Šp“x@ F(%.1f, %.1f, %.1f)",
+		"ã‚«ãƒ¡ãƒ©è§’åº¦ã€€ ï¼š(%.1f, %.1f, %.1f)",
 		Math::Rad2Deg(angle_.x),
 		Math::Rad2Deg(angle_.y),
 		Math::Rad2Deg(angle_.z)
@@ -185,7 +185,7 @@ void Camera::DrawDebug(void)
 
 void Camera::SetBeforeDrawFollow(void)
 {
-	// ƒJƒƒ‰‚Ìİ’è(ˆÊ’u‚Æ’‹“_‚É‚æ‚é§Œä)
+	// ã‚«ãƒ¡ãƒ©ã®è¨­å®š(ä½ç½®ã¨æ³¨è¦–ç‚¹ã«ã‚ˆã‚‹åˆ¶å¾¡)
 	SetCameraPositionAndTargetAndUpVec(
 		pos_,
 		targetPos_,
@@ -205,10 +205,10 @@ void Camera::Release(void)
 
 void Camera::ChangeMode(MODE mode)
 {
-	// ƒJƒƒ‰ƒ‚[ƒh‚Ì•ÏX
+	// ã‚«ãƒ¡ãƒ©ãƒ¢ãƒ¼ãƒ‰ã®å¤‰æ›´
 	mode_ = mode;
 
-	// •ÏX‚Ì‰Šú‰»ˆ—
+	// å¤‰æ›´æ™‚ã®åˆæœŸåŒ–å‡¦ç†
 	switch (mode_)
 	{
 	case Camera::MODE::FIXED_POINT:
@@ -217,7 +217,7 @@ void Camera::ChangeMode(MODE mode)
 
 	case Camera::MODE::FREE:
 	case Camera::MODE::FOLLOW:
-		// ’Ç]’†‚Íƒ}ƒEƒX‚ğŒÅ’è‚µ‚ÄAˆÚ“®—Ê‚ÅƒJƒƒ‰‚ğ‰ñ‚·
+		// è¿½å¾“ä¸­ã¯ãƒã‚¦ã‚¹ã‚’å›ºå®šã—ã¦ã€ç§»å‹•é‡ã§ã‚«ãƒ¡ãƒ©ã‚’å›ã™
 		InputManager::GetInstance()->SetMouseLock(true);
 		break;
 	}
@@ -235,7 +235,7 @@ void Camera::SetLookTarget(ActorBase* target)
 
 void Camera::AddHitStage(const ColliderModel* stage)
 {
-	// nullptr ‚Í“o˜^‚µ‚È‚¢
+	// nullptr ã¯ç™»éŒ²ã—ãªã„
 	if (stage == nullptr) return;
 
 	hitStages_.push_back(stage);
@@ -243,7 +243,7 @@ void Camera::AddHitStage(const ColliderModel* stage)
 
 void Camera::MoveXYZDirection(void)
 {
-	// –îˆóƒL[‚ÅƒJƒƒ‰‚ÌŠp“x‚ğ•Ï‚¦‚é
+	// çŸ¢å°ã‚­ãƒ¼ã§ã‚«ãƒ¡ãƒ©ã®è§’åº¦ã‚’å¤‰ãˆã‚‹
 	float rotPow = 1.0f * DX_PI_F / 180.0f;
 
 	if (InputManager::GetInstance()->IsAction(INPUT_INFO::ACTION::CAMERA_DOWN)) { angle_.x += rotPow; }
@@ -251,7 +251,7 @@ void Camera::MoveXYZDirection(void)
 	if (InputManager::GetInstance()->IsAction(INPUT_INFO::ACTION::CAMERA_RIGHT)) { angle_.y += rotPow; }
 	if (InputManager::GetInstance()->IsAction(INPUT_INFO::ACTION::CAMERA_LEFT))	{ angle_.y -= rotPow; }
 
-	// ƒ}ƒEƒX‚ÌˆÚ“®—Ê‚ÅƒJƒƒ‰‚ÌŠp“x‚ğ•Ï‚¦‚é
+	// ãƒã‚¦ã‚¹ã®ç§»å‹•é‡ã§ã‚«ãƒ¡ãƒ©ã®è§’åº¦ã‚’å¤‰ãˆã‚‹
 	const Vector2 mouseMove = InputManager::GetInstance()->GetMouseMove();
 	const float mouseRot = MOUSE_SENSITIVITY_DEG * DX_PI_F / 180.0f;
 
@@ -278,28 +278,28 @@ void Camera::ClampPitch(void)
 	const float downLimit = Math::Deg2Rad(PITCH_DOWN_LIMIT_DEG);
 	const float upLimit = -Math::Deg2Rad(PITCH_UP_LIMIT_DEG);
 
-	// Œ©‰º‚ë‚µ‚·‚¬‚È‚¢
+	// è¦‹ä¸‹ã‚ã—ã™ããªã„
 	if (angle_.x > downLimit) { angle_.x = downLimit; }
 
-	// Œ©ã‚°‚·‚¬‚È‚¢
+	// è¦‹ä¸Šã’ã™ããªã„
 	if (angle_.x < upLimit) { angle_.x = upLimit; }
 }
 
 void Camera::UpdateInput(void)
 {
-	// •ûŒü‰ñ“]‚É‚æ‚éXYZ‚ÌˆÚ“®
+	// æ–¹å‘å›è»¢ã«ã‚ˆã‚‹XYZã®ç§»å‹•
 	if (InputManager::GetInstance()->GetActiveDevice() == InputManager::ActiveDevice::KEY_MOUSE)
 	{
-		// ƒL[ƒ{[ƒhEƒ}ƒEƒX
+		// ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ãƒ»ãƒã‚¦ã‚¹
 		MoveXYZDirection();
 	}
 	else
 	{
-		// ƒQ[ƒ€ƒpƒbƒh
+		// ã‚²ãƒ¼ãƒ ãƒ‘ãƒƒãƒ‰
 		MoveXYZDirectionPad();
 	}
 
-	// ƒŠƒZƒbƒg‚ğŠJn
+	// ãƒªã‚»ãƒƒãƒˆã‚’é–‹å§‹
 	if (InputManager::GetInstance()->IsActionDown(INPUT_INFO::ACTION::CAMERA_RESET))
 	{
 		StartReset();
@@ -311,31 +311,31 @@ void Camera::UpdatePivot(void)
 {
 	const VECTOR followPos = follow_->GetPos();
 
-	// ‰‰ñ‚¾‚¯•âŠÔ‚¹‚¸‚É‡‚í‚¹‚éB2‰ñ–Ú‚©‚ç‚Í·‚Ìˆê•”‚¾‚¯‹ß‚Ã‚¯‚é
+	// åˆå›ã ã‘è£œé–“ã›ãšã«åˆã‚ã›ã‚‹ã€‚2å›ç›®ã‹ã‚‰ã¯å·®ã®ä¸€éƒ¨ã ã‘è¿‘ã¥ã‘ã‚‹
 	pivotPos_ = isFollowInitialized_ ? Math::Lerp(pivotPos_, followPos, FOLLOW_SMOOTH) : followPos;
 	isFollowInitialized_ = true;
 }
 
 void Camera::CalcFollowPos(void)
 {
-	// mat: ƒJƒƒ‰ˆÊ’u—piã‰º‚Æ¶‰E‚ÌŠp“x‚Å‰ñ‚·j
+	// mat: ã‚«ãƒ¡ãƒ©ä½ç½®ç”¨ï¼ˆä¸Šä¸‹ã¨å·¦å³ã®è§’åº¦ã§å›ã™ï¼‰
 	MATRIX mat = MGetIdent();
 	mat = MMult(mat, MGetRotX(angle_.x));
 	mat = MMult(mat, MGetRotY(angle_.y));
 
-	// matY: ’‹“_—p
-	// ¶‰E‚¾‚¯‰ñ‚·B’‹“_‚Ì‚‚³‚Í•Ï‚¦‚¸AƒLƒƒƒ‰‚ª‰æ–Ê‚©‚çŠO‚ê‚È‚¢‚æ‚¤‚É‚·‚é
+	// matY: æ³¨è¦–ç‚¹ç”¨
+	// å·¦å³ã ã‘å›ã™ã€‚æ³¨è¦–ç‚¹ã®é«˜ã•ã¯å¤‰ãˆãšã€ã‚­ãƒ£ãƒ©ãŒç”»é¢ã‹ã‚‰å¤–ã‚Œãªã„ã‚ˆã†ã«ã™ã‚‹
 	MATRIX matY = MGetIdent();
 	matY = MMult(matY, MGetRotY(angle_.y));
 
-	// ‰ñ‚é’†S‚ğŠî€‚ÉAƒJƒƒ‰ˆÊ’u‚Æ’‹“_‚ğŒvZ
+	// å›ã‚‹ä¸­å¿ƒã‚’åŸºæº–ã«ã€ã‚«ãƒ¡ãƒ©ä½ç½®ã¨æ³¨è¦–ç‚¹ã‚’è¨ˆç®—
 	pos_ = VAdd(pivotPos_, VTransform(FOLLOW_CAMERA_LOCAL_POS, mat));
 	targetPos_ = VAdd(pivotPos_, VTransform(FOLLOW_TARGET_LOCAL_POS, matY));
 }
 
 void Camera::AvoidWall(void)
 {
-	// ’Ç]‘Šè‚Ì“ª‚ ‚½‚è‚©‚çAƒJƒƒ‰‚Ü‚Å‚Ìü•ª‚Å’²‚×‚é
+	// è¿½å¾“ç›¸æ‰‹ã®é ­ã‚ãŸã‚Šã‹ã‚‰ã€ã‚«ãƒ¡ãƒ©ã¾ã§ã®ç·šåˆ†ã§èª¿ã¹ã‚‹
 	const VECTOR start = VAdd(follow_->GetPos(), WALL_CHECK_OFFSET);
 
 	for (const ColliderModel* stage : hitStages_)
@@ -348,41 +348,41 @@ VECTOR Camera::AvoidWallByStage(const ColliderModel& stage, const VECTOR& start,
 {
 	const MV1_COLL_RESULT_POLY hit = stage.GetNearestHitPolyLine(start, goal);
 
-	// •Ç‚ª‚È‚¢
+	// å£ãŒãªã„
 	if (!hit.HitFlag) return goal;
 
-	// n“_(“ª)‚©‚ç•Ç‚Ü‚Å‚Ì‹——£
+	// å§‹ç‚¹(é ­)ã‹ã‚‰å£ã¾ã§ã®è·é›¢
 	const float hitDist = VSize(VSub(hit.HitPosition, start));
 
-	// •Ç‚Ìè‘O‚É’u‚­B‚½‚¾‚µ“ª‚©‚ç MIN_CAMERA_DIS ‚æ‚è‹ß‚­‚É‚Í—ˆ‚È‚¢
+	// å£ã®æ‰‹å‰ã«ç½®ãã€‚ãŸã ã—é ­ã‹ã‚‰ MIN_CAMERA_DIS ã‚ˆã‚Šè¿‘ãã«ã¯æ¥ãªã„
 	const float camDist = (std::max)(hitDist - WALL_BACK_DIS, MIN_CAMERA_DIS);
 
-	// n“_‚©‚çƒJƒƒ‰‚Ì•ûŒü‚Ö camDist ‚¾‚¯—£‚ê‚½ˆÊ’u
+	// å§‹ç‚¹ã‹ã‚‰ã‚«ãƒ¡ãƒ©ã®æ–¹å‘ã¸ camDist ã ã‘é›¢ã‚ŒãŸä½ç½®
 	const VECTOR dir = VNorm(VSub(goal, start));
 	return VAdd(start, VScale(dir, camDist));
 }
 
 void Camera::StartReset(void)
 {
-	// ’Ç]‘ÎÛ‚©Œü‚«æ‚ª‚È‚¯‚ê‚Î‰½‚à‚µ‚È‚¢
+	// è¿½å¾“å¯¾è±¡ã‹å‘ãå…ˆãŒãªã‘ã‚Œã°ä½•ã‚‚ã—ãªã„
 	if (follow_ == nullptr || lookTarget_ == nullptr) return;
 
-	// ’Ç]‘ÎÛ‚©‚çŒü‚«æ‚Ö‚ÌƒxƒNƒgƒ‹
+	// è¿½å¾“å¯¾è±¡ã‹ã‚‰å‘ãå…ˆã¸ã®ãƒ™ã‚¯ãƒˆãƒ«
 	VECTOR dir = VSub(lookTarget_->GetPos(), follow_->GetPos());
 
-	// ¶‰E‚ÌŠp“x‚¾‚¯ˆµ‚¤‚½‚ßAã‰º‚Ì¬•ª‚ğ0‚É‚·‚é
+	// å·¦å³ã®è§’åº¦ã ã‘æ‰±ã†ãŸã‚ã€ä¸Šä¸‹ã®æˆåˆ†ã‚’0ã«ã™ã‚‹
 	dir.y = 0.0f;
 
-	// ‚Ù‚Ú“¯‚¶ˆÊ’u‚¾‚ÆŒü‚«‚ªŒˆ‚Ü‚ç‚È‚¢‚½‚ß’†’f
+	// ã»ã¼åŒã˜ä½ç½®ã ã¨å‘ããŒæ±ºã¾ã‚‰ãªã„ãŸã‚ä¸­æ–­
 	if (Math::SqrMagnitudeF(dir) < 0.001f) return;
 
-	// ŠJnŠp“x‚Æ–Ú•WŠp“x‚ğ•Û‘¶
+	// é–‹å§‹è§’åº¦ã¨ç›®æ¨™è§’åº¦ã‚’ä¿å­˜
 	resetFromYaw_ = angle_.y;
 	resetFromPitch_ = angle_.x;
 	resetToYaw_ = atan2f(dir.x, dir.z);
 	resetToPitch_ = Math::Deg2Rad(RESET_PITCH_DEG);
 
-	// ƒŠƒZƒbƒgŠJn
+	// ãƒªã‚»ãƒƒãƒˆé–‹å§‹
 	resetFrame_ = 0;
 	isResetting_ = true;
 
@@ -393,7 +393,7 @@ void Camera::UpdateReset(void)
 {
 	resetFrame_++;
 
-	// i‚İ‹ï‡@0.0`1.0
+	// é€²ã¿å…·åˆã€€0.0ï½1.0
 	float progress = 
 		static_cast<float>(resetFrame_) / static_cast<float>(RESET_FRAME);
 	
@@ -402,14 +402,14 @@ void Camera::UpdateReset(void)
 		progress = 1.0f;
 	}
 
-	// ƒC[ƒWƒ“ƒO‚ğ‚©‚¯‚é
+	// ã‚¤ãƒ¼ã‚¸ãƒ³ã‚°ã‚’ã‹ã‘ã‚‹
 	const float eased = Math::EaseOutCubic(progress);
 
-	// Šp“x‚ğ•âŠÔi¶‰E‚ÍÅ’ZŒo˜H‚Å‰ñ‚éj
+	// è§’åº¦ã‚’è£œé–“ï¼ˆå·¦å³ã¯æœ€çŸ­çµŒè·¯ã§å›ã‚‹ï¼‰
 	angle_.y = Math::LerpAngle(resetFromYaw_, resetToYaw_, eased);
 	angle_.x = Math::Lerp(resetFromPitch_, resetToPitch_, eased);
 
-	// ÅŒã‚Ü‚Åi‚ñ‚¾‚çƒŠƒZƒbƒgI—¹
+	// æœ€å¾Œã¾ã§é€²ã‚“ã ã‚‰ãƒªã‚»ãƒƒãƒˆçµ‚äº†
 	if (resetFrame_ >= RESET_FRAME)
 	{
 		isResetting_ = false;

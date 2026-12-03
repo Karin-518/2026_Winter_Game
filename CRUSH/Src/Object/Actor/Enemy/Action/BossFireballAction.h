@@ -1,20 +1,20 @@
-#pragma once
+ï»¿#pragma once
 #include "BossAttackAction.h"
 
 class BossFireballAction : public BossAttackAction
 {
 public:
 
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	BossFireballAction(void);
 
-	// ƒfƒXƒgƒ‰ƒNƒ^
+	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	~BossFireballAction(void) override;
 
-	// UŒ‚–{‘Ì‚É“ü‚Á‚½‚Æ‚«
+	// æ”»æ’ƒæœ¬ä½“ã«å…¥ã£ãŸã¨ã
 	void OnActiveStart(Boss& owner) override;
 
-	// UŒ‚–{‘Ì‚ÌŠÔ
+	// æ”»æ’ƒæœ¬ä½“ã®é–“
 	bool UpdateActive(Boss& owner) override;
 
 	SOUND_ID GetSignSoundID(void) const override;

@@ -1,50 +1,50 @@
-#pragma once
+ï»¿#pragma once
 #include <vector>
 #include "AttackHitVolume.h"
 #include "HitReaction.h"
 
-// ƒAƒjƒ[ƒVƒ‡ƒ“‚ğw’è‚µ‚È‚¢‚Æ‚«‚Ì’l
+// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’æŒ‡å®šã—ãªã„ã¨ãã®å€¤
 constexpr int NO_ANIM = -1;
 
-// UŒ‚‚²‚Æ‚Ìƒf[ƒ^
+// æ”»æ’ƒã”ã¨ã®ãƒ‡ãƒ¼ã‚¿
 struct AttackParam
 {
-	// ƒ_ƒ[ƒW—Ê
+	// ãƒ€ãƒ¡ãƒ¼ã‚¸é‡
 	int damage = 0;
 
-	// UŒ‚–{‘Ì‚ÌƒAƒjƒ[ƒVƒ‡ƒ“
+	// æ”»æ’ƒæœ¬ä½“ã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³
 	int animType = 0;
 
-	// —­‚ßƒAƒjƒ[ƒVƒ‡ƒ“
+	// æºœã‚ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³
 	int windupAnimType = NO_ANIM;
 
-	// Œ„ƒAƒjƒ[ƒVƒ‡ƒ“
+	// éš™ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³
 	int recoveryAnimType = NO_ANIM;
 
-	// true‚È‚çAƒAƒjƒ‚Ì‹æŠÔ‚ğŒ©‚¸‚ÉSetActive‚Å”»’è‚ğo‚·
+	// trueãªã‚‰ã€ã‚¢ãƒ‹ãƒ¡ã®åŒºé–“ã‚’è¦‹ãšã«SetActiveã§åˆ¤å®šã‚’å‡ºã™
 	bool isManualActive = false;
 
-	// —­‚ß‚Ì’·‚³
+	// æºœã‚ã®é•·ã•
 	int windupFrame = 0;
 
-	// —­‚ß‚Ì’†‚ÌƒAƒjƒ‚Ì‘¬‚³
+	// æºœã‚ã®ä¸­ã®ã‚¢ãƒ‹ãƒ¡ã®é€Ÿã•
 	float windupAnimRate = 1.0f;
 
-	// UŒ‚Œã‚ÌŒ„
+	// æ”»æ’ƒå¾Œã®éš™
 	int recoveryFrame = 0;
 
-	// CAPSULE‚Ì‚Ì”»’èƒŠƒXƒg
+	// CAPSULEã®æ™‚ã®åˆ¤å®šãƒªã‚¹ãƒˆ
 	std::vector<AttackHitVolume> hitVolumes;
 
-	// “–‚½‚Á‚½‚Ì”½‰
+	// å½“ãŸã£ãŸæ™‚ã®åå¿œ
 	HIT_REACTION reaction = HIT_REACTION::FLINCH;
 
-	// ‚«”ò‚Î‚·‘¬‚³
+	// å¹ãé£›ã°ã™é€Ÿã•
 	float knockbackSpeed = 0.0f;
 
-	// ‰¡‚É”ò‚Î‚·Š„‡
+	// æ¨ªã«é£›ã°ã™å‰²åˆ
 	float knockbackSideRate = 0.0f;
 
-	// ‰¡‚É”ò‚Î‚·Œü‚«
+	// æ¨ªã«é£›ã°ã™å‘ã
 	KNOCKBACK_SIDE knockbackSide = KNOCKBACK_SIDE::AUTO;
 };

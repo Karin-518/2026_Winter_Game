@@ -1,4 +1,4 @@
-#include "../../../../Effect/EffectManager.h"
+ï»¿#include "../../../../Effect/EffectManager.h"
 #include "../../../Common/AnimationController/AnimationController.h"
 #include "../Boss.h"
 
@@ -6,16 +6,16 @@
 
 namespace
 {
-	// 1ƒtƒŒ[ƒ€‚Åi‚Þ‹——£
+	// 1ãƒ•ãƒ¬ãƒ¼ãƒ ã§é€²ã‚€è·é›¢
 	constexpr float CHARGE_SPEED = 20.0f;
 
-	// ƒvƒŒƒCƒ„[‚ÌˆÊ’u‚©‚ç‘–‚è”²‚¯‚é‹——£
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ä½ç½®ã‹ã‚‰èµ°ã‚ŠæŠœã‘ã‚‹è·é›¢
 	constexpr float OVERSHOOT_DISTANCE = 500.0f;
 
-	// •Ç‚Éˆø‚Á‚©‚©‚Á‚½‚Æ‚«‚ÌŽžŠÔØ‚ê
+	// å£ã«å¼•ã£ã‹ã‹ã£ãŸã¨ãã®æ™‚é–“åˆ‡ã‚Œ
 	constexpr int CHARGE_MAX_FRAME = 120;
 
-	// ‘–‚èƒAƒjƒ‚ÉØ‚è‘Ö‚¦‚é‚Æ‚«‚ÌƒuƒŒƒ“ƒh
+	// èµ°ã‚Šã‚¢ãƒ‹ãƒ¡ã«åˆ‡ã‚Šæ›¿ãˆã‚‹ã¨ãã®ãƒ–ãƒ¬ãƒ³ãƒ‰
 	constexpr float CHARGE_BLEND_FRAME = 5.0f;
 }
 
@@ -38,19 +38,19 @@ void BossRushAction::OnWindupStart(Boss& owner)
 
 void BossRushAction::UpdateWindup(Boss& owner)
 {
-	// —­‚ß‚ÌŠÔ‚ÍƒvƒŒƒCƒ„[‚ðŒü‚«‘±‚¯‚é
+	// æºœã‚ã®é–“ã¯ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’å‘ãç¶šã‘ã‚‹
 	owner.FacePlayer();
 }
 
 void BossRushAction::OnActiveStart(Boss& owner)
 {
-	// ‚±‚±‚Å•ûŒü‚Æ‹——£‚ðŒˆ‚ß‚ÄAˆÈ~‚Í’Ç‚¢‚©‚¯‚È‚¢
+	// ã“ã“ã§æ–¹å‘ã¨è·é›¢ã‚’æ±ºã‚ã¦ã€ä»¥é™ã¯è¿½ã„ã‹ã‘ãªã„
 	owner.FacePlayer();
 	chargeDistance_ = owner.CalcDistanceToPlayer() + OVERSHOOT_DISTANCE;
 	movedDistance_ = 0.0f;
 	chargeFrame_ = 0;
 
-	// ‘–‚èƒAƒjƒ‚ðÄ¶
+	// èµ°ã‚Šã‚¢ãƒ‹ãƒ¡ã‚’å†ç”Ÿ
 	AnimationController::PlayParam playParam;
 	playParam.isLoop = true;
 	playParam.isForce = true;
@@ -62,14 +62,14 @@ bool BossRushAction::UpdateActive(Boss& owner)
 {
 	chargeFrame_++;
 
-	// moveDir_‚Ì•ûŒü‚Öi‚Þ
+	// moveDir_ã®æ–¹å‘ã¸é€²ã‚€
 	owner.MoveByDir(CHARGE_SPEED);
 	movedDistance_ += CHARGE_SPEED;
 
-	// ‘–‚èØ‚Á‚½‚çI‚í‚è
+	// èµ°ã‚Šåˆ‡ã£ãŸã‚‰çµ‚ã‚ã‚Š
 	if (movedDistance_ >= chargeDistance_) return true;
 
-	// •Ç‚Éˆø‚Á‚©‚©‚Á‚½‚Æ‚«‚ÌŽžŠÔØ‚ê
+	// å£ã«å¼•ã£ã‹ã‹ã£ãŸã¨ãã®æ™‚é–“åˆ‡ã‚Œ
 	if (chargeFrame_ >= CHARGE_MAX_FRAME) return true;
 
 	return false;

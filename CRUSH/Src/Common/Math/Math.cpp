@@ -1,4 +1,4 @@
-#include <sstream>
+﻿#include <sstream>
 #include <cmath>
 #include <algorithm>
 

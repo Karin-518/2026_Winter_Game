@@ -1,4 +1,4 @@
-#include "Health.h"
+ï»¿#include "Health.h"
 
 Health::Health(void)
 	:
@@ -9,13 +9,13 @@ Health::Health(void)
 
 void Health::Init(int maxHp)
 {
-	// HP‚Í–ƒ^ƒ“‚©‚çn‚ß‚ÄA©“®‚Å‚Í‘Œ¸‚µ‚È‚¢
+	// HPã¯æº€ã‚¿ãƒ³ã‹ã‚‰å§‹ã‚ã¦ã€è‡ªå‹•ã§ã¯å¢—æ¸›ã—ãªã„
 	GaugeParam param;
 	param.initValue = static_cast<float>(maxHp);
 	param.max = static_cast<float>(maxHp);
 	hpGauge_.Init(param);
 
-	// ƒQ[ƒW‚ª‹ó‚É‚È‚Á‚½‚çA€–S‚ğ’Ê’m‚·‚é
+	// ã‚²ãƒ¼ã‚¸ãŒç©ºã«ãªã£ãŸã‚‰ã€æ­»äº¡ã‚’é€šçŸ¥ã™ã‚‹
 	hpGauge_.SetOnEmpty([this]() { Notify(onDead_); });
 
 	invincibleFrame_ = 0;
@@ -31,10 +31,10 @@ void Health::Update(void)
 
 bool Health::Damage(int damage)
 {
-	// “|‚ê‚Ä‚¢‚éE–³“G‚È‚çƒ_ƒ[ƒW‚ğó‚¯‚È‚¢
+	// å€’ã‚Œã¦ã„ã‚‹ãƒ»ç„¡æ•µãªã‚‰ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚’å—ã‘ãªã„
 	if (IsDead() || IsInvincible()) return false;
 
-	// HP‚ğŒ¸‚ç‚·
+	// HPã‚’æ¸›ã‚‰ã™
 	hpGauge_.Sub(static_cast<float>(damage));
 
 	return true;
@@ -42,7 +42,7 @@ bool Health::Damage(int damage)
 
 void Health::SetInvincible(int frame)
 {
-	// ¡c‚Á‚Ä‚¢‚é–³“GŠÔ‚Ì‚Ù‚¤‚ª’·‚¯‚ê‚Îã‘‚«‚µ‚È‚¢
+	// ä»Šæ®‹ã£ã¦ã„ã‚‹ç„¡æ•µæ™‚é–“ã®ã»ã†ãŒé•·ã‘ã‚Œã°ä¸Šæ›¸ãã—ãªã„
 	if (frame <= invincibleFrame_) return;
 
 	invincibleFrame_ = frame;

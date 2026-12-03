@@ -1,26 +1,26 @@
-#include "../../../Common/AnimationController/AnimationController.h"
+﻿#include "../../../Common/AnimationController/AnimationController.h"
 #include "../Boss.h"
 
 #include "BossIdleState.h"
 
 namespace
 {
-    // �ҋ@����
+    // 待機時間
     constexpr int WAIT_FRAME = 20;
 }
 
 void BossIdleState::Enter(Boss& owner)
 {
-    // �t���[���̏�����
+    // フレームの初期化
     frame_ = 0;
 
-    // �ҋ@�A�j���[�V�������Đ�
+    // 待機アニメーションを再生
     owner.GetAnimationController()->Play(static_cast<int>(Boss::ANIM_TYPE::IDLE));
 }
 
 BOSS_STATE BossIdleState::Update(Boss& owner)
 {
-    // �v���C���[���|��Ă���Ԃ́A�҂����Ԃ𐔂��n�߂Ȃ�
+    // プレイヤーが倒れている間は、待ち時間を数え始めない
     if (owner.IsPlayerKnockedDown())
     {
         frame_ = 0;
@@ -29,21 +29,21 @@ BOSS_STATE BossIdleState::Update(Boss& owner)
 
     frame_++;
 
-    // �ҋ@���ԂɒB���Ă��Ȃ���΁A�҂�������
+    // 待機時間に達していなければ、待ち続ける
     if (frame_ < WAIT_FRAME) return BOSS_STATE::NONE;
 
     if (!owner.SelectAttack())
     {
-        // �͂��U�����Ȃ���΁A������x�҂�
+        // 届く攻撃がなければ、もう一度待つ
         frame_ = 0;
 
-        // �����Ȃ���΁A�؂�ւ��Ȃ�
+        // 何もなければ、切り替えない
         return BOSS_STATE::NONE;
     }
 
-    // �v���C���[�����ʂɂ��Ȃ���ΐU�����
+    // プレイヤーが正面にいなければ振り向く
     if (owner.ShouldTurnToPlayer()) return BOSS_STATE::TURN;
 
-    // �v���C���[�����ʂɂ���Ȃ�A�U��
+    // プレイヤーが正面にいるなら、攻撃
     return BOSS_STATE::ATTACK;
 }

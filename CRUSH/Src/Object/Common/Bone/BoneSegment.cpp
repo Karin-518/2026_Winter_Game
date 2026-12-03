@@ -1,4 +1,4 @@
-#include "BoneSegment.h"
+﻿#include "BoneSegment.h"
 
 BoneSegment::BoneSegment(void)
 	:

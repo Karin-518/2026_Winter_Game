@@ -1,13 +1,13 @@
-#include "Draw.h"
+ï»¿#include "Draw.h"
 #include "../Math/Math.h"
 
 namespace
 {
-    // æ’[‚Ì‹…‚Ì”¼Œa‚Æ•ªŠ„”
+    // å…ˆç«¯ã®çƒã®åŠå¾„ã¨åˆ†å‰²æ•°
     constexpr float TIP_RADIUS = 5.0f;
     constexpr int TIP_DIV_NUM = 5;
 
-    // ²‚ÌF
+    // è»¸ã®è‰²
     constexpr unsigned int COLOR_RIGHT = 0xff0000;
     constexpr unsigned int COLOR_UP = 0x00ff00;
     constexpr unsigned int COLOR_FORWARD = 0x0000ff;
@@ -26,7 +26,7 @@ namespace Draw
 
     void DrawAxis(const VECTOR& pos, const MATRIX& rot, float len)
     {
-        // ‰ñ“]‚¾‚¯‚ğŠ|‚¯‚Ä(•½sˆÚ“®‚Í–³‹‚µ‚Ä)A‰EEãE‘O‚ÌŒü‚«‚ğæ‚èo‚·
+        // å›è»¢ã ã‘ã‚’æ›ã‘ã¦(å¹³è¡Œç§»å‹•ã¯ç„¡è¦–ã—ã¦)ã€å³ãƒ»ä¸Šãƒ»å‰ã®å‘ãã‚’å–ã‚Šå‡ºã™
         DrawLineDir(pos, VTransformSR(Math::DIR_R, rot), COLOR_RIGHT, len);
         DrawLineDir(pos, VTransformSR(Math::DIR_U, rot), COLOR_UP, len);
         DrawLineDir(pos, VTransformSR(Math::DIR_F, rot), COLOR_FORWARD, len);

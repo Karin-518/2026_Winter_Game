@@ -1,4 +1,4 @@
-#include <algorithm>
+﻿#include <algorithm>
 #include "../Math/Math.h"
 
 #include "Collision.h"

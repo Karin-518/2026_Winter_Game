@@ -1,48 +1,48 @@
-#include <DxLib.h>
+ï»¿#include <DxLib.h>
 
 #include "BossAttackSelector.h"
 
 namespace
 {
-	// ‘I‚Î‚ê‚½‚Æ‚«‚ÉA¡‚Ìd‚İ‚É‚©‚¯‚éŠ„‡
+	// é¸ã°ã‚ŒãŸã¨ãã«ã€ä»Šã®é‡ã¿ã«ã‹ã‘ã‚‹å‰²åˆ
 	constexpr float LOWER_WEIGHT_RATE = 0.5f;
 
-	// d‚İ‚Ì‰ºŒÀ
+	// é‡ã¿ã®ä¸‹é™
 	constexpr float MIN_WEIGHT = 0.0f;
 
-	// 1•b‚ ‚½‚è‚É–ß‚·d‚İ
+	// 1ç§’ã‚ãŸã‚Šã«æˆ»ã™é‡ã¿
 	constexpr float RECOVER_WEIGHT_PER_SEC = 1.0f;
 
-	// ƒtƒŒ[ƒ€ƒŒ[ƒg
+	// ãƒ•ãƒ¬ãƒ¼ãƒ ãƒ¬ãƒ¼ãƒˆ
 	constexpr float FPS = 60.0f;
 
-	// ƒfƒoƒbƒO•\¦‚Ì¶ã
+	// ãƒ‡ãƒãƒƒã‚°è¡¨ç¤ºã®å·¦ä¸Š
 	constexpr int DEBUG_POS_X = 0;
 	constexpr int DEBUG_POS_Y = 160;
 
-	// ƒfƒoƒbƒO•\¦‚Ì1s‚Ì‚‚³
+	// ãƒ‡ãƒãƒƒã‚°è¡¨ç¤ºã®1è¡Œã®é«˜ã•
 	constexpr int DEBUG_LINE_HEIGHT = 20;
 
-	// ƒfƒoƒbƒO•\¦‚ÌF
+	// ãƒ‡ãƒãƒƒã‚°è¡¨ç¤ºã®è‰²
 	constexpr unsigned int DEBUG_COLOR = 0xffffff;
 
-	// ÅŒã‚É‘I‚Î‚ê‚½UŒ‚‚ÌF
+	// æœ€å¾Œã«é¸ã°ã‚ŒãŸæ”»æ’ƒã®è‰²
 	constexpr unsigned int DEBUG_SELECTED_COLOR = 0xffff00;
 
-	// UŒ‚‚Ìí—Ş‚ğA•\¦—p‚Ì–¼‘O‚É‚·‚é
+	// æ”»æ’ƒã®ç¨®é¡ã‚’ã€è¡¨ç¤ºç”¨ã®åå‰ã«ã™ã‚‹
 	const char* ToAttackName(BOSS_ATTACK_ID attackId)
 	{
 		switch (attackId)
 		{
-		case BOSS_ATTACK_ID::BITE:		return "Šš‚İ‚Â‚«";
-		case BOSS_ATTACK_ID::RUSH:		return "“Ëi";
-		case BOSS_ATTACK_ID::TAIL_RIGHT: return "‰EK”ö‘Å‚¿•t‚¯";
-		case BOSS_ATTACK_ID::TAIL_LEFT: return "¶K”ö‘Å‚¿•t‚¯";
-		case BOSS_ATTACK_ID::FIRE_BALL: return "’P”­ƒuƒŒƒX";
-		case BOSS_ATTACK_ID::FLY_FIRE: return "‹ó’†ƒuƒŒƒX";
-		case BOSS_ATTACK_ID::LEAP_BITE: return "”ò‚Ñ‚Â‚«Šš‚İ‚Â‚«";
-		case BOSS_ATTACK_ID::NONE:		return "‚È‚µ";
-		default:						return "•s–¾";
+		case BOSS_ATTACK_ID::BITE:		return "å™›ã¿ã¤ã";
+		case BOSS_ATTACK_ID::RUSH:		return "çªé€²";
+		case BOSS_ATTACK_ID::TAIL_RIGHT: return "å³å°»å°¾æ‰“ã¡ä»˜ã‘";
+		case BOSS_ATTACK_ID::TAIL_LEFT: return "å·¦å°»å°¾æ‰“ã¡ä»˜ã‘";
+		case BOSS_ATTACK_ID::FIRE_BALL: return "å˜ç™ºãƒ–ãƒ¬ã‚¹";
+		case BOSS_ATTACK_ID::FLY_FIRE: return "ç©ºä¸­ãƒ–ãƒ¬ã‚¹";
+		case BOSS_ATTACK_ID::LEAP_BITE: return "é£›ã³ã¤ãå™›ã¿ã¤ã";
+		case BOSS_ATTACK_ID::NONE:		return "ãªã—";
+		default:						return "ä¸æ˜";
 		}
 	}
 }
@@ -63,10 +63,10 @@ void BossAttackSelector::Update(void)
 {
 	for (auto& candidate : candidates_)
 	{
-		// 1ƒtƒŒ[ƒ€•ª‚Ì‰ñ•œ—Ê‚ğ‘«‚·
+		// 1ãƒ•ãƒ¬ãƒ¼ãƒ åˆ†ã®å›å¾©é‡ã‚’è¶³ã™
 		candidate.currentWeight += RECOVER_WEIGHT_PER_SEC / FPS;
 
-		// Šî–{‚Ìd‚İ‚ğ’´‚¦‚½‚çAŠî–{‚Ìd‚İ‚É‚»‚ë‚¦‚é
+		// åŸºæœ¬ã®é‡ã¿ã‚’è¶…ãˆãŸã‚‰ã€åŸºæœ¬ã®é‡ã¿ã«ãã‚ãˆã‚‹
 		if (candidate.currentWeight > candidate.defaultWeight)
 		{
 			candidate.currentWeight = candidate.defaultWeight;
@@ -78,15 +78,15 @@ void BossAttackSelector::DrawDebug(void) const
 {
 	int lineY = DEBUG_POS_Y;
 
-	// ÅŒã‚É‘I‚Î‚ê‚½UŒ‚
+	// æœ€å¾Œã«é¸ã°ã‚ŒãŸæ”»æ’ƒ
 	DrawFormatString(DEBUG_POS_X, lineY, DEBUG_SELECTED_COLOR,
-		"ƒ{ƒX‚ÌUŒ‚‘I‘ğF%s", ToAttackName(currentAttackId_));
+		"ãƒœã‚¹ã®æ”»æ’ƒé¸æŠï¼š%s", ToAttackName(currentAttackId_));
 	lineY += DEBUG_LINE_HEIGHT;
 
-	// Œó•â‚²‚Æ‚Ì¡‚Ìd‚İ‚ÆA“Í‚­‹——£
+	// å€™è£œã”ã¨ã®ä»Šã®é‡ã¿ã¨ã€å±Šãè·é›¢
 	for (const auto& candidate : candidates_)
 	{
-		// ÅŒã‚É‘I‚Î‚ê‚½UŒ‚‚¾‚¯F‚ğ•Ï‚¦‚é
+		// æœ€å¾Œã«é¸ã°ã‚ŒãŸæ”»æ’ƒã ã‘è‰²ã‚’å¤‰ãˆã‚‹
 		unsigned int lineColor = DEBUG_COLOR;
 		if (candidate.attackId == currentAttackId_)
 		{
@@ -94,7 +94,7 @@ void BossAttackSelector::DrawDebug(void) const
 		}
 
 		DrawFormatString(DEBUG_POS_X, lineY, lineColor,
-			"  %s  d‚İ %5.1f / %5.1f  ‹——£ %.0f`%.0f",
+			"  %s  é‡ã¿ %5.1f / %5.1f  è·é›¢ %.0fï½%.0f",
 			ToAttackName(candidate.attackId),
 			candidate.currentWeight,
 			candidate.defaultWeight,
@@ -107,14 +107,14 @@ void BossAttackSelector::DrawDebug(void) const
 
 void BossAttackSelector::AddCandidate(BOSS_ATTACK_ID attackId, float minDistance, float maxDistance, float weight)
 {
-	// Œó•â‚Ì“o˜^
+	// å€™è£œã®ç™»éŒ²
 	AttackCandidate candidate;
 	candidate.attackId = attackId;
 	candidate.minDistance = minDistance;
 	candidate.maxDistance = maxDistance;
 	candidate.defaultWeight = weight;
 
-	// “o˜^‚Í‘I‚Î‚ê‚Ä‚¢‚È‚¢‚Ì‚ÅA¡‚Ìd‚İ‚ÍŠî–{‚Ìd‚İ‚Æ“¯‚¶
+	// ç™»éŒ²æ™‚ã¯é¸ã°ã‚Œã¦ã„ãªã„ã®ã§ã€ä»Šã®é‡ã¿ã¯åŸºæœ¬ã®é‡ã¿ã¨åŒã˜
 	candidate.currentWeight = weight;
 
 	candidates_.push_back(candidate);
@@ -122,19 +122,19 @@ void BossAttackSelector::AddCandidate(BOSS_ATTACK_ID attackId, float minDistance
 
 BOSS_ATTACK_ID BossAttackSelector::Select(float distance)
 {
-	// UŒ‚‚ª“Í‚­Œó•â‚ğW‚ß‚é
+	// æ”»æ’ƒãŒå±Šãå€™è£œã‚’é›†ã‚ã‚‹
 	std::vector<AttackCandidate> reachableCandidates = CollectReachableCandidates(distance);
 
-	// UŒ‚‚ğ‘I‚Ô
+	// æ”»æ’ƒã‚’é¸ã¶
 	BOSS_ATTACK_ID pickedAttackId = PickByWeight(reachableCandidates);
 
-	// ‘I‚ñ‚¾Œ‹‰Ê‚ğŠo‚¦‚Ä‚¨‚­
+	// é¸ã‚“ã çµæœã‚’è¦šãˆã¦ãŠã
 	currentAttackId_ = pickedAttackId;
 
-	// ‘I‚×‚È‚©‚Á‚½‚È‚çA‚»‚Ì‚Ü‚Ü•Ô‚·
+	// é¸ã¹ãªã‹ã£ãŸãªã‚‰ã€ãã®ã¾ã¾è¿”ã™
 	if (pickedAttackId == BOSS_ATTACK_ID::NONE) return BOSS_ATTACK_ID::NONE;
 
-	// ‘I‚ñ‚¾UŒ‚‚Ìd‚İ‚ğ‰º‚°‚é
+	// é¸ã‚“ã æ”»æ’ƒã®é‡ã¿ã‚’ä¸‹ã’ã‚‹
 	LowerWeight(pickedAttackId);
 
 	return currentAttackId_;
@@ -142,16 +142,16 @@ BOSS_ATTACK_ID BossAttackSelector::Select(float distance)
 
 std::vector<BossAttackSelector::AttackCandidate> BossAttackSelector::CollectReachableCandidates(float distance) const
 {
-	// “Í‚­Œó•â‚ÌŒ‹‰Ê‚ğ“ü‚ê‚é
+	// å±Šãå€™è£œã®çµæœã‚’å…¥ã‚Œã‚‹
 	std::vector<AttackCandidate> reachableCandidates;
 
 	for (const auto& candidate : candidates_)
 	{
-		// ‹——£‚ª”ÍˆÍŠO‚È‚ç“Í‚©‚È‚¢‚Ì‚Å”ò‚Î‚·
+		// è·é›¢ãŒç¯„å›²å¤–ãªã‚‰å±Šã‹ãªã„ã®ã§é£›ã°ã™
 		if (candidate.minDistance > distance) continue;
 		if (candidate.maxDistance < distance) continue;
 
-		// Å¬’lˆÈãA‚©‚ÂÅ‘å’lˆÈ‰º‚È‚çŒ‹‰Ê‚É’Ç‰Á
+		// æœ€å°å€¤ä»¥ä¸Šã€ã‹ã¤æœ€å¤§å€¤ä»¥ä¸‹ãªã‚‰çµæœã«è¿½åŠ 
 		reachableCandidates.push_back(candidate);
 	}
 
@@ -160,31 +160,31 @@ std::vector<BossAttackSelector::AttackCandidate> BossAttackSelector::CollectReac
 
 BOSS_ATTACK_ID BossAttackSelector::PickByWeight(const std::vector<AttackCandidate>& candidates)
 {
-	// “Í‚­Œó•â‚ª‹ó‚È‚çNONE‚ğ•Ô‚·
+	// å±Šãå€™è£œãŒç©ºãªã‚‰NONEã‚’è¿”ã™
 	if (candidates.empty()) return BOSS_ATTACK_ID::NONE;
 
-	// Œó•â‚Ì¡‚Ìd‚İ‚ğ‚·‚×‚Ä‘«‚·
+	// å€™è£œã®ä»Šã®é‡ã¿ã‚’ã™ã¹ã¦è¶³ã™
 	float totalWeight = 0.0f;
 	for (const auto& candidate : candidates)
 	{
 		totalWeight += candidate.currentWeight;
 	}
 
-	// 0`d‚İ‚Ì‡Œv‚Ì”ÍˆÍ‚ÅA—”‚ğ1‚Âˆø‚­
+	// 0ï½é‡ã¿ã®åˆè¨ˆã®ç¯„å›²ã§ã€ä¹±æ•°ã‚’1ã¤å¼•ã
 	std::uniform_real_distribution<float> weightRange(0.0f, totalWeight);
 	float pickedValue = weightRange(randomEngine_);
 
-	// Œó•â‚Ìd‚İ‚ğ‘«‚µ‚½’l
+	// å€™è£œã®é‡ã¿ã‚’è¶³ã—ãŸå€¤
 	float accumulatedWeight = 0.0f;
 	for (const auto& candidate : candidates)
 	{
 		accumulatedWeight += candidate.currentWeight;
 
-		// ‘«‚µ‚Ä‚«‚½d‚İ‚ªAˆø‚¢‚½’l‚ğ’´‚¦‚½‚çA‚»‚ÌŒó•â‚ÌUŒ‚í—Ş‚ğ•Ô‚·
+		// è¶³ã—ã¦ããŸé‡ã¿ãŒã€å¼•ã„ãŸå€¤ã‚’è¶…ãˆãŸã‚‰ã€ãã®å€™è£œã®æ”»æ’ƒç¨®é¡ã‚’è¿”ã™
 		if (accumulatedWeight > pickedValue) return candidate.attackId;
 	}
 
-	// Œë·‚Å‚Ç‚ê‚à’´‚¦‚È‚©‚Á‚½‚Æ‚«‚ÍAÅŒã‚ÌŒó•â‚ğ•Ô‚·
+	// èª¤å·®ã§ã©ã‚Œã‚‚è¶…ãˆãªã‹ã£ãŸã¨ãã¯ã€æœ€å¾Œã®å€™è£œã‚’è¿”ã™
 	return candidates.back().attackId;
 }
 
@@ -192,13 +192,13 @@ void BossAttackSelector::LowerWeight(BOSS_ATTACK_ID attackId)
 {
 	for (auto& candidate : candidates_)
 	{
-		// ˆá‚¤Œó•â‚Í”ò‚Î‚·
+		// é•ã†å€™è£œã¯é£›ã°ã™
 		if (candidate.attackId != attackId) continue;
 
-		// Œó•â‚Æ“¯‚¶UŒ‚í—Ş‚È‚çA¡‚Ìd‚İ‚ğ‰º‚°‚é
+		// å€™è£œã¨åŒã˜æ”»æ’ƒç¨®é¡ãªã‚‰ã€ä»Šã®é‡ã¿ã‚’ä¸‹ã’ã‚‹
 		candidate.currentWeight *= LOWER_WEIGHT_RATE;
 
-		// ‰ºŒÀ‚æ‚è¬‚³‚­‚È‚Á‚Ä‚¢‚½‚çA‰ºŒÀ‚É‚»‚ë‚¦‚é
+		// ä¸‹é™ã‚ˆã‚Šå°ã•ããªã£ã¦ã„ãŸã‚‰ã€ä¸‹é™ã«ãã‚ãˆã‚‹
 		if (candidate.currentWeight < MIN_WEIGHT)
 		{
 			candidate.currentWeight = MIN_WEIGHT;

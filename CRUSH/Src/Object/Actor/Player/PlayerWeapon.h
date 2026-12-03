@@ -1,51 +1,51 @@
-#pragma once
+ï»¿#pragma once
 #include <DxLib.h>
 
 class PlayerWeapon
 {
 public:
 
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	PlayerWeapon(void);
 
-	// ƒfƒXƒgƒ‰ƒNƒ^
+	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	~PlayerWeapon(void);
 
-	// ‰Šú‰»
+	// åˆæœŸåŒ–
 	void Init(int ownerModelId, const TCHAR* handFrameName);
 
-	// XV
+	// æ›´æ–°
 	void Update(void);
 
-	// •`‰æ
+	// æç”»
 	void Draw(void) const;
 
-	// n‚ÌªŒ³iƒ[ƒ‹ƒhÀ•Wj
+	// åˆƒã®æ ¹å…ƒï¼ˆãƒ¯ãƒ¼ãƒ«ãƒ‰åº§æ¨™ï¼‰
 	const VECTOR& GetBladeRootPos(void) const { return bladeRootPos_; }
 
-	// n‚Ìæ’[iƒ[ƒ‹ƒhÀ•Wj
+	// åˆƒã®å…ˆç«¯ï¼ˆãƒ¯ãƒ¼ãƒ«ãƒ‰åº§æ¨™ï¼‰
 	const VECTOR& GetBladeTipPos(void) const { return bladeTipPos_; }
 
-	// n‚ÌƒfƒoƒbƒO•`‰æ
+	// åˆƒã®ãƒ‡ãƒãƒƒã‚°æç”»
 	void DrawDebug(void) const;
 
 private:
 
-	// •Ší‚Ìƒ‚ƒfƒ‹
+	// æ­¦å™¨ã®ãƒ¢ãƒ‡ãƒ«
 	int modelId_;
 
-	// ‚¿å‚Ìƒ‚ƒfƒ‹
+	// æŒã¡ä¸»ã®ãƒ¢ãƒ‡ãƒ«
 	int ownerModelId_;
 
-	// è‚ÌƒtƒŒ[ƒ€”Ô†
+	// æ‰‹ã®ãƒ•ãƒ¬ãƒ¼ãƒ ç•ªå·
 	int handFrameIndex_;
 
-	// n‚ÌªŒ³iƒ[ƒ‹ƒhÀ•Wj
+	// åˆƒã®æ ¹å…ƒï¼ˆãƒ¯ãƒ¼ãƒ«ãƒ‰åº§æ¨™ï¼‰
 	VECTOR bladeRootPos_;
 
-	// n‚Ìæ’[iƒ[ƒ‹ƒhÀ•Wj
+	// åˆƒã®å…ˆç«¯ï¼ˆãƒ¯ãƒ¼ãƒ«ãƒ‰åº§æ¨™ï¼‰
 	VECTOR bladeTipPos_;
 
-	// è‚©‚çŒ©‚½A•Ší‚Ì‘å‚«‚³E‰ñ“]EˆÊ’u‚Ì‚¸‚ê
+	// æ‰‹ã‹ã‚‰è¦‹ãŸã€æ­¦å™¨ã®å¤§ãã•ãƒ»å›è»¢ãƒ»ä½ç½®ã®ãšã‚Œ
 	MATRIX CalcOffsetMatrix(void) const;
 };

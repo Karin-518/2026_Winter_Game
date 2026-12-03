@@ -1,16 +1,16 @@
-#include "../Player.h"
+ï»¿#include "../Player.h"
 
 #include "PlayerDodgeState.h"
 
 namespace
 {
-    // ‰ñ”ð‘S‘Ì‚ÌƒtƒŒ[ƒ€
+    // å›žé¿å…¨ä½“ã®ãƒ•ãƒ¬ãƒ¼ãƒ 
     constexpr int DODGE_FRAME = 40;
 
-    // –³“G‚ÌƒtƒŒ[ƒ€
+    // ç„¡æ•µã®ãƒ•ãƒ¬ãƒ¼ãƒ 
     constexpr int INVINCIBLE_FRAME = 20;
 
-    // ‰ñ”ð‚Ì‘¬‚³
+    // å›žé¿ã®é€Ÿã•
     constexpr float DODGE_SPEED = 8.0f;
 }
 
@@ -23,10 +23,10 @@ void PlayerDodgeState::Enter(Player& owner)
 
 PLAYER_STATE PlayerDodgeState::Update(Player& owner)
 {
-    // Œo‰ßƒtƒŒ[ƒ€‚ði‚ß‚é
+    // çµŒéŽãƒ•ãƒ¬ãƒ¼ãƒ ã‚’é€²ã‚ã‚‹
     frame_++;
 
-    // ƒtƒŒ[ƒ€‚ªŒo‰ß‚µ‚½‚ç‘Ò‹@‚Ö
+    // ãƒ•ãƒ¬ãƒ¼ãƒ ãŒçµŒéŽã—ãŸã‚‰å¾…æ©Ÿã¸
     if (frame_ >= DODGE_FRAME)
     {
         return PLAYER_STATE::IDLE;

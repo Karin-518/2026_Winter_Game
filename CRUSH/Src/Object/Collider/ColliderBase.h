@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include <DxLib.h>
 class Transform;
@@ -7,7 +7,7 @@ class ColliderBase
 {
 public:
 
-	// Œ`ó
+	// å½¢çŠ¶
 	enum class SHAPE
 	{
 		NONE,
@@ -16,7 +16,7 @@ public:
 		MODEL,
 	};
 
-	// Õ“Ëí•Ê
+	// è¡çªç¨®åˆ¥
 	enum class TAG
 	{
 		STAGE,
@@ -25,35 +25,35 @@ public:
 		CAMERA,
 	};
 
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	ColliderBase(SHAPE shape, TAG tag, const VECTOR* followPos);
 
-	// ƒfƒXƒgƒ‰ƒNƒ^
+	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	virtual ~ColliderBase(void);
 
-	// •`‰æ
+	// æç”»
 	virtual void Draw(void) const;
 
-	// Õ“Ëí•Ê
+	// è¡çªç¨®åˆ¥
 	TAG GetTag(void) const { return tag_; }
 
 protected:
 
-	// ƒfƒoƒbƒO•\¦‚ÌF
+	// ãƒ‡ãƒãƒƒã‚°è¡¨ç¤ºã®è‰²
 	static constexpr unsigned int DEBUG_COLOR = 0xff0000;
 
-	// ƒ[ƒJƒ‹À•W‚ğƒ[ƒ‹ƒhÀ•W‚É•ÏŠ·
+	// ãƒ­ãƒ¼ã‚«ãƒ«åº§æ¨™ã‚’ãƒ¯ãƒ¼ãƒ«ãƒ‰åº§æ¨™ã«å¤‰æ›
 	VECTOR GetRotPos(const VECTOR& localPos) const;
 
 private:
 	
-	// Œ`ó
+	// å½¢çŠ¶
 	SHAPE shape_;
 
-	// Õ“Ëí•Ê
+	// è¡çªç¨®åˆ¥
 	TAG tag_;
 
-	// ’Ç]æ
+	// è¿½å¾“å…ˆ
 	const VECTOR* followPos_;
 
 };

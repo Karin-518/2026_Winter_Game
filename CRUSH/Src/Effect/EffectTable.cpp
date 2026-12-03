@@ -1,4 +1,4 @@
-#include "EffectTable.h"
+﻿#include "EffectTable.h"
 
 namespace EffectTable
 {

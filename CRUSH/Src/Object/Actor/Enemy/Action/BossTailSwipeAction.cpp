@@ -1,4 +1,4 @@
-#include "../../../Common/AnimationController/AnimationController.h"
+ï»¿#include "../../../Common/AnimationController/AnimationController.h"
 #include "../Boss.h"
 
 #include "BossTailSwipeAction.h"
@@ -13,7 +13,7 @@ BossTailSwipeAction::~BossTailSwipeAction(void)
 
 bool BossTailSwipeAction::UpdateActive(Boss& owner)
 {
-	// ƒAƒjƒ‚ªÅŒã‚Ü‚ÅÄ¶‚³‚ê‚½‚çAUŒ‚–{‘Ì‚ðI‚¦‚é
+	// ã‚¢ãƒ‹ãƒ¡ãŒæœ€å¾Œã¾ã§å†ç”Ÿã•ã‚ŒãŸã‚‰ã€æ”»æ’ƒæœ¬ä½“ã‚’çµ‚ãˆã‚‹
 	return owner.GetAnimationController()->IsEnd();
 }
 

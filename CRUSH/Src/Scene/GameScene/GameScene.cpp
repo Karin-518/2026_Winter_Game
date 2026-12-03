@@ -1,4 +1,4 @@
-#include <DxLib.h>
+ï»¿#include <DxLib.h>
 #include "../../Application.h"
 #include "../../Audio/AudioManager.h"
 #include "../../Input/InputManager.h"
@@ -35,16 +35,16 @@ GameScene::~GameScene(void)
 
 void GameScene::Init(void)
 {
-	// ƒJƒƒ‰‚Ì‰Šú‰»
+	// ã‚«ãƒ¡ãƒ©ã®åˆæœŸåŒ–
 	camera_->Init();
 
-	// ƒXƒe[ƒW‰Šú‰»
+	// ã‚¹ãƒ†ãƒ¼ã‚¸åˆæœŸåŒ–
 	stage_->Init();
 
-	// ƒvƒŒƒCƒ„[‰Šú‰»
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼åˆæœŸåŒ–
 	player_->Init();
 
-	// ƒ{ƒX‰Šú‰»
+	// ãƒœã‚¹åˆæœŸåŒ–
 	boss_->Init();
 
 	skyDome_->Init();
@@ -52,29 +52,29 @@ void GameScene::Init(void)
 
 void GameScene::Load(void)
 {
-	// ƒTƒEƒ“ƒh“Ç‚Ý‚±‚Ý
+	// ã‚µã‚¦ãƒ³ãƒ‰èª­ã¿ã“ã¿
 	AudioManager::GetInstance()->LoadSceneSound(LoadScene::GAME);
 
-	// ¶¬ˆ—
-	camera_ = new Camera();				// ƒJƒƒ‰‚Ì¶¬
+	// ç”Ÿæˆå‡¦ç†
+	camera_ = new Camera();				// ã‚«ãƒ¡ãƒ©ã®ç”Ÿæˆ
 	hitStop_ = new HitStop();
-	stage_ = new Stage();				// ƒXƒe[ƒW‚Ì¶¬
-	player_ = new Player(camera_, hitStop_);		// ƒvƒŒƒCƒ„[‚Ì¶¬
-	boss_ = new Boss(player_, hitStop_);			// “G‚Ì¶¬
+	stage_ = new Stage();				// ã‚¹ãƒ†ãƒ¼ã‚¸ã®ç”Ÿæˆ
+	player_ = new Player(camera_, hitStop_);		// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ç”Ÿæˆ
+	boss_ = new Boss(player_, hitStop_);			// æ•µã®ç”Ÿæˆ
 	skyDome_ = new SkyDome();
 
-	// ƒJƒƒ‰ƒ‚[ƒh•ÏX
+	// ã‚«ãƒ¡ãƒ©ãƒ¢ãƒ¼ãƒ‰å¤‰æ›´
 	camera_->SetFollow(player_);
 	camera_->SetLookTarget(boss_);
 	camera_->ChangeMode(Camera::MODE::FOLLOW);
 
-	// ƒXƒe[ƒW‚Ì“Ç‚Ýž‚Ý
+	// ã‚¹ãƒ†ãƒ¼ã‚¸ã®èª­ã¿è¾¼ã¿
 	stage_->Load();
 
-	// ƒvƒŒƒCƒ„[‚Ì“Ç‚Ýž‚Ý
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®èª­ã¿è¾¼ã¿
 	player_->Load();
 
-	// ƒ{ƒX‚Ì“Ç‚Ýž‚Ý
+	// ãƒœã‚¹ã®èª­ã¿è¾¼ã¿
 	boss_->Load();
 
 	skyDome_->Load();
@@ -82,19 +82,19 @@ void GameScene::Load(void)
 
 void GameScene::LoadEnd(void)
 {
-	// ƒJƒƒ‰‚Ì‰Šú‰»
+	// ã‚«ãƒ¡ãƒ©ã®åˆæœŸåŒ–
 	camera_->Init();
 
-	// ƒXƒe[ƒW‰Šú‰»
+	// ã‚¹ãƒ†ãƒ¼ã‚¸åˆæœŸåŒ–
 	stage_->LoadEnd();
 
-	// ƒvƒŒƒCƒ„[‰Šú‰»
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼åˆæœŸåŒ–
 	player_->LoadEnd();
 
-	// ƒ{ƒX‰Šú‰»
+	// ãƒœã‚¹åˆæœŸåŒ–
 	boss_->LoadEnd();
 
-	// ƒ{ƒX‚ÌHPƒo[‚ÌÝ’è
+	// ãƒœã‚¹ã®HPãƒãƒ¼ã®è¨­å®š
 	GaugeBarParam bossHpBarParam;
 	bossHpBarParam.posX = 200;
 	bossHpBarParam.posY = 580;
@@ -108,7 +108,7 @@ void GameScene::LoadEnd(void)
 	bossHpBarParam.barAreaHeight = 25;
 	bossHpBar_.Init(bossHpBarParam);
 
-	// ƒvƒŒƒCƒ„[‚ÌHPƒo[‚ÌÝ’è
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®HPãƒãƒ¼ã®è¨­å®š
 	GaugeBarParam playerHpBarParam;
 	playerHpBarParam.posX = 20;
 	playerHpBarParam.posY = 20;
@@ -116,13 +116,13 @@ void GameScene::LoadEnd(void)
 	playerHpBarParam.height = 0;
 	playerHpBarParam.frameHandle = ResourceManager::GetInstance()->Load(ResourceManager::SRC::GAUGE_FRAME).GetHandleId();
 	playerHpBarParam.barHandle = ResourceManager::GetInstance()->Load(ResourceManager::SRC::GAUGE_BAR_GREEN).GetHandleId();
-	playerHpBarParam.barAreaX = 38;			// ƒ{ƒX‚Æ“¯‚¶”Žš‚ÅOK
+	playerHpBarParam.barAreaX = 38;			// ãƒœã‚¹ã¨åŒã˜æ•°å­—ã§OK
 	playerHpBarParam.barAreaY = 14;
 	playerHpBarParam.barAreaWidth = 524;
 	playerHpBarParam.barAreaHeight = 25;
 	playerHpBar_.Init(playerHpBarParam);
 
-	// ƒvƒŒƒCƒ„[‚ÌƒXƒ^ƒ~ƒiƒo[‚ÌÝ’è
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ã‚¹ã‚¿ãƒŸãƒŠãƒãƒ¼ã®è¨­å®š
 	GaugeBarParam staminaBarParam;
 	staminaBarParam.posX = 20;
 	staminaBarParam.posY = 45;
@@ -134,23 +134,23 @@ void GameScene::LoadEnd(void)
 	staminaBarParam.barAreaY = 14;
 	staminaBarParam.barAreaWidth = 524;
 	staminaBarParam.barAreaHeight = 25;
-	staminaBarParam.useTrail = false;	// ƒXƒ^ƒ~ƒi‚ÍŒ¸‚Á‚½•ª‚ðŽc‚³‚È‚¢
+	staminaBarParam.useTrail = false;	// ã‚¹ã‚¿ãƒŸãƒŠã¯æ¸›ã£ãŸåˆ†ã‚’æ®‹ã•ãªã„
 	playerStaminaBar_.Init(staminaBarParam);
 
 	skyDome_->LoadEnd();
 
-	// ƒXƒe[ƒW‚Ì“–‚½‚è”»’è‚ª‚Å‚«‚½Œã‚É“o˜^‚·‚é
+	// ã‚¹ãƒ†ãƒ¼ã‚¸ã®å½“ãŸã‚Šåˆ¤å®šãŒã§ããŸå¾Œã«ç™»éŒ²ã™ã‚‹
 	RegisterStageCollider();
 
-	// UŒ‚‚ÆH‚ç‚¢”»’è‚ð“o˜^
+	// æ”»æ’ƒã¨é£Ÿã‚‰ã„åˆ¤å®šã‚’ç™»éŒ²
 	RegisterCollision();
 
-	// ‘Ì“¯Žm‚Ì‰Ÿ‚µo‚µ‚Ì‘ŠŽè‚ð“o˜^
+	// ä½“åŒå£«ã®æŠ¼ã—å‡ºã—ã®ç›¸æ‰‹ã‚’ç™»éŒ²
 	RegisterPushTargets();
 
 	AudioManager::GetInstance()->PlayBGM(SOUND_ID::BGM_BATTLE_1);
 
-	// ƒGƒtƒFƒNƒg‚Ì“Ç‚Ýž‚Ý
+	// ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®èª­ã¿è¾¼ã¿
 	EffectManager::GetInstance()->Load();
 }
 
@@ -160,28 +160,28 @@ void GameScene::Update(void)
 	{
 		AudioManager::GetInstance()->PlaySE(SOUND_ID::SYS_BUTTON_CANCEL);
 
-		// ƒ|[ƒYƒV[ƒ“‚Ö
+		// ãƒãƒ¼ã‚ºã‚·ãƒ¼ãƒ³ã¸
 		SceneManager::GetInstance()->PushScene(std::make_shared<PauseScene>());
 		return;
 	}
 
-	// ƒXƒe[ƒWXV
+	// ã‚¹ãƒ†ãƒ¼ã‚¸æ›´æ–°
 	stage_->Update();
 
-	// ƒGƒtƒFƒNƒg‚ÌXV
+	// ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®æ›´æ–°
 	EffectManager::GetInstance()->Update();
 
 	hitStop_->Update();
 
-	// ƒvƒŒƒCƒ„[XV
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼æ›´æ–°
 	player_->Update();
 
-	// ƒ{ƒXXV
+	// ãƒœã‚¹æ›´æ–°
 	boss_->Update();
 
 	skyDome_->Update();
 
-	// UŒ‚‚Ì–½’†
+	// æ”»æ’ƒã®å‘½ä¸­
 	collisionManager_.Update();
 
 	playerHpBar_.Update(player_->GetHealth().GetHpGauge().GetRate());
@@ -190,33 +190,33 @@ void GameScene::Update(void)
 
 	playerStaminaBar_.Update(player_->GetStaminaGauge().GetRate());
 
-	// ƒJƒƒ‰‚ÌXV
+	// ã‚«ãƒ¡ãƒ©ã®æ›´æ–°
 	camera_->Update();
 
-	// Ÿ”s‚ª‚Â‚¢‚Ä‚¢‚½‚çA‰½‚à‚µ‚È‚¢
+	// å‹æ•—ãŒã¤ã„ã¦ã„ãŸã‚‰ã€ä½•ã‚‚ã—ãªã„
 	if (CheckBattleEnd()) return;
 }
 
 void GameScene::Draw(void)
 {
-	// ƒJƒƒ‰‚Ì•`‰æXV
+	// ã‚«ãƒ¡ãƒ©ã®æç”»æ›´æ–°
 	camera_->SetBeforeDraw();
 
-	// ƒXƒe[ƒW•`‰æ
+	// ã‚¹ãƒ†ãƒ¼ã‚¸æç”»
 	stage_->Draw();
 
-	// ƒvƒŒƒCƒ„[•`‰æ
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼æç”»
 	player_->Draw();
 
-	// ƒ{ƒX•`‰æ
+	// ãƒœã‚¹æç”»
 	boss_->Draw();
 
 	skyDome_->Draw();
 
-	// ƒGƒtƒFƒNƒg‚Ì•`‰æ
+	// ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®æç”»
 	EffectManager::GetInstance()->Draw();
 
-	// ƒfƒoƒbƒO•`‰æ
+	// ãƒ‡ãƒãƒƒã‚°æç”»
 	camera_->DrawDebug();
 
 	playerHpBar_.Draw();
@@ -227,28 +227,28 @@ void GameScene::Draw(void)
 
 void GameScene::Release(void)
 {
-	// Ä¶’†‚ÌƒGƒtƒFƒNƒg‚ðŽ~‚ß‚é
+	// å†ç”Ÿä¸­ã®ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’æ­¢ã‚ã‚‹
 	EffectManager::GetInstance()->StopAll();
 
-	// “o˜^‚ðŠO‚µ‚Ä‚©‚çAƒAƒNƒ^[‚ðÁ‚·
+	// ç™»éŒ²ã‚’å¤–ã—ã¦ã‹ã‚‰ã€ã‚¢ã‚¯ã‚¿ãƒ¼ã‚’æ¶ˆã™
 	collisionManager_.Clear();
 
-	// ƒ{ƒX‰ð•ú
+	// ãƒœã‚¹è§£æ”¾
 	boss_->Release();
 	delete boss_;
 	boss_ = nullptr;
 
-	// ƒvƒŒƒCƒ„[‰ð•ú
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼è§£æ”¾
 	player_->Release();
 	delete player_;
 	player_ = nullptr;
 
-	// ƒXƒe[ƒW‰ð•ú
+	// ã‚¹ãƒ†ãƒ¼ã‚¸è§£æ”¾
 	stage_->Release();
 	delete stage_;
 	stage_ = nullptr;
 
-	// ƒJƒƒ‰‚Ì‰ð•ú
+	// ã‚«ãƒ¡ãƒ©ã®è§£æ”¾
 	camera_->Release();
 	delete camera_;
 	camera_ = nullptr;
@@ -257,7 +257,7 @@ void GameScene::Release(void)
 	delete skyDome_;
 	skyDome_ = nullptr;
 
-	// ‰¹‚Ì‰ð•ú
+	// éŸ³ã®è§£æ”¾
 	AudioManager::GetInstance()->DeleteSceneSound(LoadScene::GAME);
 }
 
@@ -265,22 +265,22 @@ void GameScene::RegisterStageCollider(void)
 {
 	const ColliderModel* stageCollider = stage_->GetCollider();
 
-	// ƒvƒŒƒCƒ„[‚É“o˜^
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã«ç™»éŒ²
 	player_->AddGroundModel(stageCollider);
 	player_->AddWallModel(stageCollider);
 
-	// ƒ{ƒX‚É“o˜^
+	// ãƒœã‚¹ã«ç™»éŒ²
 	boss_->AddGroundModel(stageCollider);
 	boss_->AddWallModel(stageCollider);
 
-	// ƒJƒƒ‰‚É“o˜^(ƒJƒƒ‰‚Í’n–Ê‚¾‚¯)
+	// ã‚«ãƒ¡ãƒ©ã«ç™»éŒ²(ã‚«ãƒ¡ãƒ©ã¯åœ°é¢ã ã‘)
 	camera_->AddHitStage(stageCollider);
 }
 
 bool GameScene::CheckBattleEnd(void)
 {
-	// ƒ{ƒX‚ðæ‚ÉŒ©‚é
-	// ‘Š‘Å‚¿‚ÍƒNƒŠƒA”»’è
+	// ãƒœã‚¹ã‚’å…ˆã«è¦‹ã‚‹
+	// ç›¸æ‰“ã¡ã¯ã‚¯ãƒªã‚¢åˆ¤å®š
 	if (boss_->IsDead())
 	{
 		SceneManager::GetInstance()->ChangeScene(std::make_shared<GameClear>());
@@ -295,14 +295,14 @@ bool GameScene::CheckBattleEnd(void)
 
 void GameScene::RegisterCollision(void)
 {
-	// UŒ‚
+	// æ”»æ’ƒ
 	collisionManager_.AddAttack(&player_->GetAttackController(), player_, ColliderBase::TAG::PLAYER);
 	collisionManager_.AddAttack(&boss_->GetAttackController(), boss_, ColliderBase::TAG::ENEMY);
 
-	// ƒ{ƒX‚Ì‰Î‚Ì‹Ê
+	// ãƒœã‚¹ã®ç«ã®çŽ‰
 	collisionManager_.AddFireballs(&boss_->GetFireballs());
 
-	// H‚ç‚¢”»’è
+	// é£Ÿã‚‰ã„åˆ¤å®š
 	collisionManager_.AddHurtbox(player_->GetHurtbox());
 
 	for (const Hurtbox* hurtbox : boss_->GetHurtboxes())
@@ -313,7 +313,7 @@ void GameScene::RegisterCollision(void)
 
 void GameScene::RegisterPushTargets(void)
 {
-	// ƒvƒŒƒCƒ„[‚¾‚¯‚ðƒ{ƒX‚Ì‘Ì‚©‚ç‰Ÿ‚µo‚·iƒ{ƒX‚Íd‚¢‚Ì‚Å‰Ÿ‚³‚ê‚È‚¢j
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã ã‘ã‚’ãƒœã‚¹ã®ä½“ã‹ã‚‰æŠ¼ã—å‡ºã™ï¼ˆãƒœã‚¹ã¯é‡ã„ã®ã§æŠ¼ã•ã‚Œãªã„ï¼‰
 	for (const Pushbox* pushbox : boss_->GetPushboxes())
 	{
 		player_->AddPushTarget(pushbox);

@@ -1,60 +1,60 @@
-#pragma once
+ï»¿#pragma once
 #include <DxLib.h>
 
 class BossFireball
 {
 public:
 
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	BossFireball(const VECTOR& startPos, const VECTOR& moveDir, int damage);
 
-	// ƒfƒXƒgƒ‰ƒNƒ^
+	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	~BossFireball(void);
 
-	// XV
+	// æ›´æ–°
 	void Update(void);
 
-	// •`‰æ
+	// æç”»
 	void Draw(void) const;
 
-	// ¶‚«‚Ä‚¢‚é‚©
+	// ç”Ÿãã¦ã„ã‚‹ã‹
 	bool IsAlive(void) const { return isAlive_; }
 
-	// À•W‚Ìæ“¾
+	// åº§æ¨™ã®å–å¾—
 	VECTOR GetPos(void) const { return pos_; }
 
-	// ”¼Œa‚Ìæ“¾
+	// åŠå¾„ã®å–å¾—
 	float GetRadius(void) const { return radius_; }
 
-	// ƒ_ƒ[ƒW‚ğæ“¾
+	// ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚’å–å¾—
 	int GetDamage(void) const { return damage_; }
 
-	// Œü‚«‚Ìæ“¾
+	// å‘ãã®å–å¾—
 	const VECTOR& GetMoveDir(void) const { return moveDir_; }
 
-	// “–‚½‚Á‚½‚çÁ‚¦‚é
+	// å½“ãŸã£ãŸã‚‰æ¶ˆãˆã‚‹
 	void OnHit(void);
 
 private:
 
-	// À•W
+	// åº§æ¨™
 	VECTOR pos_;
 
-	// i‚ŞŒü‚«
+	// é€²ã‚€å‘ã
 	VECTOR moveDir_;
 
-	// i‚Ş‹——£
+	// é€²ã‚€è·é›¢
 	float speed_;
 
-	// ”¼Œa
+	// åŠå¾„
 	float radius_;
 
-	// “–‚½‚Á‚½‚Æ‚«‚Ìƒ_ƒ[ƒW—Ê
+	// å½“ãŸã£ãŸã¨ãã®ãƒ€ãƒ¡ãƒ¼ã‚¸é‡
 	int damage_;
 
-	// c‚è‚Ìõ–½
+	// æ®‹ã‚Šã®å¯¿å‘½
 	int lifeFrame_;
 
-	// ‚Ü‚¾”ò‚ñ‚Å‚¢‚é‚©
+	// ã¾ã é£›ã‚“ã§ã„ã‚‹ã‹
 	bool isAlive_;
 };

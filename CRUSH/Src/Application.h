@@ -1,18 +1,18 @@
-#pragma once
+ï»¿#pragma once
 #include <string>
 
-// ‘O•ûéŒ¾
+// å‰æ–¹å®£è¨€
 class FpsControl;
 
 class Application
 {
 public:
 
-	// ƒXƒNƒŠ[ƒ“ƒTƒCƒY
+	// ã‚¹ã‚¯ãƒªãƒ¼ãƒ³ã‚µã‚¤ã‚º
 	static constexpr int SCREEN_SIZE_X = 1024;
 	static constexpr int SCREEN_SIZE_Y = 640;
 
-	// ƒf[ƒ^ƒpƒXŠÖ˜A
+	// ãƒ‡ãƒ¼ã‚¿ãƒ‘ã‚¹é–¢é€£
 	//-------------------------------------------
 	static const std::string PATH_DATA;
 	static const std::string PATH_IMAGE;
@@ -20,54 +20,54 @@ public:
 	static const std::string PATH_EFFECT;
 	//-------------------------------------------
 
-	// ƒVƒ“ƒOƒ‹ƒgƒ“i¶¬Eæ“¾Eíœj
+	// ã‚·ãƒ³ã‚°ãƒ«ãƒˆãƒ³ï¼ˆç”Ÿæˆãƒ»å–å¾—ãƒ»å‰Šé™¤ï¼‰
 	static void CreateInstance(void) { if (instance_ == nullptr) { instance_ = new Application(); } }
 	static Application* GetInstance(void) { return instance_; }
 	static void DeleteInstance(void) { if (instance_ != nullptr) delete instance_; instance_ = nullptr; }
 
-	// ‰Šú‰»
+	// åˆæœŸåŒ–
 	void Init(void);
 
-	// ƒQ[ƒ€ƒ‹[ƒv‚ÌŠJn
+	// ã‚²ãƒ¼ãƒ ãƒ«ãƒ¼ãƒ—ã®é–‹å§‹
 	void Run(void);
 
-	// ƒŠƒ\[ƒX‚Ì”jŠü
+	// ãƒªã‚½ãƒ¼ã‚¹ã®ç ´æ£„
 	void Delete(void);
 	
-	// ‰Šú‰»¬Œ÷^¸”s‚Ì”»’è
+	// åˆæœŸåŒ–æˆåŠŸï¼å¤±æ•—ã®åˆ¤å®š
 	bool IsInitFail(void) const { return isInitFail_; }
 
-	// ‰ğ•ú¬Œ÷^¸”s‚Ì”»’è
+	// è§£æ”¾æˆåŠŸï¼å¤±æ•—ã®åˆ¤å®š
 	bool IsReleaseFail(void) const { return isReleaseFail_; }
 
 private:
 
-	// ‰Šú‰»¸”s
+	// åˆæœŸåŒ–å¤±æ•—
 	bool isInitFail_;
 
-	// ‰ğ•ú¸”s
+	// è§£æ”¾å¤±æ•—
 	bool isReleaseFail_;
 
 	// FPS
 	FpsControl* fps_;
 
-	// Ã“IƒCƒ“ƒXƒ^ƒ“ƒX
+	// é™çš„ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
 	static Application* instance_;
 
-	// ƒfƒtƒHƒ‹ƒgƒRƒ“ƒXƒgƒ‰ƒNƒ^‚ğprivate‚É‚µ‚ÄA
-	// ŠO•”‚©‚ç¶¬‚Å‚«‚È‚¢—l‚É‚·‚é
+	// ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã‚’privateã«ã—ã¦ã€
+	// å¤–éƒ¨ã‹ã‚‰ç”Ÿæˆã§ããªã„æ§˜ã«ã™ã‚‹
 	Application(void);
 
-	// ƒfƒXƒgƒ‰ƒNƒ^‚à“¯—l
+	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã‚‚åŒæ§˜
 	~Application(void);
 
-	// ƒRƒs[Eƒ€[ƒu‘€ì‚ğ‹Ö~
+	// ã‚³ãƒ”ãƒ¼ãƒ»ãƒ ãƒ¼ãƒ–æ“ä½œã‚’ç¦æ­¢
 	Application(const Application&) = delete;
 	Application& operator=(const Application&) = delete;
 	Application(Application&&) = delete;
 	Application& operator=(Application&&) = delete;
 
-	// ‰º‹L‚ğƒRƒ“ƒpƒCƒ‹ƒGƒ‰[‚³‚¹‚é‚½‚ß ã‹L‚ğ’Ç‰Á
+	// ä¸‹è¨˜ã‚’ã‚³ãƒ³ãƒ‘ã‚¤ãƒ«ã‚¨ãƒ©ãƒ¼ã•ã›ã‚‹ãŸã‚ ä¸Šè¨˜ã‚’è¿½åŠ 
 	// Application copy = *Application::GetInstance();
 	// Application copied(*Application::GetInstance());
 	// Application moved = std::move(*Application::GetInstance());

@@ -1,4 +1,4 @@
-#include "../../../Resource/ResourceManager.h"
+ï»¿#include "../../../Resource/ResourceManager.h"
 #include "../../Collider/Model/ColliderModel.h"
 
 #include "Stage.h"
@@ -17,25 +17,25 @@ Stage::~Stage(void)
 
 void Stage::Init(void)
 {
-	// ƒ‚ƒfƒ‹‚ÌˆÊ’u
+	// ãƒ¢ãƒ‡ãƒ«ã®ä½ç½®
 	pos_ = { 0.0f, 80.0f, 0.0f };
 
-	// ƒ‚ƒfƒ‹‚ÌˆÊ’u‚ğİ’è
+	// ãƒ¢ãƒ‡ãƒ«ã®ä½ç½®ã‚’è¨­å®š
 	MV1SetPosition(modelId_, pos_);
 
-	// ƒ}ƒeƒŠƒAƒ‹‚Ì”‚ğæ“¾
+	// ãƒãƒ†ãƒªã‚¢ãƒ«ã®æ•°ã‚’å–å¾—
 	int num = MV1GetMaterialNum(modelId_);
 
 	for (int i = 1; i < num; i++)
 	{
-		// 0‚Í’n–Ê‚È‚Ì‚ÅA1‚©‚çİ’è‚·‚é
+		// 0ã¯åœ°é¢ãªã®ã§ã€1ã‹ã‚‰è¨­å®šã™ã‚‹
 		MV1SetMaterialEmiColor(modelId_, i, GetColorF(0.2f, 0.2f, 0.2f, 1.0f));
 	}
 
-	// Õ“Ë”»’èî•ñ‚Ì\’z
+	// è¡çªåˆ¤å®šæƒ…å ±ã®æ§‹ç¯‰
 	MV1SetupCollInfo(modelId_, -1);
 
-	// “–‚½‚è”»’è‚Ì¶¬
+	// å½“ãŸã‚Šåˆ¤å®šã®ç”Ÿæˆ
 	if (collider_ == nullptr)
 	{
 		collider_ = new ColliderModel(ColliderBase::TAG::STAGE, modelId_);
@@ -44,7 +44,7 @@ void Stage::Init(void)
 
 void Stage::Load(void)
 {
-	// ƒXƒe[ƒWƒ‚ƒfƒ‹‚Ì“Ç‚İ‚İ
+	// ã‚¹ãƒ†ãƒ¼ã‚¸ãƒ¢ãƒ‡ãƒ«ã®èª­ã¿è¾¼ã¿
 	modelId_ = ResourceManager::GetInstance()->Load(ResourceManager::SRC::STAGE).GetHandleId();
 }
 
@@ -59,7 +59,7 @@ void Stage::Update(void)
 
 void Stage::Draw(void)
 {
-	// ƒXƒe[ƒWƒ‚ƒfƒ‹•`‰æ
+	// ã‚¹ãƒ†ãƒ¼ã‚¸ãƒ¢ãƒ‡ãƒ«æç”»
 	MV1DrawModel(modelId_);
 }
 

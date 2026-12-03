@@ -1,8 +1,8 @@
-#include "SoundTable.h"
+ï»¿#include "SoundTable.h"
 
-// ƒTƒEƒ“ƒhID ‚©‚ç ƒTƒEƒ“ƒhƒpƒX‚ğæ“¾
+// ã‚µã‚¦ãƒ³ãƒ‰ID ã‹ã‚‰ ã‚µã‚¦ãƒ³ãƒ‰ãƒ‘ã‚¹ã‚’å–å¾—
 
-// ƒVƒXƒeƒ€—p
+// ã‚·ã‚¹ãƒ†ãƒ ç”¨
 namespace SoundTable_System 
 {
 	const std::unordered_map<SOUND_ID, SoundData> Table =
@@ -14,7 +14,7 @@ namespace SoundTable_System
 	};
 }
 
-// ƒ^ƒCƒgƒ‹‰æ–Ê—p
+// ã‚¿ã‚¤ãƒˆãƒ«ç”»é¢ç”¨
 namespace SoundTable_Title
 {
 	const std::unordered_map<SOUND_ID, SoundData> Table =
@@ -22,15 +22,15 @@ namespace SoundTable_Title
 	};
 }
 
-// ƒQ[ƒ€‰æ–Ê—p
+// ã‚²ãƒ¼ãƒ ç”»é¢ç”¨
 namespace SoundTable_Game 
 {
 	const std::unordered_map<SOUND_ID, SoundData> Table =
 	{
-		// ƒQ[ƒ€ƒV[ƒ“BGM
+		// ã‚²ãƒ¼ãƒ ã‚·ãƒ¼ãƒ³BGM
 		{ SOUND_ID::BGM_BATTLE_1, { "Data/Audio/BGM/Game/BGM_BATTLE_1.mp3", 150} },
 
-		// ƒvƒŒƒCƒ„[‰¹
+		// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼éŸ³
 		{ SOUND_ID::SE_PLAYER_MOVE, { "Data/Audio/SE/Player/SE_PLAYER_MOVE.mp3", 150} },
 		{ SOUND_ID::SE_PLAYER_SWING_1, { "Data/Audio/SE/Player/SE_PLAYER_SWING_1.mp3", 150} },
 		{ SOUND_ID::SE_PLAYER_SWING_2, { "Data/Audio/SE/Player/SE_PLAYER_SWING_2.mp3", 150} },
@@ -39,7 +39,7 @@ namespace SoundTable_Game
 		{ SOUND_ID::SE_PLAYER_LOCK_ON, { "Data/Audio/SE/Player/SE_PLAYER_LOCK_ON.mp3", 150} },
 		{ SOUND_ID::SE_PLAYER_CAMERA_RESET, { "Data/Audio/SE/Player/SE_PLAYER_CAMERA_RESET.mp3", 100} },
 
-		// “G‰¹
+		// æ•µéŸ³
 		{ SOUND_ID::SE_BOSS_MOVE, { "Data/Audio/SE/Boss/SE_BOSS_MOVE.mp3", 150} },
 		{ SOUND_ID::SE_BOSS_BITE_SIGN, { "Data/Audio/SE/Boss/SE_BOSS_BITE_SIGN.mp3", 150} },
 		{ SOUND_ID::SE_BOSS_BITE, { "Data/Audio/SE/Boss/SE_BOSS_BITE.mp3", 200} },

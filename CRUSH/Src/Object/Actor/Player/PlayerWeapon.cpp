@@ -1,32 +1,32 @@
-#include "../../../Common/Math/Math.h"
+ï»¿#include "../../../Common/Math/Math.h"
 #include "../../../Resource/ResourceManager.h"
 
 #include "PlayerWeapon.h"
 
 namespace
 {
-	// •Ší‚Ì‘å‚«‚³
+	// æ­¦å™¨ã®å¤§ãã•
 	constexpr float WEAPON_SCALE = 1.5f;
 
-	// è‚©‚çŒ©‚½A•Ší‚Ì‰ñ“]‚Ì‚¸‚ê
+	// æ‰‹ã‹ã‚‰è¦‹ãŸã€æ­¦å™¨ã®å›è»¢ã®ãšã‚Œ
 	constexpr VECTOR OFFSET_ROT_DEG = { 90.0f, 90.0f, 0.0f };
 
-	// è‚©‚çŒ©‚½A•Ší‚ÌˆÊ’u‚Ì‚¸‚ê
+	// æ‰‹ã‹ã‚‰è¦‹ãŸã€æ­¦å™¨ã®ä½ç½®ã®ãšã‚Œ
 	constexpr VECTOR OFFSET_POS = { -15.0f, 10.0f, -5.0f };
 
-	// Œ•‚Ìƒ‚ƒfƒ‹‚Ì’†‚Å‚ÌAn‚ÌªŒ³‚ÌˆÊ’u
+	// å‰£ã®ãƒ¢ãƒ‡ãƒ«ã®ä¸­ã§ã®ã€åˆƒã®æ ¹å…ƒã®ä½ç½®
 	constexpr VECTOR BLADE_ROOT_LOCAL_POS = { 0.0f, 10.0f, 0.0f };
 
-	// Œ•‚Ìƒ‚ƒfƒ‹‚Ì’†‚Å‚ÌAn‚Ìæ’[‚ÌˆÊ’u
+	// å‰£ã®ãƒ¢ãƒ‡ãƒ«ã®ä¸­ã§ã®ã€åˆƒã®å…ˆç«¯ã®ä½ç½®
 	constexpr VECTOR BLADE_TIP_LOCAL_POS = { 0.0f, 95.0f, 0.0f };
 
-	// n‚ÌƒfƒoƒbƒO•`‰æ‚ÌF
+	// åˆƒã®ãƒ‡ãƒãƒƒã‚°æç”»ã®è‰²
 	constexpr unsigned int BLADE_DEBUG_COLOR = 0x00ffff;
 
-	// n‚Ì—¼’[‚É•`‚­‹…‚Ì”¼Œa
+	// åˆƒã®ä¸¡ç«¯ã«æãçƒã®åŠå¾„
 	constexpr float BLADE_DEBUG_SPHERE_RADIUS = 5.0f;
 
-	// n‚Ì—¼’[‚É•`‚­‹…‚Ì•ªŠ„”
+	// åˆƒã®ä¸¡ç«¯ã«æãçƒã®åˆ†å‰²æ•°
 	constexpr int BLADE_DEBUG_SPHERE_DIV_NUM = 8;
 }
 
@@ -53,18 +53,18 @@ void PlayerWeapon::Init(int ownerModelId, const TCHAR* handFrameName)
 
 void PlayerWeapon::Update(void)
 {
-	// è‚ÌƒtƒŒ[ƒ€‚ªŒ©‚Â‚©‚Á‚Ä‚¢‚È‚¢
+	// æ‰‹ã®ãƒ•ãƒ¬ãƒ¼ãƒ ãŒè¦‹ã¤ã‹ã£ã¦ã„ãªã„
 	if (handFrameIndex_ == -1) return;
 
-	// è‚Ìƒ{[ƒ“‚ÌAƒ[ƒ‹ƒh‚Å‚ÌˆÊ’uE‰ñ“]E‘å‚«‚³
+	// æ‰‹ã®ãƒœãƒ¼ãƒ³ã®ã€ãƒ¯ãƒ¼ãƒ«ãƒ‰ã§ã®ä½ç½®ãƒ»å›è»¢ãƒ»å¤§ãã•
 	MATRIX handMatrix = MV1GetFrameLocalWorldMatrix(ownerModelId_, handFrameIndex_);
 
-	// æ‚É•Ší‚Ì‚¸‚ê‚ğ‚©‚¯‚Ä‚©‚çAè‚Ìs—ñ‚ğ‚©‚¯‚é
+	// å…ˆã«æ­¦å™¨ã®ãšã‚Œã‚’ã‹ã‘ã¦ã‹ã‚‰ã€æ‰‹ã®è¡Œåˆ—ã‚’ã‹ã‘ã‚‹
 	MATRIX weaponMatrix = MMult(CalcOffsetMatrix(), handMatrix);
 
 	MV1SetMatrix(modelId_, weaponMatrix);
 
-	// Œ•‚Ìƒ‚ƒfƒ‹‚Ì’†‚ÌˆÊ’u‚ğA•Ší‚Æ“¯‚¶s—ñ‚Åƒ[ƒ‹ƒhÀ•W‚É’¼‚·
+	// å‰£ã®ãƒ¢ãƒ‡ãƒ«ã®ä¸­ã®ä½ç½®ã‚’ã€æ­¦å™¨ã¨åŒã˜è¡Œåˆ—ã§ãƒ¯ãƒ¼ãƒ«ãƒ‰åº§æ¨™ã«ç›´ã™
 	bladeRootPos_ = VTransform(BLADE_ROOT_LOCAL_POS, weaponMatrix);
 	bladeTipPos_ = VTransform(BLADE_TIP_LOCAL_POS, weaponMatrix);
 }
@@ -76,7 +76,7 @@ void PlayerWeapon::Draw(void) const
 
 void PlayerWeapon::DrawDebug(void) const
 {
-	// n‚Ìc‚Ìü‚ÆA—¼’[‚Ì‹…iªŒ³‚Ææ’[‚ÌˆÊ’u‡‚í‚¹—pj
+	// åˆƒã®èŠ¯ã®ç·šã¨ã€ä¸¡ç«¯ã®çƒï¼ˆæ ¹å…ƒã¨å…ˆç«¯ã®ä½ç½®åˆã‚ã›ç”¨ï¼‰
 	DrawLine3D(bladeRootPos_, bladeTipPos_, BLADE_DEBUG_COLOR);
 
 	DrawSphere3D(bladeRootPos_, BLADE_DEBUG_SPHERE_RADIUS, BLADE_DEBUG_SPHERE_DIV_NUM,
@@ -90,13 +90,13 @@ MATRIX PlayerWeapon::CalcOffsetMatrix(void) const
 {
 	MATRIX scaleMatrix = MGetScale(VGet(WEAPON_SCALE, WEAPON_SCALE, WEAPON_SCALE));
 
-	// X ¨ Y ¨ Z ‚Ì‡‚É‰ñ‚·
+	// X â†’ Y â†’ Z ã®é †ã«å›ã™
 	MATRIX rotMatrix = MGetRotX(Math::Deg2Rad(OFFSET_ROT_DEG.x));
 	rotMatrix = MMult(rotMatrix, MGetRotY(Math::Deg2Rad(OFFSET_ROT_DEG.y)));
 	rotMatrix = MMult(rotMatrix, MGetRotZ(Math::Deg2Rad(OFFSET_ROT_DEG.z)));
 
 	MATRIX translateMatrix = MGetTranslate(OFFSET_POS);
 
-	// ‘å‚«‚³ ¨ ‰ñ“] ¨ ˆÊ’u ‚Ì‡‚É‚©‚¯‚é
+	// å¤§ãã• â†’ å›è»¢ â†’ ä½ç½® ã®é †ã«ã‹ã‘ã‚‹
 	return MMult(MMult(scaleMatrix, rotMatrix), translateMatrix);
 }

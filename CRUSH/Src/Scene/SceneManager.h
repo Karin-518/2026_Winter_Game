@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include <list>
 #include <memory>
 
@@ -10,7 +10,7 @@ class SceneManager
 {
 public:
 
-	// ƒV[ƒ“ŠÇ——p
+	// ã‚·ãƒ¼ãƒ³ç®¡ç†ç”¨
 	enum class SCENE_ID
 	{
 		NONE,
@@ -19,65 +19,65 @@ public:
 	};
 
 public:
-	// ƒVƒ“ƒOƒ‹ƒgƒ“i¶¬Eæ“¾Eíœj
+	// ã‚·ãƒ³ã‚°ãƒ«ãƒˆãƒ³ï¼ˆç”Ÿæˆãƒ»å–å¾—ãƒ»å‰Šé™¤ï¼‰
 	static void CreateInstance(void) { if (instance_ == nullptr) { instance_ = new SceneManager(); } };
 	static SceneManager* GetInstance(void) { return instance_; };
 	static void DeleteInstance(void) { if (instance_ != nullptr) { delete instance_; instance_ = nullptr; } }
 
 private:
 
-	// Ã“IƒCƒ“ƒXƒ^ƒ“ƒX
+	// é™çš„ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
 	static SceneManager* instance_;
 
-	// ƒfƒtƒHƒ‹ƒgƒRƒ“ƒXƒgƒ‰ƒNƒ^‚ğprivate‚É‚µ‚ÄA
-	// ŠO•”‚©‚ç¶¬‚Å‚«‚È‚¢—l‚É‚·‚é
+	// ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã‚’privateã«ã—ã¦ã€
+	// å¤–éƒ¨ã‹ã‚‰ç”Ÿæˆã§ããªã„æ§˜ã«ã™ã‚‹
 	SceneManager(void);
-	// ƒfƒXƒgƒ‰ƒNƒ^‚à“¯—l
+	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã‚‚åŒæ§˜
 	~SceneManager(void);
 
-	// ƒRƒs[Eƒ€[ƒu‘€ì‚ğ‹Ö~
+	// ã‚³ãƒ”ãƒ¼ãƒ»ãƒ ãƒ¼ãƒ–æ“ä½œã‚’ç¦æ­¢
 	SceneManager(const SceneManager&) = delete;
 	SceneManager& operator=(const SceneManager&) = delete;
 	SceneManager(SceneManager&&) = delete;
 	SceneManager& operator=(SceneManager&&) = delete;
 
-	// ‰º‹L‚ğƒRƒ“ƒpƒCƒ‹ƒGƒ‰[‚³‚¹‚é‚½‚ß ã‹L‚ğ’Ç‰Á
+	// ä¸‹è¨˜ã‚’ã‚³ãƒ³ãƒ‘ã‚¤ãƒ«ã‚¨ãƒ©ãƒ¼ã•ã›ã‚‹ãŸã‚ ä¸Šè¨˜ã‚’è¿½åŠ 
 	// SceneManager copy = *SceneManager::GetInstance();
 	// SceneManager copied(*SceneManager::GetInstance());
 	// SceneManager moved = std::move(*SceneManager::GetInstance());
 
 public:
 
-	void Init(void);	// ‰Šú‰»
-	void Init3D(void);	// 3D‚Ì‰Šú‰»
-	void Update(void);	// XV
-	void Draw(void);	// •`‰æ
-	void Delete(void);	// ƒŠƒ\[ƒX‚Ì”jŠü
+	void Init(void);	// åˆæœŸåŒ–
+	void Init3D(void);	// 3Dã®åˆæœŸåŒ–
+	void Update(void);	// æ›´æ–°
+	void Draw(void);	// æç”»
+	void Delete(void);	// ãƒªã‚½ãƒ¼ã‚¹ã®ç ´æ£„
 
-	// ó‘Ô‘JˆÚ
+	// çŠ¶æ…‹é·ç§»
 	void ChangeScene(std::shared_ptr<SceneBase> scene);
 
-	// ƒV[ƒ“‚ğV‚µ‚­Ï‚Ş
+	// ã‚·ãƒ¼ãƒ³ã‚’æ–°ã—ãç©ã‚€
 	void PushScene(std::shared_ptr<SceneBase> scene);
 
-	// ÅŒã‚É’Ç‰Á‚µ‚½ƒV[ƒ“‚ğíœ‚·‚éB
+	// æœ€å¾Œã«è¿½åŠ ã—ãŸã‚·ãƒ¼ãƒ³ã‚’å‰Šé™¤ã™ã‚‹ã€‚
 	void PopScene(void);
 
-	// ‹­§“I‚É“Á’è‚ÌƒV[ƒ“‚É”ò‚ÔBƒŠƒZƒbƒg‚ğ‚©‚¯“Á’è‚ÌƒV[ƒ“‚Ì‚İ‚É‚·‚éB
+	// å¼·åˆ¶çš„ã«ç‰¹å®šã®ã‚·ãƒ¼ãƒ³ã«é£›ã¶ã€‚ãƒªã‚»ãƒƒãƒˆã‚’ã‹ã‘ç‰¹å®šã®ã‚·ãƒ¼ãƒ³ã®ã¿ã«ã™ã‚‹ã€‚
 	void JumpScene(std::shared_ptr<SceneBase> scene);
 
-	// ƒQ[ƒ€I—¹
+	// ã‚²ãƒ¼ãƒ çµ‚äº†
 	void GameEnd(void) { isGameEnd_ = true; }
 
-	// ƒQ[ƒ€I—¹æ“¾
+	// ã‚²ãƒ¼ãƒ çµ‚äº†å–å¾—
 	bool GetGameEnd(void) { return isGameEnd_; }
 
-	// ƒVƒF[ƒ_‚Ìæ“¾
+	// ã‚·ã‚§ãƒ¼ãƒ€ã®å–å¾—
 	Shader* GetShader(void) { return shader_; }
 
 private:
 
-	// —\–ñ‚Ìí—Ş
+	// äºˆç´„ã®ç¨®é¡
 	enum class REQUEST
 	{
 		NONE,
@@ -87,37 +87,37 @@ private:
 		JUMP,
 	};
 
-	// ŠeíƒV[ƒ“
+	// å„ç¨®ã‚·ãƒ¼ãƒ³
 	std::list<std::shared_ptr<SceneBase>> scenes_;
 
-	// ƒ[ƒh‰æ–Ê
+	// ãƒ­ãƒ¼ãƒ‰ç”»é¢
 	Loading* load_;
 
-	// ƒQ[ƒ€I—¹
+	// ã‚²ãƒ¼ãƒ çµ‚äº†
 	bool isGameEnd_;
 
-	// —\–ñ‚Ìí—Ş
+	// äºˆç´„ã®ç¨®é¡
 	REQUEST request_;
 
 	Shader* shader_;
 
 	int mainScreen_;
 
-	// —\–ñ‚³‚ê‚½ƒV[ƒ“iPOP ‚Ì‚Æ‚«‚Íg‚í‚È‚¢j
+	// äºˆç´„ã•ã‚ŒãŸã‚·ãƒ¼ãƒ³ï¼ˆPOP ã®ã¨ãã¯ä½¿ã‚ãªã„ï¼‰
 	std::shared_ptr<SceneBase> nextScene_;
 
-	// —\–ñ‚ğó‚¯•t‚¯‚éi‚·‚Å‚É—\–ñ‚ª‚ ‚ê‚Î–³‹‚·‚éj
+	// äºˆç´„ã‚’å—ã‘ä»˜ã‘ã‚‹ï¼ˆã™ã§ã«äºˆç´„ãŒã‚ã‚Œã°ç„¡è¦–ã™ã‚‹ï¼‰
 	void Request(REQUEST request, std::shared_ptr<SceneBase> scene);
 
-	// —\–ñ‚ª‚ ‚ê‚ÎÀs‚·‚é
+	// äºˆç´„ãŒã‚ã‚Œã°å®Ÿè¡Œã™ã‚‹
 	void ApplyRequest(void);
 
-	// ÀÛ‚ÌØ‚è‘Ö‚¦ˆ—
+	// å®Ÿéš›ã®åˆ‡ã‚Šæ›¿ãˆå‡¦ç†
 	void ApplyChange(std::shared_ptr<SceneBase> scene);
 	void ApplyPush(std::shared_ptr<SceneBase> scene);
 	void ApplyPop(void);
 	void ApplyJump(std::shared_ptr<SceneBase> scene);
 
-	// ˆê”Ôã‚ÌƒV[ƒ“‚ğ”ñ“¯Šú‚Å“Ç‚İ‚Ş
+	// ä¸€ç•ªä¸Šã®ã‚·ãƒ¼ãƒ³ã‚’éåŒæœŸã§èª­ã¿è¾¼ã‚€
 	void LoadBackScene(void);
 };

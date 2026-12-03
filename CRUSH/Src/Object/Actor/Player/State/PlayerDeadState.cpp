@@ -1,16 +1,16 @@
-#include "../../../Common/AnimationController/AnimationController.h"
+ï»¿#include "../../../Common/AnimationController/AnimationController.h"
 #include "../Player.h"
 
 #include "PlayerDeadState.h"
 
 void PlayerDeadState::Enter(Player& owner)
 {
-	// €–SƒAƒjƒ[ƒVƒ‡ƒ“‚ğÄ¶
+	// æ­»äº¡ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’å†ç”Ÿ
 	owner.GetAnimationController()->Play(static_cast<int>(Player::ANIM_TYPE::DEAD),false);
 }
 
 PLAYER_STATE PlayerDeadState::Update(Player& owner)
 {
-	// €–S‚µ‚½‚çA‚Ù‚©‚ÌƒXƒe[ƒg‚ÉˆÚ‚ç‚È‚¢
+	// æ­»äº¡ã—ãŸã‚‰ã€ã»ã‹ã®ã‚¹ãƒ†ãƒ¼ãƒˆã«ç§»ã‚‰ãªã„
     return PLAYER_STATE::NONE;
 }

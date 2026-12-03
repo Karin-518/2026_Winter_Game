@@ -1,4 +1,4 @@
-#include "ColliderPart.h"
+ï»¿#include "ColliderPart.h"
 
 ColliderPart::ColliderPart(int modelId, const BossPartParam& param, ActorBase* owner)
 	:
@@ -14,7 +14,7 @@ ColliderPart::ColliderPart(int modelId, const BossPartParam& param, ActorBase* o
 	gaugeParam.max = param.woundMax_;
 	woundGauge_.Init(gaugeParam);
 
-	// –ƒ^ƒ“‚É‚È‚Á‚½‚çŒû‚É‚·‚é
+	// æº€ã‚¿ãƒ³ã«ãªã£ãŸã‚‰å‚·å£ã«ã™ã‚‹
 	woundGauge_.SetOnFull([this]() { isWound_ = true; });
 }
 
@@ -26,7 +26,7 @@ void ColliderPart::Update(void)
 {
 	boneSegment_.Update();
 
-	// ƒtƒŒ[ƒ€‚ªŒ©‚Â‚©‚Á‚Ä‚¢‚È‚¢
+	// ãƒ•ãƒ¬ãƒ¼ãƒ ãŒè¦‹ã¤ã‹ã£ã¦ã„ãªã„
 	if (!boneSegment_.IsValid()) return;
 
 	SetSegment(boneSegment_.GetStartPos(), boneSegment_.GetEndPos());
@@ -34,7 +34,7 @@ void ColliderPart::Update(void)
 
 void ColliderPart::AddWoundDamage(float damage)
 {
-	// Œû‚É‚È‚ç‚È‚¢•”ˆÊA‚Ü‚½‚Í‚à‚¤Œû‚È‚ç—­‚ß‚È‚¢
+	// å‚·å£ã«ãªã‚‰ãªã„éƒ¨ä½ã€ã¾ãŸã¯ã‚‚ã†å‚·å£ãªã‚‰æºœã‚ãªã„
 	if (woundGauge_.GetMax() <= 0.0f) return;
 	if (isWound_) return;
 

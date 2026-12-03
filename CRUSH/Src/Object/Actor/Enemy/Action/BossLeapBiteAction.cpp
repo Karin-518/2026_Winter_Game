@@ -1,20 +1,20 @@
-#include "../../../Common/AnimationController/AnimationController.h"
+ï»¿#include "../../../Common/AnimationController/AnimationController.h"
 #include "../Boss.h"
 
 #include "BossLeapBiteAction.h"
 
 namespace
 {
-    // è‘O‚Å~‚Ü‚é‹——£
+    // æ‰‹å‰ã§æ­¢ã¾ã‚‹è·é›¢
     constexpr float STOP_BEFORE_PLAYER_DISTANCE = 500.0f;
 
-    // ”ò‚Ñ‚İ‚ÌÅ‘å’l
+    // é£›ã³è¾¼ã¿ã®æœ€å¤§å€¤
     constexpr float MAX_LEAP_DISTANCE = 1500.0f;
 
-    // “¥Ø‚ÌStep’l
+    // è¸åˆ‡ã®Stepå€¤
     constexpr float LEAP_START_STEP = 23.0f;
 
-    // ’…’n‚ÌStep’l
+    // ç€åœ°ã®Stepå€¤
     constexpr float LEAP_END_STEP = 31.0f;
 }
 
@@ -31,23 +31,23 @@ BossLeapBiteAction::~BossLeapBiteAction(void)
 
 void BossLeapBiteAction::UpdateWindup(Boss& owner)
 {
-    // —­‚ß‚ÌŠÔ‚ÍƒvƒŒƒCƒ„[‚ğŒü‚«‘±‚¯‚é
+    // æºœã‚ã®é–“ã¯ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’å‘ãç¶šã‘ã‚‹
     owner.FacePlayer();
 }
 
 void BossLeapBiteAction::OnActiveStart(Boss& owner)
 {
-    // Œü‚«‚ğŒˆ‚ß‚é
+    // å‘ãã‚’æ±ºã‚ã‚‹
     owner.FacePlayer();
     leapDistance_ = owner.CalcDistanceToPlayer() - STOP_BEFORE_PLAYER_DISTANCE;
 
-    // 0–¢–‚È‚ç0‚É‚·‚é
+    // 0æœªæº€ãªã‚‰0ã«ã™ã‚‹
     if (leapDistance_ < 0.0f)
     {
         leapDistance_ = 0.0f;
     }
 
-    // leapDistance‚ªMAX‚æ‚è‘å‚«‚¯‚ê‚ÎAMAX_LEAP_DISTANCE‚É‚·‚é
+    // leapDistanceãŒMAXã‚ˆã‚Šå¤§ãã‘ã‚Œã°ã€MAX_LEAP_DISTANCEã«ã™ã‚‹
     if (leapDistance_ > MAX_LEAP_DISTANCE)
     {
         leapDistance_ = MAX_LEAP_DISTANCE;
@@ -58,10 +58,10 @@ void BossLeapBiteAction::OnActiveStart(Boss& owner)
 
 bool BossLeapBiteAction::UpdateActive(Boss& owner)
 {
-    // ˆÚ“®ˆ—
+    // ç§»å‹•å‡¦ç†
     UpdateLeapMove(owner);
 
-    // ƒAƒjƒ‚ªÅŒã‚Ü‚ÅÄ¶‚³‚ê‚½‚çAUŒ‚–{‘Ì‚ğI‚¦‚é
+    // ã‚¢ãƒ‹ãƒ¡ãŒæœ€å¾Œã¾ã§å†ç”Ÿã•ã‚ŒãŸã‚‰ã€æ”»æ’ƒæœ¬ä½“ã‚’çµ‚ãˆã‚‹
     return owner.GetAnimationController()->IsEnd();
 }
 
@@ -77,14 +77,14 @@ SOUND_ID BossLeapBiteAction::GetAttackSoundID(void) const
 
 void BossLeapBiteAction::UpdateLeapMove(Boss& owner)
 {
-    // ‚Ü‚¾“¥‚İØ‚Á‚Ä‚¢‚È‚¢‚Ì‚Å‰½‚à‚µ‚È‚¢
+    // ã¾ã è¸ã¿åˆ‡ã£ã¦ã„ãªã„ã®ã§ä½•ã‚‚ã—ãªã„
     float step = owner.GetAnimationController()->GetStep();
     if (step < LEAP_START_STEP) return;
 
-    // ”ò‚ÑØ‚Á‚½‚çI‚í‚è
+    // é£›ã³åˆ‡ã£ãŸã‚‰çµ‚ã‚ã‚Š
     if (movedDistance_ >= leapDistance_) return;
  
-    // i‚İ‹ï‡‚ğo‚·
+    // é€²ã¿å…·åˆã‚’å‡ºã™
     float leapProgress = (step - LEAP_START_STEP) / (LEAP_END_STEP - LEAP_START_STEP);
 
     if (leapProgress > 1.0f)
@@ -92,13 +92,13 @@ void BossLeapBiteAction::UpdateLeapMove(Boss& owner)
         leapProgress = 1.0f;
     }
 
-    // ¡‚¢‚é‚×‚«‹——£‚ğo‚·
+    // ä»Šã„ã‚‹ã¹ãè·é›¢ã‚’å‡ºã™
     float targetDistance = leapDistance_ * Math::Ease(Math::EASE_TYPE::OUT_QUAD, leapProgress);
 
-    // ¡ƒtƒŒ[ƒ€‚Éi‚Ş‹——£
+    // ä»Šãƒ•ãƒ¬ãƒ¼ãƒ ã«é€²ã‚€è·é›¢
     float moveAmount = targetDistance - movedDistance_;
 
-    // moveDir_‚Ì•ûŒü‚Öi‚Ş
+    // moveDir_ã®æ–¹å‘ã¸é€²ã‚€
     owner.MoveByDir(moveAmount);
     movedDistance_ += moveAmount;
 }

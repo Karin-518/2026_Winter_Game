@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "../../../Common/State/StateBase.h"
 #include "BossState.h"
 
@@ -8,20 +8,20 @@ class BossFlinchState : public StateBase<Boss, BOSS_STATE>
 {
 public:
 
-	// ‹¯‚İƒAƒjƒ‚ğÄ¶
+	// æ€¯ã¿ã‚¢ãƒ‹ãƒ¡ã‚’å†ç”Ÿ
 	void Enter(Boss& owner) override;
 
-	// ‹¯‚İƒAƒjƒ‚ÆA‚»‚ÌŒã‚Ì‘Ò‚¿ŠÔ‚ªI‚í‚Á‚½‚ç‘Ò‹@‚Ö
+	// æ€¯ã¿ã‚¢ãƒ‹ãƒ¡ã¨ã€ãã®å¾Œã®å¾…ã¡æ™‚é–“ãŒçµ‚ã‚ã£ãŸã‚‰å¾…æ©Ÿã¸
 	BOSS_STATE Update(Boss& owner) override;
 
-	// ‹¯‚İƒQ[ƒW‚ÆŒû‚ğ–ß‚·
+	// æ€¯ã¿ã‚²ãƒ¼ã‚¸ã¨å‚·å£ã‚’æˆ»ã™
 	void Exit(Boss& owner) override;
 
 private:
 
-	// ‹¯‚İ‚É“ü‚Á‚Ä‚©‚ç‚ÌƒtƒŒ[ƒ€”
+	// æ€¯ã¿ã«å…¥ã£ã¦ã‹ã‚‰ã®ãƒ•ãƒ¬ãƒ¼ãƒ æ•°
 	int frame_ = 0;
 
-	// ‹¯‚İƒAƒjƒ‚ªI‚í‚Á‚ÄA‘Ò‚¿ŠÔ‚É“ü‚Á‚½‚©
+	// æ€¯ã¿ã‚¢ãƒ‹ãƒ¡ãŒçµ‚ã‚ã£ã¦ã€å¾…ã¡æ™‚é–“ã«å…¥ã£ãŸã‹
 	bool isHolding_ = false;
 };

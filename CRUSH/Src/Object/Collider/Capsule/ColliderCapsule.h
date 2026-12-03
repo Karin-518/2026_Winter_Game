@@ -1,51 +1,51 @@
-#pragma once
+﻿#pragma once
 #include "../ColliderBase.h"
 
 class ColliderModel;
 
-// �J�v�Z���̓����蔻��(�̂̕ǔ���Ɏg��)
+// カプセルの当たり判定(体の壁判定に使う)
 class ColliderCapsule : public ColliderBase
 {
 public:
 
-	// �R���X�g���N�^
-	// localTop / localDown�F������̈ʒu���猩���A�J�v�Z���̏�[�E���[�̋��̒��S
+	// コンストラクタ
+	// localTop / localDown：持ち主の位置から見た、カプセルの上端・下端の球の中心
 	ColliderCapsule(
 		TAG tag, const VECTOR* followPos,
 		const VECTOR& localTop, const VECTOR& localDown, float radius);
 
-	// �f�X�g���N�^
+	// デストラクタ
 	~ColliderCapsule(void) override;
 
-	// �f�o�b�O�`��
+	// デバッグ描画
 	void Draw(void) const override;
 
-	// ���[���h���W�ł̏�[
+	// ワールド座標での上端
 	VECTOR GetPosTop(void) const;
 
-	// ���[���h���W�ł̉��[
+	// ワールド座標での下端
 	VECTOR GetPosDown(void) const;
 
-	// ���a
+	// 半径
 	float GetRadius(void) const { return radius_; }
 
-	// �ǂ��牟���o��
+	// 壁から押し出す
 	void PushBackFromModel(const ColliderModel& model, VECTOR& pos) const;
 
 private:
 
-	// ��[�̋��̒��S(���[�J�����W)
+	// 上端の球の中心(ローカル座標)
 	VECTOR localTop_;
 
-	// ���[�̋��̒��S(���[�J�����W)
+	// 下端の球の中心(ローカル座標)
 	VECTOR localDown_;
 
-	// ���a
+	// 半径
 	float radius_;
 
-	// �|���S��1������A������Ȃ��Ȃ�܂Ŗ@�������։����o�����ʒu��Ԃ�
+	// ポリゴン1枚から、当たらなくなるまで法線方向へ押し出した位置を返す
 	VECTOR PushBackFromPolygon(const MV1_COLL_RESULT_POLY& poly, const VECTOR& pos) const;
 
-	// pos �ɂ���Ƃ�����A�|���S��1���Ɠ������Ă��邩
+	// pos にいるとしたら、ポリゴン1枚と当たっているか
 	bool IsHitPolygon(const MV1_COLL_RESULT_POLY& poly, const VECTOR& pos) const;
 };

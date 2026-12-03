@@ -1,7 +1,7 @@
-#pragma once
+ï»¿#pragma once
 #include <DxLib.h>
 
-// •”ˆÊ‚Ìí—Ş
+// éƒ¨ä½ã®ç¨®é¡
 enum class BOSS_PART
 {
 	HEAD,
@@ -11,12 +11,12 @@ enum class BOSS_PART
 	TAIL,
 };
 
-// ƒ{ƒX‚Ì•”ˆÊí—Ş‚Ìƒpƒ‰ƒ[ƒ^
+// ãƒœã‚¹ã®éƒ¨ä½ç¨®é¡ã®ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿
 struct BossPartParam
 {
-	BOSS_PART part_;				// •”ˆÊ
-	const TCHAR* startFrameName_;	// ŠJnƒtƒŒ[ƒ€–¼
-	const TCHAR* endFrameName_;		// I—¹ƒtƒŒ[ƒ€–¼
-	float radius_;					// ”¼Œa
-	float woundMax_;				// Œû‚É‚È‚é‚Ü‚Å‚Ìƒ_ƒ[ƒW—Ê
+	BOSS_PART part_;				// éƒ¨ä½
+	const TCHAR* startFrameName_;	// é–‹å§‹ãƒ•ãƒ¬ãƒ¼ãƒ å
+	const TCHAR* endFrameName_;		// çµ‚äº†ãƒ•ãƒ¬ãƒ¼ãƒ å
+	float radius_;					// åŠå¾„
+	float woundMax_;				// å‚·å£ã«ãªã‚‹ã¾ã§ã®ãƒ€ãƒ¡ãƒ¼ã‚¸é‡
 };

@@ -1,21 +1,21 @@
-#pragma once
+ï»¿#pragma once
 #include <DxLib.h>
 
 class Shader
 {
 public:
 
-	// ƒVƒF[ƒ_[‚Ìƒpƒ‰ƒ[ƒ^‚ğ•Û‚·‚é\‘¢‘Ì
+	// ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ã‚’ä¿æŒã™ã‚‹æ§‹é€ ä½“
 	struct Vignette
 	{
-		float vignettePower = 0.0f;		// ƒrƒlƒbƒg‚Ì‰s‚³
-		float padding1;			// ’è”ƒoƒbƒtƒ@‚ğ16ƒoƒCƒg‹«ŠE‚É‘µ‚¦‚é‚½‚ß
-		float padding2;			// ’è”ƒoƒbƒtƒ@‚ğ16ƒoƒCƒg‹«ŠE‚É‘µ‚¦‚é‚½‚ß
-		float padding3;			// ’è”ƒoƒbƒtƒ@‚ğ16ƒoƒCƒg‹«ŠE‚É‘µ‚¦‚é‚½‚ß
+		float vignettePower = 0.0f;		// ãƒ“ãƒãƒƒãƒˆã®é‹­ã•
+		float padding1;			// å®šæ•°ãƒãƒƒãƒ•ã‚¡ã‚’16ãƒã‚¤ãƒˆå¢ƒç•Œã«æƒãˆã‚‹ãŸã‚
+		float padding2;			// å®šæ•°ãƒãƒƒãƒ•ã‚¡ã‚’16ãƒã‚¤ãƒˆå¢ƒç•Œã«æƒãˆã‚‹ãŸã‚
+		float padding3;			// å®šæ•°ãƒãƒƒãƒ•ã‚¡ã‚’16ãƒã‚¤ãƒˆå¢ƒç•Œã«æƒãˆã‚‹ãŸã‚
 	};
 
-	// ƒfƒtƒHƒ‹ƒg’l‚Ì‰Šú‰»
-	static constexpr float DEFAULT_VIGNETTE_POWER = 0.0f;		// ƒrƒlƒbƒg‚Ì‰s‚³
+	// ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆå€¤ã®åˆæœŸåŒ–
+	static constexpr float DEFAULT_VIGNETTE_POWER = 0.0f;		// ãƒ“ãƒãƒƒãƒˆã®é‹­ã•
 
 	static constexpr Vignette DEFAULT_PARAM = {
 		DEFAULT_VIGNETTE_POWER,
@@ -24,61 +24,61 @@ public:
 		0.0f
 	};
 
-	// ƒ_ƒ[ƒW‚Ìƒrƒlƒbƒg‚Ì‰s‚³
+	// ãƒ€ãƒ¡ãƒ¼ã‚¸æ™‚ã®ãƒ“ãƒãƒƒãƒˆã®é‹­ã•
 	static constexpr float DAMAGE_VIGNETTE_POWER = 0.3f;
 
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	Shader(void);
 
-	// ƒfƒXƒgƒ‰ƒNƒ^
+	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	~Shader(void);
 
-	// ‰Šú‰»
+	// åˆæœŸåŒ–
 	void Init(void);
 
-	// •`‰æ
+	// æç”»
 	void Draw(int texture);
 
-	// ‰ğ•ú
+	// è§£æ”¾
 	void Release(void);
 
-	// ƒrƒlƒbƒg‚Ì‰s‚³‚Ì•ÏX
+	// ãƒ“ãƒãƒƒãƒˆã®é‹­ã•ã®å¤‰æ›´
 	void SetVignettePower(float val) { targetCrtParam_.vignettePower = val; }
 
 private:
 
-	// ’¸“_”
+	// é ‚ç‚¹æ•°
 	static constexpr int SQUARE_VERTEX_NUM = 4;
 
-	// ƒCƒ“ƒfƒbƒNƒX”
+	// ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹æ•°
 	static constexpr int SQUARE_INDEX_NUM = 6;
 
-	// •âŠÔ‚Ì‘¬‚³(’l‚ª‘å‚«‚¢‚Ù‚Ç‘f‘‚­–Ú•W’l‚É“’B)
+	// è£œé–“ã®é€Ÿã•(å€¤ãŒå¤§ãã„ã»ã©ç´ æ—©ãç›®æ¨™å€¤ã«åˆ°é”)
 	static constexpr float LERP_SPEED = 0.05f;
 
-	// ƒVƒF[ƒ_‚Ìƒpƒ‰ƒ[ƒ^
-	// –Ú•W’lAƒZƒbƒ^[‚Å•ÏX‚·‚é
+	// ã‚·ã‚§ãƒ¼ãƒ€ã®ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿
+	// ç›®æ¨™å€¤ã€ã‚»ãƒƒã‚¿ãƒ¼ã§å¤‰æ›´ã™ã‚‹
 	Vignette targetCrtParam_ = {};
 
-	// Œ»İ’lAƒVƒF[ƒ_[‚Ö“n‚·
+	// ç¾åœ¨å€¤ã€ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã¸æ¸¡ã™
 	Vignette currentCrtParam_ = {};
 
-	// ’¸“_î•ñ
-	// ’¸“_À•WAFAƒeƒNƒXƒ`ƒƒÀ•W‚ğ•Û‚·‚é\‘¢‘Ì
+	// é ‚ç‚¹æƒ…å ±
+	// é ‚ç‚¹åº§æ¨™ã€è‰²ã€ãƒ†ã‚¯ã‚¹ãƒãƒ£åº§æ¨™ã‚’ä¿æŒã™ã‚‹æ§‹é€ ä½“
 	VERTEX2DSHADER vertex_[SQUARE_VERTEX_NUM] = {};
 
-	// ’¸“_ƒCƒ“ƒfƒbƒNƒX
+	// é ‚ç‚¹ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
 	WORD index_[SQUARE_INDEX_NUM] = {};
 
-	// ƒsƒNƒZƒ‹ƒVƒF[ƒ_[‚Ìƒnƒ“ƒhƒ‹
+	// ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®ãƒãƒ³ãƒ‰ãƒ«
 	int psCrt_ = -1;
 
-	// ƒsƒNƒZƒ‹ƒVƒF[ƒ_[—p‚Ì’è”ƒoƒbƒtƒ@‚Ìƒnƒ“ƒhƒ‹
+	// ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ç”¨ã®å®šæ•°ãƒãƒƒãƒ•ã‚¡ã®ãƒãƒ³ãƒ‰ãƒ«
 	int psCrtConstBuf_ = -1;
 
-	// •`‰æ—p‚ÌlŠp’¸“_‚ğì¬
+	// æç”»ç”¨ã®å››è§’é ‚ç‚¹ã‚’ä½œæˆ
 	void MakeSquareVertex(void);
 
-	// ƒpƒ‰ƒ[ƒ^‚ğ•âŠÔ‚·‚é
+	// ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ã‚’è£œé–“ã™ã‚‹
 	void UpdateParam(float& current, float target);
 };

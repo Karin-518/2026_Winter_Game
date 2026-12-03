@@ -1,4 +1,4 @@
-#include "ColliderBase.h"
+ï»¿#include "ColliderBase.h"
 
 ColliderBase::ColliderBase(SHAPE shape, TAG tag, const VECTOR* followPos)
 	:
@@ -18,8 +18,8 @@ void ColliderBase::Draw(void) const
 
 VECTOR ColliderBase::GetRotPos(const VECTOR& localPos) const
 {
-	// ’Ç]‘Šè‚Ì‰ñ“]‚É‡‚í‚¹‚Äw’èƒ[ƒJƒ‹À•W‚ğ‰ñ“]‚µA
-	// Šî€À•W‚É‰Á‚¦‚é‚±‚Æ‚Åƒ[ƒ‹ƒhÀ•W‚Ö•ÏŠ·
+	// è¿½å¾“ç›¸æ‰‹ã®å›è»¢ã«åˆã‚ã›ã¦æŒ‡å®šãƒ­ãƒ¼ã‚«ãƒ«åº§æ¨™ã‚’å›è»¢ã—ã€
+	// åŸºæº–åº§æ¨™ã«åŠ ãˆã‚‹ã“ã¨ã§ãƒ¯ãƒ¼ãƒ«ãƒ‰åº§æ¨™ã¸å¤‰æ›
 	if (followPos_ == nullptr) return localPos;
 
 	return VAdd(*followPos_, localPos);

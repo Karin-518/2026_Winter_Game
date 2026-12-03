@@ -1,26 +1,26 @@
-#pragma once
+ï»¿#pragma once
 #include "BossAttackAction.h"
 
 class BossRushAction : public BossAttackAction
 {
 public:
 
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	BossRushAction(void);
 
-	// ƒfƒXƒgƒ‰ƒNƒ^
+	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	~BossRushAction(void) override;
 
-	// —­‚ß‚É“ü‚Á‚½
+	// æºœã‚ã«å…¥ã£ãŸæ™‚
 	void OnWindupStart(Boss& owner) override;
 
-	// —­‚ß’†
+	// æºœã‚ä¸­
 	void UpdateWindup(Boss& owner) override;
 
-	// UŒ‚–{‘Ì‚É“ü‚Á‚½‚Æ‚«
+	// æ”»æ’ƒæœ¬ä½“ã«å…¥ã£ãŸã¨ã
 	void OnActiveStart(Boss& owner) override;
 
-	// UŒ‚–{‘Ì‚ÌŠÔ
+	// æ”»æ’ƒæœ¬ä½“ã®é–“
 	bool UpdateActive(Boss& owner) override;
 
 	SOUND_ID GetSignSoundID(void) const override;
@@ -28,12 +28,12 @@ public:
 
 private:
 
-	// ‘–‚é—\’è‚Ì‹——£
+	// èµ°ã‚‹äºˆå®šã®è·é›¢
 	float chargeDistance_;
 
-	// ‘–‚Á‚½‹——£
+	// èµ°ã£ãŸè·é›¢
 	float movedDistance_;
 
-	// ‘–‚èn‚ß‚Ä‚©‚ç‚ÌƒtƒŒ[ƒ€”
+	// èµ°ã‚Šå§‹ã‚ã¦ã‹ã‚‰ã®ãƒ•ãƒ¬ãƒ¼ãƒ æ•°
 	int chargeFrame_;
 };

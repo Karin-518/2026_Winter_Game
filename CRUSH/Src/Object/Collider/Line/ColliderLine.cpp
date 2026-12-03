@@ -1,4 +1,4 @@
-#include "../Model/ColliderModel.h"
+ï»¿#include "../Model/ColliderModel.h"
 
 #include "ColliderLine.h"
 
@@ -33,10 +33,10 @@ bool ColliderLine::SnapToGround(const ColliderModel& model, VECTOR& pos) const
 {
 	const MV1_COLL_RESULT_POLY hit = model.GetNearestHitPolyLine(GetPosStart(), GetPosEnd());
 
-	// ’n–Ê‚ª‚È‚¢
+	// åœ°é¢ãŒãªã„
 	if (!hit.HitFlag) return false;
 
-	// ‘«Œ³‚Ì‚‚³‚ğ’n–Ê‚É‡‚í‚¹‚é
+	// è¶³å…ƒã®é«˜ã•ã‚’åœ°é¢ã«åˆã‚ã›ã‚‹
 	pos.y = hit.HitPosition.y;
 	return true;
 }

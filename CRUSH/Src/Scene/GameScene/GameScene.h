@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "../SceneBase.h"
 #include "../../UI/GaugeBar/GaugeBar.h"
 #include "../../Object/Collider/CollisionManager.h"
@@ -14,71 +14,71 @@ class GameScene : public SceneBase
 {
 public:
 
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	GameScene(void);
 
-	// ƒfƒXƒgƒ‰ƒNƒ^
+	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	~GameScene(void) override;
 
-	// ‰Šú‰»
+	// åˆæœŸåŒ–
 	void Init(void) override;
 
-	// “Ç‚İ‚İ
+	// èª­ã¿è¾¼ã¿
 	void Load(void) override;
 	
-	// “Ç‚İ‚İŒã‚Ìˆ—
+	// èª­ã¿è¾¼ã¿å¾Œã®å‡¦ç†
 	void LoadEnd(void) override;
 	
-	// XV
+	// æ›´æ–°
 	void Update(void) override;
 	
-	// •`‰æ
+	// æç”»
 	void Draw(void) override;
 	
-	// ‰ğ•ú
+	// è§£æ”¾
 	void Release(void) override;
 
 private:
 
-	// ƒJƒƒ‰
+	// ã‚«ãƒ¡ãƒ©
 	Camera* camera_;
 
-	// ƒXƒe[ƒW
+	// ã‚¹ãƒ†ãƒ¼ã‚¸
 	Stage* stage_;
 
-	// ƒvƒŒƒCƒ„[
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
 	Player* player_;
 
-	// ƒ{ƒX
+	// ãƒœã‚¹
 	Boss* boss_;
 
-	// ƒvƒŒƒCƒ„[‚ÌHPƒo[
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®HPãƒãƒ¼
 	GaugeBar playerHpBar_;
 
-	// ƒvƒŒƒCƒ„[‚ÌƒXƒ^ƒ~ƒiƒo[
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ã‚¹ã‚¿ãƒŸãƒŠãƒãƒ¼
 	GaugeBar playerStaminaBar_;
 
-	// ƒ{ƒX‚ÌHPƒo[
+	// ãƒœã‚¹ã®HPãƒãƒ¼
 	GaugeBar bossHpBar_;
 
-	// ƒqƒbƒgƒXƒgƒbƒv
+	// ãƒ’ãƒƒãƒˆã‚¹ãƒˆãƒƒãƒ—
 	HitStop* hitStop_;
 
-	// ƒXƒJƒCƒh[ƒ€
+	// ã‚¹ã‚«ã‚¤ãƒ‰ãƒ¼ãƒ 
 	SkyDome* skyDome_;
 
-	// UŒ‚‚ÆH‚ç‚¢”»’è‚Ì“–‚½‚è
+	// æ”»æ’ƒã¨é£Ÿã‚‰ã„åˆ¤å®šã®å½“ãŸã‚Š
 	CollisionManager collisionManager_;
 
-	// ƒXƒe[ƒW‚Ì“–‚½‚è”»’è‚ğAƒAƒNƒ^[‚ÆƒJƒƒ‰‚É“o˜^‚·‚é
+	// ã‚¹ãƒ†ãƒ¼ã‚¸ã®å½“ãŸã‚Šåˆ¤å®šã‚’ã€ã‚¢ã‚¯ã‚¿ãƒ¼ã¨ã‚«ãƒ¡ãƒ©ã«ç™»éŒ²ã™ã‚‹
 	void RegisterStageCollider(void);
 
-	// ƒoƒgƒ‹‚ªI‚í‚Á‚½‚©‚Ç‚¤‚©Šm”F
+	// ãƒãƒˆãƒ«ãŒçµ‚ã‚ã£ãŸã‹ã©ã†ã‹ç¢ºèª
 	bool CheckBattleEnd(void);
 
-	// UŒ‚‚ÆH‚ç‚¢”»’è‚ğ“o˜^
+	// æ”»æ’ƒã¨é£Ÿã‚‰ã„åˆ¤å®šã‚’ç™»éŒ²
 	void RegisterCollision(void);
 
-	// ‘Ì“¯m‚Ì‰Ÿ‚µo‚µ‚Ì‘Šè‚ğ“o˜^
+	// ä½“åŒå£«ã®æŠ¼ã—å‡ºã—ã®ç›¸æ‰‹ã‚’ç™»éŒ²
 	void RegisterPushTargets(void);
 };

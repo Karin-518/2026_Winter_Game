@@ -1,4 +1,4 @@
-#include <memory>
+ï»¿#include <memory>
 #include <cmath>
 #include <limits>
 #include <algorithm>
@@ -29,34 +29,34 @@
 
 namespace
 {
-	// ‘«Œ³‚Ìü•ª‚Ìn“_
+	// è¶³å…ƒã®ç·šåˆ†ã®å§‹ç‚¹
 	constexpr VECTOR LINE_START_POS = { 0.0f, 10.0f, 0.0f };
 
-	// ‘«Œ³‚Ìü•ª‚ÌI“_
+	// è¶³å…ƒã®ç·šåˆ†ã®çµ‚ç‚¹
 	constexpr VECTOR LINE_END_POS = { 0.0f, -10.0f, 0.0f };
 
-	// “–‚½‚è”»’è‚ÌƒJƒvƒZƒ‹‚ÌŠJnˆÊ’u
+	// å½“ãŸã‚Šåˆ¤å®šã®ã‚«ãƒ—ã‚»ãƒ«ã®é–‹å§‹ä½ç½®
 	constexpr VECTOR START_CAPSULE_POS = { 0.0f, 250.0f, 0.0f };
 
-	// “–‚½‚è”»’è‚ÌƒJƒvƒZƒ‹‚ÌI—¹ˆÊ’u
+	// å½“ãŸã‚Šåˆ¤å®šã®ã‚«ãƒ—ã‚»ãƒ«ã®çµ‚äº†ä½ç½®
 	constexpr VECTOR END_CAPSULE_POS = { 0.0f, 120.0f, 0.0f };
 
-	// “–‚½‚è”»’è‚ÌƒJƒvƒZƒ‹‚Ì”¼Œa
+	// å½“ãŸã‚Šåˆ¤å®šã®ã‚«ãƒ—ã‚»ãƒ«ã®åŠå¾„
 	constexpr float CAPSULE_RADIUS = 120.0f;
 
-	// ƒ{ƒX‚ÌÅ‘åHP
+	// ãƒœã‚¹ã®æœ€å¤§HP
 	constexpr int MAX_HP = 1500;
 
-	// ƒAƒjƒ[ƒVƒ‡ƒ“‘¬“x
+	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³é€Ÿåº¦
 	constexpr float ANIMATION_SPEED = 0.5f;
 
-	// ù‰ñƒAƒjƒ[ƒVƒ‡ƒ“‘¬“x
+	// æ—‹å›ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³é€Ÿåº¦
 	constexpr float TURN_ANIMATION_SPEED = 0.7f;
 
-	// ‰ŠúˆÊ’u
+	// åˆæœŸä½ç½®
 	constexpr VECTOR INIT_POS = { -138.0f, 0.0f, -830.0f };
 
-	// ‰Šú‚ÌŒü‚«
+	// åˆæœŸã®å‘ã
 	constexpr float INIT_ANGLE_DEG_Y = 255.0f;
 
 	constexpr BossPartParam PART_PARAMS[] =
@@ -68,33 +68,33 @@ namespace
 		{ BOSS_PART::TAIL, "Hip", "Tail_09", 40.0f, 80.0f },
 	};
 
-	// ‰Ÿ‚µo‚µ—p‚ÌƒJƒvƒZƒ‹
+	// æŠ¼ã—å‡ºã—ç”¨ã®ã‚«ãƒ—ã‚»ãƒ«
 	constexpr PushboxParam PUSHBOX_PARAMS[] =
 	{
-		{ "Chest", "Tail_01", 110.0f },		// “·
-		{ "Leg_L", "Knee_L", 50.0f },		// ¶‹r
-		{ "Leg_R", "Knee_R", 50.0f },		// ‰E‹r
+		{ "Chest", "Tail_01", 110.0f },		// èƒ´
+		{ "Leg_L", "Knee_L", 50.0f },		// å·¦è„š
+		{ "Leg_R", "Knee_R", 50.0f },		// å³è„š
 	};
 
-	// ‹ß‹——£‚Æ‚İ‚È‚·”¼Œa
+	// è¿‘è·é›¢ã¨ã¿ãªã™åŠå¾„
 	constexpr float NEAR_RADIUS = 700.0f;
 
-	// ’·‹——£‚Æ‚İ‚È‚·”¼Œa
+	// é•·è·é›¢ã¨ã¿ãªã™åŠå¾„
 	constexpr float FAR_RADIUS = 2000.0f;
 
-	// ³–Ê‚Æ‚İ‚È‚·Šp“x
+	// æ­£é¢ã¨ã¿ãªã™è§’åº¦
 	constexpr float FRONT_ANGLE_DEG = 35.0f;
 
-	// Œã‚ë‚Æ‚İ‚È‚·Šp“x
+	// å¾Œã‚ã¨ã¿ãªã™è§’åº¦
 	constexpr float BACK_ANGLE_DEG = 135.0f;
 
-	// ‰Î‚Ì‹Ê‚ğo‚·Œû‚ÌƒtƒŒ[ƒ€–¼
+	// ç«ã®ç‰ã‚’å‡ºã™å£ã®ãƒ•ãƒ¬ãƒ¼ãƒ å
 	constexpr const char* MOUTH_FRAME_NAME = "Jaw";
 
-	// ‰Î‚Ì‹Ê‚ª‘_‚¤‚‚³
+	// ç«ã®ç‰ãŒç‹™ã†é«˜ã•
 	constexpr float FIREBALL_AIM_HEIGHT = 100.0f;
 
-	// ƒqƒbƒgƒXƒgƒbƒv‚ÌƒtƒŒ[ƒ€”
+	// ãƒ’ãƒƒãƒˆã‚¹ãƒˆãƒƒãƒ—ã®ãƒ•ãƒ¬ãƒ¼ãƒ æ•°
 	constexpr int HIT_STOP_FRAME = 5;
 
 	constexpr float FLINCH_GAUGE_MAX = 100.0f;
@@ -126,12 +126,12 @@ void Boss::Update(void)
 {
 	if (hitStop_->IsStopping()) return;
 
-	// ƒXƒe[ƒg‚ÌXV
+	// ã‚¹ãƒ†ãƒ¼ãƒˆã®æ›´æ–°
 	state_.Update();
 
 	flinchGauge_.Update();
 
-	// ƒAƒjƒE‰ñ“]EˆÊ’u‚ÌXV
+	// ã‚¢ãƒ‹ãƒ¡ãƒ»å›è»¢ãƒ»ä½ç½®ã®æ›´æ–°
 	ActorBase::Update();
 
 	for (auto& part : parts_)
@@ -144,16 +144,16 @@ void Boss::Update(void)
 		pushbox->Update();
 	}
 
-	// UŒ‚‚Ìƒ{[ƒ“‚ÌˆÊ’u‚ğ‚Æ‚é
+	// æ”»æ’ƒã®ãƒœãƒ¼ãƒ³ã®ä½ç½®ã‚’ã¨ã‚‹
 	UpdateAttackCapsules();
 
-	// d‚İ‚Ì‰ñ•œ
+	// é‡ã¿ã®å›å¾©
 	attackSelector_.Update();
 
-	// ‰Î‚Ì‹Ê‚ÌXV
+	// ç«ã®ç‰ã®æ›´æ–°
 	UpdateFireballs();
 
-	// UŒ‚‚ÌXV
+	// æ”»æ’ƒã®æ›´æ–°
 	attackController_.Update(*animationController_);
 }
 
@@ -161,15 +161,15 @@ void Boss::Draw(void)
 {
 	ActorBase::Draw();
 
-	// ‰Î‚Ì‹Ê‚Ì•`‰æ
+	// ç«ã®ç‰ã®æç”»
 	for (const auto& fireball : fireballs_)
 	{
 		fireball->Draw();
 	}
 
 #ifdef _DEBUG
-	// ƒfƒoƒbƒO•\¦
-	DrawFormatString(0, 130, 0xffffff, "ƒ{ƒXHPF%d / %d", health_.GetHp(), health_.GetMaxHp());
+	// ãƒ‡ãƒãƒƒã‚°è¡¨ç¤º
+	DrawFormatString(0, 130, 0xffffff, "ãƒœã‚¹HPï¼š%d / %d", health_.GetHp(), health_.GetMaxHp());
 
 	attackController_.DrawDebug();
 
@@ -188,36 +188,36 @@ void Boss::Draw(void)
 	DrawSphere3D(pos_, NEAR_RADIUS, 8, 0xff0000, 0xff0000, false);
 	DrawSphere3D(pos_, FAR_RADIUS, 8, 0x00ff00, 0x00ff00, false);
 
-	// ŒÊ‚ğ‰½–{‚Ìü‚É•ª‚¯‚Ä•`‚­‚©
+	// å¼§ã‚’ä½•æœ¬ã®ç·šã«åˆ†ã‘ã¦æãã‹
 	constexpr int FRONT_FAN_DIVISION = 16;
 
-	// î‚Ì’†Si’n–Ê‚É–„‚Ü‚ç‚È‚¢‚æ‚¤Aƒ{ƒX‚Ì‘«Œ³‚ğ­‚µ•‚‚©‚¹‚éj
+	// æ‰‡ã®ä¸­å¿ƒï¼ˆåœ°é¢ã«åŸ‹ã¾ã‚‰ãªã„ã‚ˆã†ã€ãƒœã‚¹ã®è¶³å…ƒã‚’å°‘ã—æµ®ã‹ã›ã‚‹ï¼‰
 	VECTOR fanCenterPos = VAdd(pos_, VGet(0.0f, 5.0f, 0.0f));
 
-	// ƒ{ƒX‚ª¡Œü‚¢‚Ä‚¢‚éŒü‚«i‚‚³‚Í–³‹‚·‚éj
+	// ãƒœã‚¹ãŒä»Šå‘ã„ã¦ã„ã‚‹å‘ãï¼ˆé«˜ã•ã¯ç„¡è¦–ã™ã‚‹ï¼‰
 	VECTOR fanForward = moveDir_;
 	fanForward.y = 0.0f;
 	fanForward = VNorm(fanForward);
 
-	// ’†Sü‚©‚ç•Ğ‘¤‚ÌŠp“x
+	// ä¸­å¿ƒç·šã‹ã‚‰ç‰‡å´ã®è§’åº¦
 	float frontHalfRad = Math::Deg2Rad(FRONT_ANGLE_DEG);
 
-	// ƒvƒŒƒCƒ„[‚ª¡³–Ê‚É‚¢‚ê‚ÎÔA‚¢‚È‚¯‚ê‚Î—Î
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒä»Šæ­£é¢ã«ã„ã‚Œã°èµ¤ã€ã„ãªã‘ã‚Œã°ç·‘
 	unsigned int frontColor = 0x00ff00;
 	if (CalcSideToPlayer() == TARGET_SIDE::FRONT)
 	{
 		frontColor = 0xff0000;
 	}
 
-	// ^³–Ê‚Ìüi‰©Fj
+	// çœŸæ­£é¢ã®ç·šï¼ˆé»„è‰²ï¼‰
 	DrawLine3D(fanCenterPos, VAdd(fanCenterPos, VScale(fanForward, NEAR_RADIUS)), 0xffff00);
 
-	// î‚Ì•Ğ•û‚Ì’[i‚±‚±‚©‚çŒÊ‚ğ•`‚«n‚ß‚éj
+	// æ‰‡ã®ç‰‡æ–¹ã®ç«¯ï¼ˆã“ã“ã‹ã‚‰å¼§ã‚’æãå§‹ã‚ã‚‹ï¼‰
 	VECTOR edgeDir = VTransform(fanForward, MGetRotY(-frontHalfRad));
 	VECTOR prevArcPos = VAdd(fanCenterPos, VScale(edgeDir, NEAR_RADIUS));
 	DrawLine3D(fanCenterPos, prevArcPos, frontColor);
 
-	// ŒÊ‚ğ×‚©‚¢ü‚Å‚Â‚È‚¢‚Å•`‚­
+	// å¼§ã‚’ç´°ã‹ã„ç·šã§ã¤ãªã„ã§æã
 	float arcStepRad = (frontHalfRad * 2.0f) / FRONT_FAN_DIVISION;
 	for (int arcIndex = 1; arcIndex <= FRONT_FAN_DIVISION; arcIndex++)
 	{
@@ -228,10 +228,10 @@ void Boss::Draw(void)
 		prevArcPos = arcPos;
 	}
 
-	// ‚à‚¤•Ğ•û‚Ì’[iÅŒã‚ÌŒÊ‚Ì“_‚ªA‚à‚¤•Ğ•û‚Ì’[‚É‚È‚éj
+	// ã‚‚ã†ç‰‡æ–¹ã®ç«¯ï¼ˆæœ€å¾Œã®å¼§ã®ç‚¹ãŒã€ã‚‚ã†ç‰‡æ–¹ã®ç«¯ã«ãªã‚‹ï¼‰
 	DrawLine3D(fanCenterPos, prevArcPos, frontColor);
 
-	DrawFormatString(0, 150, 0xffffff, "‹¯‚İF%.0f / %.0f",
+	DrawFormatString(0, 150, 0xffffff, "æ€¯ã¿ï¼š%.0f / %.0f",
 		flinchGauge_.GetValue(), flinchGauge_.GetMax());
 
 	int y = 330;
@@ -239,8 +239,8 @@ void Boss::Draw(void)
 	{
 		const Gauge& g = part->GetWoundGauge();
 		DrawFormatString(0, y, part->IsWound() ? 0xff4040 : 0xffffff,
-			"•”ˆÊ%d F%.0f / %.0f%s", static_cast<int>(part->GetPart()),
-			g.GetValue(), g.GetMax(), part->IsWound() ? " [Œû]" : "");
+			"éƒ¨ä½%d å‚·ï¼š%.0f / %.0f%s", static_cast<int>(part->GetPart()),
+			g.GetValue(), g.GetMax(), part->IsWound() ? " [å‚·å£]" : "");
 		y += 20;
 	}
 
@@ -249,23 +249,23 @@ void Boss::Draw(void)
 
 bool Boss::OnHit(const HitInfo& hitInfo)
 {
-	// ƒ_ƒ[ƒW‚ª’Ê‚ç‚È‚¯‚ê‚ÎA‰½‚à‚µ‚È‚¢
+	// ãƒ€ãƒ¡ãƒ¼ã‚¸ãŒé€šã‚‰ãªã‘ã‚Œã°ã€ä½•ã‚‚ã—ãªã„
 	bool isDamaged = health_.Damage(hitInfo.damage);
 	if (!isDamaged) return false;
 
-	// €‚ñ‚Å‚¢‚È‚¯‚ê‚ÎA•”ˆÊ‚ÌƒQ[ƒWˆ—
+	// æ­»ã‚“ã§ã„ãªã‘ã‚Œã°ã€éƒ¨ä½ã®ã‚²ãƒ¼ã‚¸å‡¦ç†
 	if (!health_.IsDead())
 	{
 		AddPartDamage(FindPart(hitInfo.hurtbox), static_cast<float>(hitInfo.damage));
 	}
 
-	// “–‚½‚Á‚½ˆÊ’u‚É‰Î‰Ô‚ğo‚·
+	// å½“ãŸã£ãŸä½ç½®ã«ç«èŠ±ã‚’å‡ºã™
 	EffectManager::GetInstance()->Play(EFFECT_ID::HIT_SPARK, hitInfo.hitPos);
 	
-	// SE‚ğÄ¶
+	// SEã‚’å†ç”Ÿ
 	AudioManager::GetInstance()->PlaySE(SOUND_ID::SE_PLAYER_SWING_1);
 	
-	// ƒqƒbƒgƒXƒgƒbƒv
+	// ãƒ’ãƒƒãƒˆã‚¹ãƒˆãƒƒãƒ—
 	hitStop_->Start(HIT_STOP_FRAME);
 
 	return true;
@@ -273,22 +273,22 @@ bool Boss::OnHit(const HitInfo& hitInfo)
 
 bool Boss::IsDead(void) const
 {
-	// €–SƒXƒe[ƒg‚Å‚È‚¯‚ê‚ÎAI‚í‚Á‚Ä‚¢‚È‚¢
+	// æ­»äº¡ã‚¹ãƒ†ãƒ¼ãƒˆã§ãªã‘ã‚Œã°ã€çµ‚ã‚ã£ã¦ã„ãªã„
 	if (state_.GetStateId() != BOSS_STATE::DEAD) return false;
 
-	// ƒAƒjƒ[ƒVƒ‡ƒ“‚ªÅŒã‚Ü‚ÅÄ¶‚µ‚½‚©
+	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ãŒæœ€å¾Œã¾ã§å†ç”Ÿã—ãŸã‹
 	return animationController_->IsEnd();
 }
 
 void Boss::StartAttack(void)
 {
-	// UŒ‚‚ª‘I‚Î‚ê‚Ä‚¢‚È‚¯‚ê‚Î‰½‚à‚µ‚È‚¢
+	// æ”»æ’ƒãŒé¸ã°ã‚Œã¦ã„ãªã‘ã‚Œã°ä½•ã‚‚ã—ãªã„
 	if (nextAttackId_ == BOSS_ATTACK_ID::NONE) return;
 
-	// ­‚µ‚¸‚ê‚Ä‚¢‚Ä‚àAUŒ‚‚ÌÅ‰‚ÉƒvƒŒƒCƒ„[‚Ì•û‚ÖŒü‚«’¼‚é
+	// å°‘ã—ãšã‚Œã¦ã„ã¦ã‚‚ã€æ”»æ’ƒã®æœ€åˆã«ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®æ–¹ã¸å‘ãç›´ã‚‹
 	FacePlayer();
 
-	// g‚¤UŒ‚‚Ìƒf[ƒ^
+	// ä½¿ã†æ”»æ’ƒã®ãƒ‡ãƒ¼ã‚¿
 	const AttackParam& param = attackParams_[static_cast<int>(nextAttackId_)];
 
 	int windupAnim = param.animType;
@@ -297,7 +297,7 @@ void Boss::StartAttack(void)
 		windupAnim = param.windupAnimType;
 	}
 
-	// UŒ‚ƒAƒjƒ[ƒVƒ‡ƒ“‚ğÄ¶
+	// æ”»æ’ƒã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’å†ç”Ÿ
 	AnimationController::PlayParam playParam;
 	playParam.isLoop = false;
 	playParam.blendFrame = 10;
@@ -343,16 +343,16 @@ std::vector<const Pushbox*> Boss::GetPushboxes(void) const
 
 bool Boss::SelectAttack(void)
 {
-	// ‹——£‚ğ‘ª‚é
+	// è·é›¢ã‚’æ¸¬ã‚‹
 	float distance = CalcDistanceToPlayer();
 
-	// ƒvƒŒƒCƒ„[‚ª‚Ç‚¿‚ç‘¤‚É‚¢‚é‚©
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒã©ã¡ã‚‰å´ã«ã„ã‚‹ã‹
 	targetSide_ = CalcSideToPlayer();
 
-	// UŒ‚‚ğ‘I‘ğ
+	// æ”»æ’ƒã‚’é¸æŠ
 	nextAttackId_ = attackSelector_.Select(distance);
 
-	// UŒ‚‚ğ‘I‚×‚½‚©
+	// æ”»æ’ƒã‚’é¸ã¹ãŸã‹
 	if (nextAttackId_ != BOSS_ATTACK_ID::NONE) return true;
 
 	return false;
@@ -365,28 +365,28 @@ void Boss::SetAttackActive(bool isActive)
 
 float Boss::CalcTurnRadToPlayer(void) const
 {
-	// ƒvƒŒƒCƒ„[‚ª‚¢‚È‚¯‚ê‚Î‰ñ‚³‚È‚¢
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒã„ãªã‘ã‚Œã°å›ã•ãªã„
 	if (player_ == nullptr) return 0.0f;
 
-	// ƒ{ƒX‚©‚çƒvƒŒƒCƒ„[‚Ö‚ÌƒxƒNƒgƒ‹
+	// ãƒœã‚¹ã‹ã‚‰ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã¸ã®ãƒ™ã‚¯ãƒˆãƒ«
 	VECTOR toPlayerVec = VSub(player_->GetPos(), pos_);
 	toPlayerVec.y = 0.0f;
 
-	// “¯‚¶ˆÊ’u‚É‚¢‚½‚ç‰ñ‚³‚È‚¢
+	// åŒã˜ä½ç½®ã«ã„ãŸã‚‰å›ã•ãªã„
 	if (Math::EqualsVZero(toPlayerVec)) return 0.0f;
 
-	// ƒ{ƒX‚ª¡Œü‚¢‚Ä‚¢‚éŒü‚«
+	// ãƒœã‚¹ãŒä»Šå‘ã„ã¦ã„ã‚‹å‘ã
 	VECTOR bossForward = moveDir_;
 	bossForward.y = 0.0f;
 
-	// Œü‚«‚ªo‚¹‚È‚¢‚È‚ç‰ñ‚³‚È‚¢
+	// å‘ããŒå‡ºã›ãªã„ãªã‚‰å›ã•ãªã„
 	if (Math::EqualsVZero(bossForward)) return 0.0f;
 
-	// ³–Ê‚ÌŠp“x‚ÆƒvƒŒƒCƒ„[‚ª‚¢‚é•ûŒü‚ÌŠp“x
+	// æ­£é¢ã®è§’åº¦ã¨ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒã„ã‚‹æ–¹å‘ã®è§’åº¦
 	float forwardRad = atan2f(bossForward.x, bossForward.z);
 	float toPlayerRad = atan2f(toPlayerVec.x, toPlayerVec.z);
 
-	// ·‚ğ -ƒÎ‚©‚çƒÎ‚Ì”ÍˆÍ‚É‚»‚ë‚¦‚é
+	// å·®ã‚’ -Ï€ã‹ã‚‰Ï€ã®ç¯„å›²ã«ãã‚ãˆã‚‹
 	return Math::NormalizeAngle(toPlayerRad - forwardRad);
 }
 
@@ -413,13 +413,13 @@ void Boss::AddPartDamage(ColliderPart* part, float damage)
 {
 	if (part == nullptr) return;
 
-	// ‹¯‚İ’†‚ÍA‚Ç‚¿‚ç‚ÌƒQ[ƒW‚à—­‚ß‚È‚¢
+	// æ€¯ã¿ä¸­ã¯ã€ã©ã¡ã‚‰ã®ã‚²ãƒ¼ã‚¸ã‚‚æºœã‚ãªã„
 	if (state_.GetStateId() == BOSS_STATE::FLINCH) return;
 
-	// Œû‚È‚ç‹¯‚İƒQ[ƒWA‚»‚¤‚Å‚È‚¯‚ê‚ÎŒûƒQ[ƒW
+	// å‚·å£ãªã‚‰æ€¯ã¿ã‚²ãƒ¼ã‚¸ã€ãã†ã§ãªã‘ã‚Œã°å‚·å£ã‚²ãƒ¼ã‚¸
 	if (part->IsWound())
 	{
-		// ‹ó’†ƒuƒŒƒX’†‚Í‹¯‚Ü‚È‚¢i‹ó’†‚Å’nã‚Ì‹¯‚İƒAƒjƒ‚É‚È‚ç‚È‚¢‚æ‚¤‚Éj
+		// ç©ºä¸­ãƒ–ãƒ¬ã‚¹ä¸­ã¯æ€¯ã¾ãªã„ï¼ˆç©ºä¸­ã§åœ°ä¸Šã®æ€¯ã¿ã‚¢ãƒ‹ãƒ¡ã«ãªã‚‰ãªã„ã‚ˆã†ã«ï¼‰
 		bool isFlyFire = state_.GetStateId() == BOSS_STATE::ATTACK
 			&& nextAttackId_ == BOSS_ATTACK_ID::FLY_FIRE;
 		if (isFlyFire) return;
@@ -433,10 +433,10 @@ void Boss::AddPartDamage(ColliderPart* part, float damage)
 
 void Boss::EndFlinch(void)
 {
-	// ‹¯‚İƒQ[ƒW‚ğ‹ó‚É‚·‚é
+	// æ€¯ã¿ã‚²ãƒ¼ã‚¸ã‚’ç©ºã«ã™ã‚‹
 	flinchGauge_.Sub(flinchGauge_.GetMax());
 
-	// Œû‚ğ‘S•”•Â‚¶‚ÄA‚Ü‚½‚ğì‚é‚Æ‚±‚ë‚©‚çn‚ß‚é
+	// å‚·å£ã‚’å…¨éƒ¨é–‰ã˜ã¦ã€ã¾ãŸå‚·ã‚’ä½œã‚‹ã¨ã“ã‚ã‹ã‚‰å§‹ã‚ã‚‹
 	for (auto& part : parts_)
 	{
 		if (part->IsWound()) part->CloseWound();
@@ -456,20 +456,20 @@ void Boss::InitTransform(void)
 			ResourceManager::SRC::BOSS);
 	}
 
-	// ƒ‚ƒfƒ‹‚ÌŠp“x
+	// ãƒ¢ãƒ‡ãƒ«ã®è§’åº¦
 	angle_ = { 0.0f, Math::Deg2Rad(INIT_ANGLE_DEG_Y), 0.0f };
 	localAngle_ = { 0.0f, Math::Deg2Rad(180.0f), 0.0f };
 
-	// Šp“x‚©‚ç•ûŒü‚É•ÏŠ·‚·‚é
+	// è§’åº¦ã‹ã‚‰æ–¹å‘ã«å¤‰æ›ã™ã‚‹
 	moveDir_ = { sinf(angle_.y), 0.0f, cosf(angle_.y) };
 
-	// s—ñ‚Ì‡¬(q, e‚Æw’è‚·‚é‚ÆeËq‚Ì‡‚É“K—p‚³‚ê‚é)
+	// è¡Œåˆ—ã®åˆæˆ(å­, è¦ªã¨æŒ‡å®šã™ã‚‹ã¨è¦ªâ‡’å­ã®é †ã«é©ç”¨ã•ã‚Œã‚‹)
 	MATRIX mat = Matrix::Multiplication(localAngle_, angle_);
 
-	// ‰ñ“]s—ñ‚ğƒ‚ƒfƒ‹‚É”½‰f
+	// å›è»¢è¡Œåˆ—ã‚’ãƒ¢ãƒ‡ãƒ«ã«åæ˜ 
 	MV1SetRotationMatrix(modelId_, mat);
 
-	// ƒ‚ƒfƒ‹‚ÌˆÊ’uİ’è
+	// ãƒ¢ãƒ‡ãƒ«ã®ä½ç½®è¨­å®š
 	pos_ = INIT_POS;
 	MV1SetPosition(modelId_, pos_);
 
@@ -478,24 +478,24 @@ void Boss::InitTransform(void)
 
 void Boss::InitCollider(void)
 {
-	// ‘«Œ³‚Ìü•ª(’n–Ê”»’è)
+	// è¶³å…ƒã®ç·šåˆ†(åœ°é¢åˆ¤å®š)
 	groundLine_ = new ColliderLine(
 		ColliderBase::TAG::ENEMY, &pos_, LINE_START_POS, LINE_END_POS);
 
-	// ‘Ì‚ÌƒJƒvƒZƒ‹(•Ç”»’è)
+	// ä½“ã®ã‚«ãƒ—ã‚»ãƒ«(å£åˆ¤å®š)
 	bodyCapsule_ = new ColliderCapsule(
 		ColliderBase::TAG::ENEMY, &pos_, START_CAPSULE_POS, END_CAPSULE_POS, CAPSULE_RADIUS);
 
-	// •”ˆÊ‚²‚Æ‚Ì“–‚½‚è”»’è
+	// éƒ¨ä½ã”ã¨ã®å½“ãŸã‚Šåˆ¤å®š
 	InitParts();
 
-	// ‰Ÿ‚µo‚µ—p‚ÌƒJƒvƒZƒ‹
+	// æŠ¼ã—å‡ºã—ç”¨ã®ã‚«ãƒ—ã‚»ãƒ«
 	InitPushboxes();
 }
 
 void Boss::InitAnimation(void)
 {
-	// ƒ‚ƒfƒ‹ƒAƒjƒ[ƒVƒ‡ƒ“§Œä‚Ì‰Šú‰»
+	// ãƒ¢ãƒ‡ãƒ«ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³åˆ¶å¾¡ã®åˆæœŸåŒ–
 	animationController_ = new AnimationController(modelId_);
 
 	AddAnimation(ANIM_TYPE::BITE, ResourceManager::SRC::BOSS_ANIM_BITE_1, ANIMATION_SPEED);
@@ -524,14 +524,14 @@ void Boss::InitAnimation(void)
 	animationController_->SetCancelRootMove(static_cast<int>(ANIM_TYPE::TURNLEFT));
 	animationController_->SetCancelRootMove(static_cast<int>(ANIM_TYPE::TURNRIGHT));
 
-	// ù‰ñƒAƒjƒ‚Í˜‚Ì‰ñ“]‚ğ‘Å‚¿Á‚µAŒü‚«‚ÍƒR[ƒh‚Å‰ñ‚·
+	// æ—‹å›ã‚¢ãƒ‹ãƒ¡ã¯è…°ã®å›è»¢ã‚’æ‰“ã¡æ¶ˆã—ã€å‘ãã¯ã‚³ãƒ¼ãƒ‰ã§å›ã™
 	animationController_->SetCancelRootRot(static_cast<int>(ANIM_TYPE::TURNLEFT));
 	animationController_->SetCancelRootRot(static_cast<int>(ANIM_TYPE::TURNRIGHT));
 }
 
 void Boss::InitPost(void)
 {
-	// ƒXƒe[ƒg‚Ì’Ç‰Á
+	// ã‚¹ãƒ†ãƒ¼ãƒˆã®è¿½åŠ 
 	state_.Register(BOSS_STATE::IDLE, std::make_unique<BossIdleState>());
 	state_.Register(BOSS_STATE::ATTACK, std::make_unique<BossAttackState>());
 	state_.Register(BOSS_STATE::DEAD, std::make_unique<BossDeadState>());
@@ -540,14 +540,14 @@ void Boss::InitPost(void)
 
 	state_.Start(BOSS_STATE::IDLE);
 
-	// HP‚ğ–ƒ^ƒ“‚É‚µ‚ÄA0‚É‚È‚Á‚½‚Æ‚«‚Ì’Ê’mæ‚ğ“o˜^‚·‚é
+	// HPã‚’æº€ã‚¿ãƒ³ã«ã—ã¦ã€0ã«ãªã£ãŸã¨ãã®é€šçŸ¥å…ˆã‚’ç™»éŒ²ã™ã‚‹
 	health_.Init(MAX_HP);
 	health_.SetOnDead([this]() { OnDead(); });
 
-	// UŒ‚ƒpƒ‰ƒ[ƒ^‚Ìİ’è
+	// æ”»æ’ƒãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ã®è¨­å®š
 	InitAttackParam();
 
-	// UŒ‚‚Ì”»’è‚Ìƒ{[ƒ“‚ğ€”õ
+	// æ”»æ’ƒã®åˆ¤å®šã®ãƒœãƒ¼ãƒ³ã‚’æº–å‚™
 	InitAttackSegments();
 
 	GaugeParam flinchParam;
@@ -586,19 +586,19 @@ void Boss::InitPushboxes(void)
 
 void Boss::OnDead(void)
 {
-	// €–S‚ÍŠO•”‚©‚çØ‚è‘Ö‚¦‚ğˆË—Š
+	// æ­»äº¡ã¯å¤–éƒ¨ã‹ã‚‰åˆ‡ã‚Šæ›¿ãˆã‚’ä¾é ¼
 	state_.RequestState(BOSS_STATE::DEAD);
 }
 
 void Boss::InitAttackParam(void)
 {
-	// Šš‚İ‚Â‚«
+	// å™›ã¿ã¤ã
 	// ---------------------------------------
 	AttackParam& bite = attackParams_[static_cast<int>(BOSS_ATTACK_ID::BITE)];
 	bite.animType = static_cast<int>(ANIM_TYPE::BITE);
 	bite.damage = 10;
 
-	// “ª‚ÌƒJƒvƒZƒ‹
+	// é ­ã®ã‚«ãƒ—ã‚»ãƒ«
 	AttackHitVolume headVolume;
 	headVolume.startFrameName = "Jaw";
 	headVolume.endFrameName = "Tongue_3";
@@ -607,49 +607,49 @@ void Boss::InitAttackParam(void)
 	headVolume.activeEnd = 43.0f;
 	bite.hitVolumes.push_back(headVolume);
 
-	// —­‚ß‚ÆŒ„
+	// æºœã‚ã¨éš™
 	bite.windupFrame = 35;
 	bite.recoveryFrame = 20;
 
-	// “Ëi
+	// çªé€²
 	// ---------------------------------------
 	AttackParam& rush = attackParams_[static_cast<int>(BOSS_ATTACK_ID::RUSH)];
 	rush.animType = static_cast<int>(ANIM_TYPE::RUN);
 	rush.damage = 20;
 
-	// “ª‚ÌƒJƒvƒZƒ‹
+	// é ­ã®ã‚«ãƒ—ã‚»ãƒ«
 	AttackHitVolume rushHeadVolume;
 	rushHeadVolume.startFrameName = "Jaw";
 	rushHeadVolume.endFrameName = "Tongue_3";
 	rushHeadVolume.radius = 100.0f;
 	rush.hitVolumes.push_back(rushHeadVolume);
 
-	// “·‚ÌƒJƒvƒZƒ‹
+	// èƒ´ã®ã‚«ãƒ—ã‚»ãƒ«
 	AttackHitVolume rushBodyVolume;
 	rushBodyVolume.startFrameName = "Chest";
 	rushBodyVolume.endFrameName = "Tail_01";
 	rushBodyVolume.radius = 160.0f;
 	rush.hitVolumes.push_back(rushBodyVolume);
 
-	// —­‚ß‚ÆŒ„
+	// æºœã‚ã¨éš™
 	rush.windupFrame = 60;
 	rush.windupAnimRate = 0.2f;
 	rush.recoveryFrame = 100;
 	rush.isManualActive = true;
 
-	// ”í’eƒŠƒAƒNƒVƒ‡ƒ“‚Æ‚«”ò‚Î‚µ—Ê
+	// è¢«å¼¾ãƒªã‚¢ã‚¯ã‚·ãƒ§ãƒ³ã¨å¹ãé£›ã°ã—é‡
 	rush.reaction = HIT_REACTION::KNOCKBACK;
 	rush.knockbackSpeed = 50.0f;
 	rush.knockbackSideRate = 1.5f;
 
-	// K”ö‘Å‚¿•t‚¯i¶‰Ej
+	// å°»å°¾æ‰“ã¡ä»˜ã‘ï¼ˆå·¦å³ï¼‰
 	// ---------------------------------------
 	AttackParam& tailRight = attackParams_[static_cast<int>(BOSS_ATTACK_ID::TAIL_RIGHT)];
 	tailRight.animType = static_cast<int>(ANIM_TYPE::TAIL_1);
 	tailRight.damage = 10;
 	tailRight.knockbackSide = KNOCKBACK_SIDE::LEFT;
 
-	// K”ö‘S‘Ì‚ÌƒJƒvƒZƒ‹
+	// å°»å°¾å…¨ä½“ã®ã‚«ãƒ—ã‚»ãƒ«
 	AttackHitVolume tailVolume;
 	tailVolume.startFrameName = "Tail_01";
 	tailVolume.endFrameName = "Tail_09";
@@ -658,11 +658,11 @@ void Boss::InitAttackParam(void)
 	tailVolume.activeEnd = 31.0f;
 	tailRight.hitVolumes.push_back(tailVolume);
 
-	// —­‚ß‚ÆŒ„
+	// æºœã‚ã¨éš™
 	tailRight.windupFrame = 23;
 	tailRight.recoveryFrame = 10;
 
-	// ”í’eƒŠƒAƒNƒVƒ‡ƒ“‚Æ‚«”ò‚Î‚µ—Ê
+	// è¢«å¼¾ãƒªã‚¢ã‚¯ã‚·ãƒ§ãƒ³ã¨å¹ãé£›ã°ã—é‡
 	tailRight.reaction = HIT_REACTION::KNOCKBACK;
 	tailRight.knockbackSpeed = 30.0f;
 	tailRight.knockbackSideRate = 0.7f;
@@ -674,27 +674,27 @@ void Boss::InitAttackParam(void)
 
 	tailLeft.hitVolumes.push_back(tailVolume);
 
-	// —­‚ß‚ÆŒ„
+	// æºœã‚ã¨éš™
 	tailLeft.windupFrame = 23;
 	tailLeft.recoveryFrame = 10;
 
-	// ”í’eƒŠƒAƒNƒVƒ‡ƒ“‚Æ‚«”ò‚Î‚µ—Ê
+	// è¢«å¼¾ãƒªã‚¢ã‚¯ã‚·ãƒ§ãƒ³ã¨å¹ãé£›ã°ã—é‡
 	tailLeft.reaction = HIT_REACTION::KNOCKBACK;
 	tailLeft.knockbackSpeed = 30.0f;
 	tailLeft.knockbackSideRate = 0.7f;
 
-	// ’P”­ƒuƒŒƒX
+	// å˜ç™ºãƒ–ãƒ¬ã‚¹
 	// ---------------------------------------
 	AttackParam& fireball = attackParams_[static_cast<int>(BOSS_ATTACK_ID::FIRE_BALL)];
 	fireball.animType = static_cast<int>(ANIM_TYPE::FIRE_BALL);
 	fireball.damage = 20;
 
-	// —­‚ß‚ÆŒ„
+	// æºœã‚ã¨éš™
 	fireball.windupFrame = 60;
 	fireball.recoveryFrame = 100;
 	fireball.isManualActive = true;
 
-	// ‹ó’†ƒuƒŒƒX
+	// ç©ºä¸­ãƒ–ãƒ¬ã‚¹
 	// ---------------------------------------
 	AttackParam& flyFire = attackParams_[static_cast<int>(BOSS_ATTACK_ID::FLY_FIRE)];
 	flyFire.windupAnimType = static_cast<int>(ANIM_TYPE::TAKEOFF);
@@ -702,12 +702,12 @@ void Boss::InitAttackParam(void)
 	flyFire.recoveryAnimType = static_cast<int>(ANIM_TYPE::TOLAND);
 	flyFire.damage = 30;
 
-	// —­‚ß‚ÆŒ„
+	// æºœã‚ã¨éš™
 	flyFire.windupFrame = 70;
 	flyFire.recoveryFrame = 60;
 	flyFire.isManualActive = true;
 
-	// ”ò‚Ñ‚Â‚«Šš‚İ‚Â‚«
+	// é£›ã³ã¤ãå™›ã¿ã¤ã
 	// ---------------------------------------
 	AttackParam& leapBite = attackParams_[static_cast<int>(BOSS_ATTACK_ID::LEAP_BITE)];
 	leapBite.animType = static_cast<int>(ANIM_TYPE::BITE_LEAP);
@@ -715,19 +715,19 @@ void Boss::InitAttackParam(void)
 	headVolume.activeStart = 32.0f;
 	headVolume.activeEnd = 36.0f;
 
-	// “ª‚ÌƒJƒvƒZƒ‹
+	// é ­ã®ã‚«ãƒ—ã‚»ãƒ«
 	leapBite.hitVolumes.push_back(headVolume);
 
-	// —­‚ß‚ÆŒ„
+	// æºœã‚ã¨éš™
 	leapBite.windupFrame = 23;
 	leapBite.recoveryFrame = 20;
 
-	// ”í’eƒŠƒAƒNƒVƒ‡ƒ“‚Æ‚«”ò‚Î‚µ—Ê
+	// è¢«å¼¾ãƒªã‚¢ã‚¯ã‚·ãƒ§ãƒ³ã¨å¹ãé£›ã°ã—é‡
 	leapBite.reaction = HIT_REACTION::KNOCKBACK;
 	leapBite.knockbackSpeed = 30.0f;
 	leapBite.knockbackSideRate = 0.7f;
 
-	// UŒ‚‚²‚Æ‚Ì“®‚«
+	// æ”»æ’ƒã”ã¨ã®å‹•ã
 	attackActions_[static_cast<int>(BOSS_ATTACK_ID::BITE)] = std::make_unique<BossBiteAction>();
 	attackActions_[static_cast<int>(BOSS_ATTACK_ID::RUSH)] = std::make_unique<BossRushAction>();
 	attackActions_[static_cast<int>(BOSS_ATTACK_ID::TAIL_RIGHT)] = std::make_unique<BossTailSwipeAction>();
@@ -747,35 +747,35 @@ void Boss::InitAttackSegments(void)
 
 void Boss::InitSegmentsOfAttack(int attackIndex)
 {
-	// ‚±‚ÌUŒ‚‚Ìƒf[ƒ^
+	// ã“ã®æ”»æ’ƒã®ãƒ‡ãƒ¼ã‚¿
 	const AttackParam& param = attackParams_[attackIndex];
 
-	// ‚±‚ÌUŒ‚‚Ì”»’è‚Ìƒ{[ƒ“i”»’è‚Ì”‚¾‚¯—pˆÓ‚·‚éj
+	// ã“ã®æ”»æ’ƒã®åˆ¤å®šã®ãƒœãƒ¼ãƒ³ï¼ˆåˆ¤å®šã®æ•°ã ã‘ç”¨æ„ã™ã‚‹ï¼‰
 	std::vector<BoneSegment>& segments = attackSegments_[attackIndex];
 	segments.resize(param.hitVolumes.size());
 
 	for (int volumeIndex = 0; volumeIndex < static_cast<int>(param.hitVolumes.size()); volumeIndex++)
 	{
-		// ‚±‚Ì”»’è‚Ìƒ{[ƒ“–¼
+		// ã“ã®åˆ¤å®šã®ãƒœãƒ¼ãƒ³å
 		const AttackHitVolume& volume = param.hitVolumes[volumeIndex];
 
-		// ƒ{[ƒ“‚ğ’T‚·
+		// ãƒœãƒ¼ãƒ³ã‚’æ¢ã™
 		segments[volumeIndex].Init(modelId_, volume.startFrameName, volume.endFrameName);
 	}
 }
 
 void Boss::UpdateAttackCapsules(void)
 {
-	// UŒ‚’†‚Å‚È‚¯‚ê‚Î‰½‚à‚µ‚È‚¢
+	// æ”»æ’ƒä¸­ã§ãªã‘ã‚Œã°ä½•ã‚‚ã—ãªã„
 	if (!attackController_.IsAttacking()) return;
 	if (nextAttackId_ == BOSS_ATTACK_ID::NONE) return;
 
-	// ¡‚ÌUŒ‚‚Ì”»’è‚Ìƒ{[ƒ“
+	// ä»Šã®æ”»æ’ƒã®åˆ¤å®šã®ãƒœãƒ¼ãƒ³
 	std::vector<BoneSegment>& segments = attackSegments_[static_cast<int>(nextAttackId_)];
 
 	for (int volumeIndex = 0; volumeIndex < static_cast<int>(segments.size()); volumeIndex++)
 	{
-		// ¡‚ÌƒAƒjƒ‚Ìƒ{[ƒ“ˆÊ’u‚ğæ‚Á‚ÄAƒJƒvƒZƒ‹‚É“n‚·
+		// ä»Šã®ã‚¢ãƒ‹ãƒ¡ã®ãƒœãƒ¼ãƒ³ä½ç½®ã‚’å–ã£ã¦ã€ã‚«ãƒ—ã‚»ãƒ«ã«æ¸¡ã™
 		segments[volumeIndex].Update();
 		attackController_.SetCapsulePos(
 			volumeIndex, segments[volumeIndex].GetStartPos(), segments[volumeIndex].GetEndPos());
@@ -784,26 +784,26 @@ void Boss::UpdateAttackCapsules(void)
 
 void Boss::UpdateFireballs(void)
 {
-	// ‘S•”‚Ì‰Î‚Ì‹Ê‚ği‚ß‚é
+	// å…¨éƒ¨ã®ç«ã®ç‰ã‚’é€²ã‚ã‚‹
 	for (auto& fireball : fireballs_)
 	{
 		fireball->Update();
 	}
 
-	// Á‚¦‚½‰Î‚Ì‹Ê‚ğŒã‚ë‚ÉŠñ‚¹‚ÄA‚»‚Ìæ“ª‚ÌˆÊ’u‚ğó‚¯æ‚é
+	// æ¶ˆãˆãŸç«ã®ç‰ã‚’å¾Œã‚ã«å¯„ã›ã¦ã€ãã®å…ˆé ­ã®ä½ç½®ã‚’å—ã‘å–ã‚‹
 	auto removeBegin = std::remove_if(fireballs_.begin(), fireballs_.end(),
 		[](const std::unique_ptr<BossFireball>& fireball)
 		{
 			return !fireball->IsAlive();
 		});
 
-	// Œã‚ë‚ÉŠñ‚¹‚½•ª‚ğˆê——‚©‚çÁ‚·
+	// å¾Œã‚ã«å¯„ã›ãŸåˆ†ã‚’ä¸€è¦§ã‹ã‚‰æ¶ˆã™
 	fireballs_.erase(removeBegin, fireballs_.end());
 }
 
 bool Boss::ShouldTurnToPlayer(void) const
 {
-	// ³–Ê‚É‚¢‚é‚Ì‚ÅAU‚èŒü‚©‚È‚¢
+	// æ­£é¢ã«ã„ã‚‹ã®ã§ã€æŒ¯ã‚Šå‘ã‹ãªã„
 	if (targetSide_ == TARGET_SIDE::FRONT) return false;
 
 	return true;
@@ -811,31 +811,31 @@ bool Boss::ShouldTurnToPlayer(void) const
 
 void Boss::FacePlayer(void)
 {
-	// ƒvƒŒƒCƒ„[‚ª‚¢‚È‚¯‚ê‚Î‰½‚à‚µ‚È‚¢
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒã„ãªã‘ã‚Œã°ä½•ã‚‚ã—ãªã„
 	if (player_ == nullptr) return;
 
-	// ƒ{ƒX‚©‚çƒvƒŒƒCƒ„[‚Ö‚ÌƒxƒNƒgƒ‹
+	// ãƒœã‚¹ã‹ã‚‰ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã¸ã®ãƒ™ã‚¯ãƒˆãƒ«
 	VECTOR dir = VSub(player_->GetPos(), pos_);
 
-	// ¶‰E‚ÌŠp“x‚¾‚¯ˆµ‚¤‚½‚ßAã‰º‚Ì¬•ª‚ğ0‚É‚·‚é
+	// å·¦å³ã®è§’åº¦ã ã‘æ‰±ã†ãŸã‚ã€ä¸Šä¸‹ã®æˆåˆ†ã‚’0ã«ã™ã‚‹
 	dir.y = 0.0f;
 
-	// “¯‚¶ˆÊ’u‚É‚¢‚½‚çAŒü‚«‚ğ•Ï‚¦‚È‚¢
+	// åŒã˜ä½ç½®ã«ã„ãŸã‚‰ã€å‘ãã‚’å¤‰ãˆãªã„
 	if (Math::EqualsVZero(dir)) return;
 
-	// Œü‚«‚ğ•Ï‚¦‚é
+	// å‘ãã‚’å¤‰ãˆã‚‹
 	moveDir_ = VNorm(dir);
 }
 
 float Boss::CalcDistanceToPlayer(void) const
 {
-	// ƒvƒŒƒCƒ„[‚ª‚¢‚È‚¯‚ê‚ÎA‚Ç‚ÌUŒ‚‚à“Í‚©‚È‚¢‰“‚¢‚Æ‚±‚ë‚ğİ’è‚·‚é
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒã„ãªã‘ã‚Œã°ã€ã©ã®æ”»æ’ƒã‚‚å±Šã‹ãªã„é ã„ã¨ã“ã‚ã‚’è¨­å®šã™ã‚‹
 	if (player_ == nullptr) return (std::numeric_limits<float>::max)();
 
 	VECTOR playerPos = player_->GetPos();
 	VECTOR bossPos = pos_;
 
-	// XZ‚Å‹——£‚ğo‚·‚½‚ßAY²‚Í0.0‚†‚É‚·‚é
+	// XZã§è·é›¢ã‚’å‡ºã™ãŸã‚ã€Yè»¸ã¯0.0ï½†ã«ã™ã‚‹
 	playerPos.y = bossPos.y = 0.0f;
 
 	return static_cast<float>(Math::Distance(playerPos, bossPos));
@@ -843,49 +843,49 @@ float Boss::CalcDistanceToPlayer(void) const
 
 TARGET_SIDE Boss::CalcSideToPlayer(void) const
 {
-	// ”»’è‚Å‚«‚È‚¢‚Ì‚ÅA‘O‚É‚¢‚éˆµ‚¢‚É‚·‚é
+	// åˆ¤å®šã§ããªã„ã®ã§ã€å‰ã«ã„ã‚‹æ‰±ã„ã«ã™ã‚‹
 	if (player_ == nullptr) return TARGET_SIDE::FRONT;
 
-	// ƒ{ƒX‚©‚çƒvƒŒƒCƒ„[‚Ö‚ÌƒxƒNƒgƒ‹‚ğì‚é
+	// ãƒœã‚¹ã‹ã‚‰ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã¸ã®ãƒ™ã‚¯ãƒˆãƒ«ã‚’ä½œã‚‹
 	VECTOR playerPos = player_->GetPos();
 	VECTOR dir = VSub(playerPos, pos_);
 
-	// ¶‰E‚ÌŠp“x‚¾‚¯ˆµ‚¤‚½‚ßAã‰º‚Ì¬•ª‚ğ0‚É‚·‚é
+	// å·¦å³ã®è§’åº¦ã ã‘æ‰±ã†ãŸã‚ã€ä¸Šä¸‹ã®æˆåˆ†ã‚’0ã«ã™ã‚‹
 	dir.y = 0.0f;
 
-	// •ûŒü‚ªo‚¹‚È‚¢‚Ì‚ÅA‘O‚É‚¢‚éˆµ‚¢‚É‚·‚é
+	// æ–¹å‘ãŒå‡ºã›ãªã„ã®ã§ã€å‰ã«ã„ã‚‹æ‰±ã„ã«ã™ã‚‹
 	if (Math::EqualsVZero(dir)) return TARGET_SIDE::FRONT;
 
-	// ƒ{ƒX‚©‚çƒvƒŒƒCƒ„[‚Ö‚ÌŒü‚«
+	// ãƒœã‚¹ã‹ã‚‰ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã¸ã®å‘ã
 	VECTOR toPlayerDir = VNorm(dir);
 
-	// ƒ{ƒX‚ª¡Œü‚¢‚Ä‚¢‚éŒü‚«
+	// ãƒœã‚¹ãŒä»Šå‘ã„ã¦ã„ã‚‹å‘ã
 	VECTOR bossForwardFlat = moveDir_;
 	bossForwardFlat.y = 0.0f;
 
-	// •ûŒü‚ªo‚¹‚È‚¢‚Ì‚ÅA‘O‚É‚¢‚éˆµ‚¢‚É‚·‚é
+	// æ–¹å‘ãŒå‡ºã›ãªã„ã®ã§ã€å‰ã«ã„ã‚‹æ‰±ã„ã«ã™ã‚‹
 	if (Math::EqualsVZero(bossForwardFlat)) return TARGET_SIDE::FRONT;
 	VECTOR bossForward = VNorm(bossForwardFlat);
 
-	// ƒ{ƒX‚Ì³–Ê‚ÆƒvƒŒƒCƒ„[‚Ö‚ÌŒü‚«‚ª‚Ç‚ê‚¾‚¯‚»‚ë‚Á‚Ä‚¢‚é‚©
+	// ãƒœã‚¹ã®æ­£é¢ã¨ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã¸ã®å‘ããŒã©ã‚Œã ã‘ãã‚ã£ã¦ã„ã‚‹ã‹
 	float forwardDot = VDot(toPlayerDir, bossForward);
 
-	// ³–Ê‚Æ‚İ‚È‚·“àÏ‚Ì‰ºŒÀ
+	// æ­£é¢ã¨ã¿ãªã™å†…ç©ã®ä¸‹é™
 	float frontDotMin = cosf(Math::Deg2Rad(FRONT_ANGLE_DEG));
 	
-	// // ³–Ê‚ÌŠp“xˆÈ“à‚É‚¢‚é‚Ì‚ÅA³–Ê
+	// // æ­£é¢ã®è§’åº¦ä»¥å†…ã«ã„ã‚‹ã®ã§ã€æ­£é¢
 	if (forwardDot >= frontDotMin) return TARGET_SIDE::FRONT;
 
-	// Œã‚ë‚Æ‚İ‚È‚·“àÏ‚ÌãŒÀ
+	// å¾Œã‚ã¨ã¿ãªã™å†…ç©ã®ä¸Šé™
 	float backDotMax = cosf(Math::Deg2Rad(BACK_ANGLE_DEG));
 
-	// ³–Ê‚©‚ç135‹ˆÈã‚¸‚ê‚Ä‚¢‚é‚Ì‚ÅAŒã‚ë
+	// æ­£é¢ã‹ã‚‰135Â°ä»¥ä¸Šãšã‚Œã¦ã„ã‚‹ã®ã§ã€å¾Œã‚
 	if (forwardDot <= backDotMax) return TARGET_SIDE::BACK;
 
-	// ƒ{ƒX‚Ì³–Ê‚ÆƒvƒŒƒCƒ„[‚Ö‚ÌŒü‚«‚ÌŠOÏ
+	// ãƒœã‚¹ã®æ­£é¢ã¨ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã¸ã®å‘ãã®å¤–ç©
 	VECTOR sideCross = VCross(bossForward, toPlayerDir);
 
-	// Y‚ªƒvƒ‰ƒX‚È‚çAƒvƒŒƒCƒ„[‚Í‰E
+	// YãŒãƒ—ãƒ©ã‚¹ãªã‚‰ã€ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã¯å³
 	if (sideCross.y > 0.0f) return TARGET_SIDE::RIGHT;
 
 	return TARGET_SIDE::LEFT;
@@ -893,13 +893,13 @@ TARGET_SIDE Boss::CalcSideToPlayer(void) const
 
 void Boss::RotateMoveDir(float addRad)
 {
-	// ˆÚ“®•ûŒü‚ğY²‚Ü‚í‚è‚É‰ñ‚·
+	// ç§»å‹•æ–¹å‘ã‚’Yè»¸ã¾ã‚ã‚Šã«å›ã™
 	moveDir_ = VTransform(moveDir_, MGetRotY(addRad));
 }
 
 bool Boss::IsPlayerKnockedDown(void) const
 {
-	// ƒvƒŒƒCƒ„[‚ª‚¢‚È‚¯‚ê‚ÎA“|‚ê‚Ä‚¢‚È‚¢
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒã„ãªã‘ã‚Œã°ã€å€’ã‚Œã¦ã„ãªã„
 	if (player_ == nullptr) return false;
 
 	return player_->IsPlayerKnockedDown();
@@ -907,23 +907,23 @@ bool Boss::IsPlayerKnockedDown(void) const
 
 void Boss::ShootFireball(void)
 {
-	// ƒvƒŒƒCƒ„[‚ª‚¢‚È‚¯‚ê‚ÎŒ‚‚½‚È‚¢
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒã„ãªã‘ã‚Œã°æ’ƒãŸãªã„
 	if (player_ == nullptr) return;
 
-	// Œû‚ÌƒtƒŒ[ƒ€‚ªŒ©‚Â‚©‚Á‚Ä‚¢‚È‚¯‚ê‚ÎŒ‚‚½‚È‚¢
+	// å£ã®ãƒ•ãƒ¬ãƒ¼ãƒ ãŒè¦‹ã¤ã‹ã£ã¦ã„ãªã‘ã‚Œã°æ’ƒãŸãªã„
 	if (mouthFrameIndex_ == -1) return;
 
-	// Œû‚ÌˆÊ’uiƒ[ƒ‹ƒhÀ•Wj
+	// å£ã®ä½ç½®ï¼ˆãƒ¯ãƒ¼ãƒ«ãƒ‰åº§æ¨™ï¼‰
 	VECTOR mouthPos = MV1GetFramePosition(modelId_, mouthFrameIndex_);
 
-	// ‘_‚¤ˆÊ’uiƒvƒŒƒCƒ„[‚Ì‘«Œ³‚©‚ç­‚µãj
+	// ç‹™ã†ä½ç½®ï¼ˆãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®è¶³å…ƒã‹ã‚‰å°‘ã—ä¸Šï¼‰
 	VECTOR aimPos = player_->GetPos();
 	aimPos.y += FIREBALL_AIM_HEIGHT;
 
-	// Œû‚©‚ç‘_‚¤ˆÊ’u‚Ö‚ÌŒü‚«i’·‚³‚ÍBossFireball‚Ì’†‚Å‚»‚ë‚¦‚éj
+	// å£ã‹ã‚‰ç‹™ã†ä½ç½®ã¸ã®å‘ãï¼ˆé•·ã•ã¯BossFireballã®ä¸­ã§ãã‚ãˆã‚‹ï¼‰
 	VECTOR shootDir = VSub(aimPos, mouthPos);
 
-	// ƒ_ƒ[ƒW‚ÍUŒ‚ƒf[ƒ^‚©‚çæ‚é
+	// ãƒ€ãƒ¡ãƒ¼ã‚¸ã¯æ”»æ’ƒãƒ‡ãƒ¼ã‚¿ã‹ã‚‰å–ã‚‹
 	int damage = GetCurrentAttackParam().damage;
 
 	fireballs_.push_back(std::make_unique<BossFireball>(mouthPos, shootDir, damage));

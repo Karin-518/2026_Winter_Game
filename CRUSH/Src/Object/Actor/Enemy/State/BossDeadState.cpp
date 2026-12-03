@@ -1,4 +1,4 @@
-#include "../../../../Audio/AudioManager.h"
+ï»¿#include "../../../../Audio/AudioManager.h"
 #include "../../../Common/AnimationController/AnimationController.h"
 #include "../Boss.h"
 
@@ -8,12 +8,12 @@ void BossDeadState::Enter(Boss& owner)
 {
     AudioManager::GetInstance()->PlaySE(SOUND_ID::SE_BOSS_DEAD);
 
-    // €–SƒAƒjƒ[ƒVƒ‡ƒ“‚ğÄ¶
+    // æ­»äº¡ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’å†ç”Ÿ
     owner.GetAnimationController()->Play(static_cast<int>(Boss::ANIM_TYPE::DEATH), false);
 }
 
 BOSS_STATE BossDeadState::Update(Boss& owner)
 {
-    // €–S‚µ‚½‚çA‚Ù‚©‚ÌƒXƒe[ƒg‚ÉˆÚ‚ç‚È‚¢
+    // æ­»äº¡ã—ãŸã‚‰ã€ã»ã‹ã®ã‚¹ãƒ†ãƒ¼ãƒˆã«ç§»ã‚‰ãªã„
     return BOSS_STATE::NONE;
 }

@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include <DxLib.h>
 
 class ColliderModel;
@@ -7,42 +7,42 @@ class Stage
 {
 public:
 
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	Stage(void);
 
-	// ƒfƒXƒgƒ‰ƒNƒ^
+	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	~Stage(void);
 
-	// ‰Šú‰»
+	// åˆæœŸåŒ–
 	void Init(void);
 
-	// ƒ[ƒh
+	// ãƒ­ãƒ¼ãƒ‰
 	void Load(void);
 
-	// ƒ[ƒhŒã
+	// ãƒ­ãƒ¼ãƒ‰å¾Œ
 	void LoadEnd(void);
 
-	// XV
+	// æ›´æ–°
 	void Update(void);
 	
-	// •`‰æ
+	// æç”»
 	void Draw(void);
 	
-	// ‰ğ•ú
+	// è§£æ”¾
 	void Release(void);
 
-	// ƒXƒe[ƒW‚Ì“–‚½‚è”»’è
+	// ã‚¹ãƒ†ãƒ¼ã‚¸ã®å½“ãŸã‚Šåˆ¤å®š
 	const ColliderModel* GetCollider(void) const { return collider_; }
 
 private:
 
-	// ƒXƒe[ƒWƒ‚ƒfƒ‹‚Ìƒnƒ“ƒhƒ‹ID
+	// ã‚¹ãƒ†ãƒ¼ã‚¸ãƒ¢ãƒ‡ãƒ«ã®ãƒãƒ³ãƒ‰ãƒ«ID
 	int modelId_;
 
-	// ƒXƒe[ƒWƒ‚ƒfƒ‹‚ÌˆÊ’u
+	// ã‚¹ãƒ†ãƒ¼ã‚¸ãƒ¢ãƒ‡ãƒ«ã®ä½ç½®
 	VECTOR pos_;
 
-	// ƒXƒe[ƒW‚Ì“–‚½‚è”»’è
+	// ã‚¹ãƒ†ãƒ¼ã‚¸ã®å½“ãŸã‚Šåˆ¤å®š
 	ColliderModel* collider_;
 };
 

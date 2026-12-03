@@ -1,4 +1,4 @@
-#include "../../Application.h"
+ï»¿#include "../../Application.h"
 #include "../../Audio/AudioManager.h"
 #include "../../Input/InputManager.h"
 #include "../../Common/Collision/Collision.h"
@@ -8,41 +8,41 @@
 
 namespace
 {
-	// ‚Í‚¢
+	// ã¯ã„
 	constexpr RECT YES_RECT = { 250, 250, 500, 310 };
 
-	// ‚¢‚¢‚¦
+	// ã„ã„ãˆ
 	constexpr RECT NO_RECT = { 250, 340, 500, 400 };
 
-	// ‰Šú‘I‘ğ
+	// åˆæœŸé¸æŠ
 	constexpr int DEFAULT_SELECT_INDEX = 1;
 
-	// ‰½‚à‘I‘ğ‚µ‚Ä‚¢‚È‚¢‚Æ‚«‚Ì“Y‚¦š
+	// ä½•ã‚‚é¸æŠã—ã¦ã„ãªã„ã¨ãã®æ·»ãˆå­—
 	constexpr int NO_SELECT_INDEX = -1;
 
-	// –³Œø‚Èƒnƒ“ƒhƒ‹
+	// ç„¡åŠ¹ãªãƒãƒ³ãƒ‰ãƒ«
 	constexpr int INVALID_HANDLE = -1;
 
-	// Šm”FƒƒbƒZ[ƒW‚ÌˆÊ’u
+	// ç¢ºèªãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã®ä½ç½®
 	constexpr int MESSAGE_POS_X = 250;
 	constexpr int MESSAGE_POS_Y = 180;
 
-	// ƒfƒoƒbƒO•\¦‚ÌF
+	// ãƒ‡ãƒãƒƒã‚°è¡¨ç¤ºã®è‰²
 	constexpr unsigned int TEXT_COLOR = 0xffffff;
 	constexpr unsigned int SELECT_COLOR = 0xffffff;
 	constexpr unsigned int UNSELECT_COLOR = 0x808080;
 
-	// ƒfƒoƒbƒO•\¦‚Ì•¶šˆÊ’u
+	// ãƒ‡ãƒãƒƒã‚°è¡¨ç¤ºã®æ–‡å­—ä½ç½®
 	constexpr int TEXT_OFFSET_X = 20;
 	constexpr int TEXT_OFFSET_Y = 15;
 
-	// ƒfƒoƒbƒO•\¦—p‚Ì€–Ú–¼
+	// ãƒ‡ãƒãƒƒã‚°è¡¨ç¤ºç”¨ã®é …ç›®å
 	const char* GetMenuLabel(ConfirmScene::MENU_TYPE type)
 	{
 		switch (type)
 		{
-		case ConfirmScene::MENU_TYPE::YES:	return "‚Í‚¢";
-		case ConfirmScene::MENU_TYPE::NO:	return "‚¢‚¢‚¦";
+		case ConfirmScene::MENU_TYPE::YES:	return "ã¯ã„";
+		case ConfirmScene::MENU_TYPE::NO:	return "ã„ã„ãˆ";
 		default:								return "";
 		}
 	}
@@ -63,16 +63,16 @@ void ConfirmScene::Init(void)
 {
 	selectIndex_ = DEFAULT_SELECT_INDEX;
 
-	// Šm”F’†‚Íƒ}ƒEƒXƒJ[ƒ\ƒ‹‚ğ“®‚©‚¹‚é‚æ‚¤‚É‚·‚é
+	// ç¢ºèªä¸­ã¯ãƒã‚¦ã‚¹ã‚«ãƒ¼ã‚½ãƒ«ã‚’å‹•ã‹ã›ã‚‹ã‚ˆã†ã«ã™ã‚‹
 	InputManager::GetInstance()->SetMouseLock(false);
 }
 
 void ConfirmScene::Load(void)
 {
-	// “ñd‚É“Ç‚İ‚Ü‚ê‚Ä‚àƒ{ƒ^ƒ“‚ª‘‚¦‚È‚¢‚æ‚¤‚É‚·‚é
+	// äºŒé‡ã«èª­ã¿è¾¼ã¾ã‚Œã¦ã‚‚ãƒœã‚¿ãƒ³ãŒå¢—ãˆãªã„ã‚ˆã†ã«ã™ã‚‹
 	menuButtons_.clear();
 
-	// ƒ{ƒ^ƒ“‚Ì’Ç‰ÁiDEFAULT_SELECT_INDEX ‚Æ‡”Ô‚ğ‡‚í‚¹‚éj
+	// ãƒœã‚¿ãƒ³ã®è¿½åŠ ï¼ˆDEFAULT_SELECT_INDEX ã¨é †ç•ªã‚’åˆã‚ã›ã‚‹ï¼‰
 	AddButton(MENU_TYPE::YES, INVALID_HANDLE, YES_RECT);
 	AddButton(MENU_TYPE::NO, INVALID_HANDLE, NO_RECT);
 }
@@ -91,19 +91,19 @@ void ConfirmScene::Update(void)
 		return;
 	}
 
-	// ‘I‘ğˆ—
+	// é¸æŠå‡¦ç†
 	UpdateSelect();
 
-	// ‘I‘ğ‚µ‚½‚à‚Ì‚ğÀs
+	// é¸æŠã—ãŸã‚‚ã®ã‚’å®Ÿè¡Œ
 	Decide();
 }
 
 void ConfirmScene::Draw(void)
 {
 	DrawBox(0, 0, Application::SCREEN_SIZE_X, Application::SCREEN_SIZE_Y, 0x000000, true);
-	DrawString(MESSAGE_POS_X, MESSAGE_POS_Y, "ƒQ[ƒ€‚ğI—¹‚µ‚Ü‚·‚©H", TEXT_COLOR);
+	DrawString(MESSAGE_POS_X, MESSAGE_POS_Y, "ã‚²ãƒ¼ãƒ ã‚’çµ‚äº†ã—ã¾ã™ã‹ï¼Ÿ", TEXT_COLOR);
 
-	// €–Ú‚Ì•`‰æi‰æ‘œ‚ª‚Å‚«‚é‚Ü‚Å‚Í˜g‚Æ•¶š‚Å•\¦j
+	// é …ç›®ã®æç”»ï¼ˆç”»åƒãŒã§ãã‚‹ã¾ã§ã¯æ ã¨æ–‡å­—ã§è¡¨ç¤ºï¼‰
 	for (const auto& button : menuButtons_)
 	{
 		DrawBox(button.rect_.left, button.rect_.top,
@@ -118,7 +118,7 @@ void ConfirmScene::Draw(void)
 
 	if (selectIndex_ == NO_SELECT_INDEX) return;
 
-	// ‘I‘ğ’†‚Ì€–Ú‚Ì˜g‚ğ”’‚Åã‘‚«‚·‚é
+	// é¸æŠä¸­ã®é …ç›®ã®æ ã‚’ç™½ã§ä¸Šæ›¸ãã™ã‚‹
 	const RECT& selectRect = menuButtons_[selectIndex_].rect_;
 	DrawBox(selectRect.left, selectRect.top,
 		selectRect.right, selectRect.bottom,
@@ -137,10 +137,10 @@ void ConfirmScene::AddButton(MENU_TYPE type, int handle, const RECT& rect)
 
 void ConfirmScene::UpdateSelect(void)
 {
-	// ƒL[ƒ{[ƒhEƒpƒbƒh
+	// ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ãƒ»ãƒ‘ãƒƒãƒ‰
 	SelectByAction();
 
-	// ƒ}ƒEƒX
+	// ãƒã‚¦ã‚¹
 	SelectByMouse();
 }
 
@@ -151,7 +151,7 @@ void ConfirmScene::SelectByAction(void)
 	bool isUpPressed = InputManager::GetInstance()->IsActionDown(INPUT_INFO::ACTION::UI_MOVE_UP);
 	bool isDownPressed = InputManager::GetInstance()->IsActionDown(INPUT_INFO::ACTION::UI_MOVE_DOWN);
 
-	// –¢‘I‘ğ‚Ì‚Æ‚«‚ÍAƒL[‚ğ‰Ÿ‚µ‚½‚ç‰ŠúˆÊ’u‚ğ‘I‚Ô‚¾‚¯‚É‚·‚é
+	// æœªé¸æŠã®ã¨ãã¯ã€ã‚­ãƒ¼ã‚’æŠ¼ã—ãŸã‚‰åˆæœŸä½ç½®ã‚’é¸ã¶ã ã‘ã«ã™ã‚‹
 	if (selectIndex_ == NO_SELECT_INDEX)
 	{
 		if (!isUpPressed && !isDownPressed) return;
@@ -163,14 +163,14 @@ void ConfirmScene::SelectByAction(void)
 
 	int buttonCount = static_cast<int>(menuButtons_.size());
 
-	// ‰º‚Ö
+	// ä¸‹ã¸
 	if (isDownPressed && selectIndex_ < buttonCount - 1)
 	{
 		AudioManager::GetInstance()->PlaySE(SOUND_ID::SYS_SELECT);
 		selectIndex_++;
 	}
 
-	// ã‚Ö
+	// ä¸Šã¸
 	if (isUpPressed && selectIndex_ > 0)
 	{
 		AudioManager::GetInstance()->PlaySE(SOUND_ID::SYS_SELECT);
@@ -180,16 +180,16 @@ void ConfirmScene::SelectByAction(void)
 
 void ConfirmScene::SelectByMouse(void)
 {
-	// ƒ}ƒEƒX‚ğ“®‚©‚µ‚Ä‚¢‚È‚¢‚Æ‚«‚ÍAƒpƒbƒh‚Ì‘I‘ğ‚ğã‘‚«‚µ‚È‚¢
+	// ãƒã‚¦ã‚¹ã‚’å‹•ã‹ã—ã¦ã„ãªã„ã¨ãã¯ã€ãƒ‘ãƒƒãƒ‰ã®é¸æŠã‚’ä¸Šæ›¸ãã—ãªã„
 	if (!IsMouseMoved()) return;
 
 	int mouseX, mouseY;
 	GetMousePoint(&mouseX, &mouseY);
 
-	// ƒ}ƒEƒX‚ªæ‚Á‚Ä‚¢‚éƒ{ƒ^ƒ“‚Ì“Yši‚Ç‚±‚É‚àæ‚Á‚Ä‚¢‚È‚¯‚ê‚Î NO_SELECT_INDEXj
+	// ãƒã‚¦ã‚¹ãŒä¹—ã£ã¦ã„ã‚‹ãƒœã‚¿ãƒ³ã®æ·»å­—ï¼ˆã©ã“ã«ã‚‚ä¹—ã£ã¦ã„ãªã‘ã‚Œã° NO_SELECT_INDEXï¼‰
 	int hoveredIndex = FindHoveredButtonIndex(mouseX, mouseY);
 
-	// •Ê‚Ìƒ{ƒ^ƒ“‚Éæ‚Á‚½‚Æ‚«‚¾‚¯‰¹‚ğ–Â‚ç‚·iŠO‚Éo‚½‚Æ‚«‚Í–Â‚ç‚³‚È‚¢j
+	// åˆ¥ã®ãƒœã‚¿ãƒ³ã«ä¹—ã£ãŸã¨ãã ã‘éŸ³ã‚’é³´ã‚‰ã™ï¼ˆå¤–ã«å‡ºãŸã¨ãã¯é³´ã‚‰ã•ãªã„ï¼‰
 	if (hoveredIndex != selectIndex_ && hoveredIndex != NO_SELECT_INDEX)
 	{
 		AudioManager::GetInstance()->PlaySE(SOUND_ID::SYS_SELECT);
@@ -224,7 +224,7 @@ bool ConfirmScene::IsDecidedByMouse(void)
 	int mouseX, mouseY;
 	GetMousePoint(&mouseX, &mouseY);
 
-	// ‘I‘ğ’†‚Ìƒ{ƒ^ƒ“‚Ìã‚ÅƒNƒŠƒbƒN‚µ‚½‚Æ‚«‚¾‚¯Œˆ’è
+	// é¸æŠä¸­ã®ãƒœã‚¿ãƒ³ã®ä¸Šã§ã‚¯ãƒªãƒƒã‚¯ã—ãŸã¨ãã ã‘æ±ºå®š
 	return Collision2D::HitPointRect(mouseX, mouseY, menuButtons_[selectIndex_].rect_);
 }
 
@@ -237,7 +237,7 @@ void ConfirmScene::Execute(MENU_TYPE type)
 		break;
 
 	case MENU_TYPE::NO:
-		// ŒÄ‚Ño‚µŒ³iƒ^ƒCƒgƒ‹Eƒ|[ƒYj‚É–ß‚é
+		// å‘¼ã³å‡ºã—å…ƒï¼ˆã‚¿ã‚¤ãƒˆãƒ«ãƒ»ãƒãƒ¼ã‚ºï¼‰ã«æˆ»ã‚‹
 		SceneManager::GetInstance()->PopScene();
 		break;
 

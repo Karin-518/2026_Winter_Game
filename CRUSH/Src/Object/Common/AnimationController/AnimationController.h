@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include <map>
 #include <DxLib.h>
 #include "../../../Common/Math/Math.h"
@@ -7,224 +7,224 @@ class AnimationController
 {
 public:
 
-	// ƒuƒŒƒ“ƒh‚ÌƒfƒtƒHƒ‹ƒgƒtƒŒ[ƒ€”
+	// ãƒ–ãƒ¬ãƒ³ãƒ‰ã®ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆãƒ•ãƒ¬ãƒ¼ãƒ æ•°
 	static constexpr float DEFAULT_BLEND_FRAME = 15.0f;
 
-	// ƒAƒjƒ[ƒVƒ‡ƒ“ƒf[ƒ^
+	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ãƒ‡ãƒ¼ã‚¿
 	struct Animation
 	{
-		int model = -1;				// ƒAƒjƒŒ³ƒ‚ƒfƒ‹
-		int attachNo = -1;			// ƒAƒ^ƒbƒ`”Ô†
-		int animIndex = 0;			// ƒAƒjƒ”Ô†
-		float speed = 0.0f;			// Šî–{‚ÌÄ¶‘¬“x
-		float totalTime = 0.0f;		// ‘Ä¶ŠÔ
-		float step = 0.0f;			// Œ»İ‚ÌÄ¶ˆÊ’u
+		int model = -1;				// ã‚¢ãƒ‹ãƒ¡å…ƒãƒ¢ãƒ‡ãƒ«
+		int attachNo = -1;			// ã‚¢ã‚¿ãƒƒãƒç•ªå·
+		int animIndex = 0;			// ã‚¢ãƒ‹ãƒ¡ç•ªå·
+		float speed = 0.0f;			// åŸºæœ¬ã®å†ç”Ÿé€Ÿåº¦
+		float totalTime = 0.0f;		// ç·å†ç”Ÿæ™‚é–“
+		float step = 0.0f;			// ç¾åœ¨ã®å†ç”Ÿä½ç½®
 
-		float curveStartRate = 1.0f;		// ŠJn”{—¦
-		float curveEndRate = 1.0f;			// I—¹”{—¦
-		Math::EASE_TYPE curveEase = Math::EASE_TYPE::LINEAR;	// ‘¬“xƒJ[ƒu
+		float curveStartRate = 1.0f;		// é–‹å§‹å€ç‡
+		float curveEndRate = 1.0f;			// çµ‚äº†å€ç‡
+		Math::EASE_TYPE curveEase = Math::EASE_TYPE::LINEAR;	// é€Ÿåº¦ã‚«ãƒ¼ãƒ–
 
-		bool isCancelRootMove = false;	// ˜‚Ì‘Oi‚ğ‘Å‚¿Á‚·‚©
-		VECTOR rootStartPos = {};		// Ä¶‚ğ‚Í‚¶‚ß‚½‚Æ‚«‚Ì˜‚ÌˆÊ’u
+		bool isCancelRootMove = false;	// è…°ã®å‰é€²ã‚’æ‰“ã¡æ¶ˆã™ã‹
+		VECTOR rootStartPos = {};		// å†ç”Ÿã‚’ã¯ã˜ã‚ãŸã¨ãã®è…°ã®ä½ç½®
 
-		bool isCancelRootRot = false;	// ‰ñ“]‚ğ‘Å‚¿Á‚·‚©
-		MATRIX rootStartMat = {};		// Ä¶‚ğ‚Í‚¶‚ß‚½‚Æ‚«‚Ì˜‚Ìƒ[ƒJƒ‹s—ñ
+		bool isCancelRootRot = false;	// å›è»¢ã‚’æ‰“ã¡æ¶ˆã™ã‹
+		MATRIX rootStartMat = {};		// å†ç”Ÿã‚’ã¯ã˜ã‚ãŸã¨ãã®è…°ã®ãƒ­ãƒ¼ã‚«ãƒ«è¡Œåˆ—
 	};
 
-	// Ä¶‚Ìİ’è
+	// å†ç”Ÿæ™‚ã®è¨­å®š
 	struct PlayParam
 	{
-		bool isLoop = true;											// ƒ‹[ƒv‚·‚é‚©
-		float blendFrame = DEFAULT_BLEND_FRAME;						// ƒuƒŒƒ“ƒh‚É‚©‚¯‚é
-		Math::EASE_TYPE blendEase = Math::EASE_TYPE::IN_OUT_QUAD;	// ƒuƒŒƒ“ƒh‚ÌƒC[ƒWƒ“ƒO
-		bool isForce = false;										// “¯‚¶ƒAƒjƒ‚Å‚àÅ‰‚©‚çÄ¶‚µ’¼‚·‚©
-		float startStep = 0.0f;										// Ä¶ŠJnˆÊ’u
+		bool isLoop = true;											// ãƒ«ãƒ¼ãƒ—ã™ã‚‹ã‹
+		float blendFrame = DEFAULT_BLEND_FRAME;						// ãƒ–ãƒ¬ãƒ³ãƒ‰ã«ã‹ã‘ã‚‹
+		Math::EASE_TYPE blendEase = Math::EASE_TYPE::IN_OUT_QUAD;	// ãƒ–ãƒ¬ãƒ³ãƒ‰ã®ã‚¤ãƒ¼ã‚¸ãƒ³ã‚°
+		bool isForce = false;										// åŒã˜ã‚¢ãƒ‹ãƒ¡ã§ã‚‚æœ€åˆã‹ã‚‰å†ç”Ÿã—ç›´ã™ã‹
+		float startStep = 0.0f;										// å†ç”Ÿé–‹å§‹ä½ç½®
 	};
 
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	AnimationController(int modelId);
 
-	// ƒfƒXƒgƒ‰ƒNƒ^
+	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	~AnimationController(void);
 
-	//@“o˜^
-	// ŠO•”FBX‚©‚çƒAƒjƒ[ƒVƒ‡ƒ“’Ç‰Á
+	//ã€€ç™»éŒ²
+	// å¤–éƒ¨FBXã‹ã‚‰ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³è¿½åŠ 
 	void Add(int type, float speed, int animSrcHandle, int animIndex = 0);
 	
-	// “¯‚¶FBX“à‚ÌƒAƒjƒ[ƒVƒ‡ƒ“‚ğ€”õ
+	// åŒã˜FBXå†…ã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’æº–å‚™
 	void AddInFbx(int type, float speed, int animIndex);
 
-	// ‘¬“xƒJ[ƒu‚ğİ’è
+	// é€Ÿåº¦ã‚«ãƒ¼ãƒ–ã‚’è¨­å®š
 	void SetSpeedCurve(int type, float startRate, float endRate, Math::EASE_TYPE ease);
 
-	// Ä¶
-	// ƒAƒjƒ[ƒVƒ‡ƒ“Ä¶iŠÈˆÕ”Åj
+	// å†ç”Ÿ
+	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³å†ç”Ÿï¼ˆç°¡æ˜“ç‰ˆï¼‰
 	void Play(int type, bool isLoop = true);
 
-	// ƒAƒjƒ[ƒVƒ‡ƒ“Ä¶iÚ×İ’è”Åj
+	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³å†ç”Ÿï¼ˆè©³ç´°è¨­å®šç‰ˆï¼‰
 	void Play(int type, const PlayParam& param);
 
-	// XV
+	// æ›´æ–°
 	void Update(void);
 	
-	// ‰ğ•ú
+	// è§£æ”¾
 	void Release(void);
 
-	// ‘¬“x§Œä
-	// Ä¶‘¬“x‚Ì”{—¦i‚¸‚Á‚Æ—LŒøB1.0‚ª’Êíj
-	// ‘¬“x‚Ì”{—¦‚ğƒZƒbƒg
+	// é€Ÿåº¦åˆ¶å¾¡
+	// å†ç”Ÿé€Ÿåº¦ã®å€ç‡ï¼ˆãšã£ã¨æœ‰åŠ¹ã€‚1.0ãŒé€šå¸¸ï¼‰
+	// é€Ÿåº¦ã®å€ç‡ã‚’ã‚»ãƒƒãƒˆ
 	void SetSpeedRate(float rate);
 
-	// ‘¬“x‚Ì”{—¦‚ğæ“¾
+	// é€Ÿåº¦ã®å€ç‡ã‚’å–å¾—
 	float GetSpeedRate(void)const { return speedRate_; }
 
-	// w’èƒtƒŒ[ƒ€‚¾‚¯Ä¶‘¬“x‚ğ•Ï‚¦‚é
+	// æŒ‡å®šãƒ•ãƒ¬ãƒ¼ãƒ ã ã‘å†ç”Ÿé€Ÿåº¦ã‚’å¤‰ãˆã‚‹
 	void ChangeSpeedForFrame(float rate, int frame);
 
-	// ó‘Ôæ“¾
-	// Ä¶’†‚ÌƒAƒjƒ[ƒVƒ‡ƒ“
+	// çŠ¶æ…‹å–å¾—
+	// å†ç”Ÿä¸­ã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³
 	int GetPlayType(void) const { return playType_; }
 
-	// Ä¶I—¹
+	// å†ç”Ÿçµ‚äº†
 	bool IsEnd(void) const;
 
-	// ƒuƒŒƒ“ƒh’†‚©
+	// ãƒ–ãƒ¬ãƒ³ãƒ‰ä¸­ã‹
 	bool IsBlending(void) const { return prevAnim_.attachNo != -1; }
 
-	// Ä¶‚Ìi‚İ‹ï‡
+	// å†ç”Ÿã®é€²ã¿å…·åˆ
 	float GetRate(void) const;
 
-	// Œ»İ‚ÌÄ¶ˆÊ’u
+	// ç¾åœ¨ã®å†ç”Ÿä½ç½®
 	float GetStep(void) const { return playAnim_.step; }
 
-	// ‚±‚ÌƒtƒŒ[ƒ€‚Åw’èŠÔ‚ğ’Ê‰ß‚µ‚½‚©
+	// ã“ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã§æŒ‡å®šæ™‚é–“ã‚’é€šéã—ãŸã‹
 	bool IsPassed(float time) const;
 
-	// Ä¶ˆÊ’u‚ªw’è‹æˆæ“à‚©
+	// å†ç”Ÿä½ç½®ãŒæŒ‡å®šåŒºåŸŸå†…ã‹
 	bool IsInRange(float startTime, float endTime) const;
 
-	// ƒ‹[ƒv‚µ‚½‰ñ”
+	// ãƒ«ãƒ¼ãƒ—ã—ãŸå›æ•°
 	int GetLoopCount(void) const { return loopCount_; }
 
-	// Ä¶’†‚ÌƒAƒjƒ[ƒVƒ‡ƒ“î•ñ‚ğæ“¾
+	// å†ç”Ÿä¸­ã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³æƒ…å ±ã‚’å–å¾—
 	const Animation& GetPlayAnim(void) const { return playAnim_; }
 
-	// ˜‚ÌƒtƒŒ[ƒ€‚ğİ’è
+	// è…°ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã‚’è¨­å®š
 	void SetRootFrame(int frameIndex);
 
-	// ˜‚ÌƒtƒŒ[ƒ€‚ğæ“¾
+	// è…°ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã‚’å–å¾—
 	int GetRootFrame(void) const { return rootFrameIndex_; }
 
-	// ˜‚Ì‘Sg‚ğ‘Å‚¿Á‚·ƒAƒjƒ‚ğİ’è
+	// è…°ã®å…¨èº«ã‚’æ‰“ã¡æ¶ˆã™ã‚¢ãƒ‹ãƒ¡ã‚’è¨­å®š
 	void SetCancelRootMove(int type);
 
-	// ƒAƒjƒ‚ª˜‚ğ“®‚©‚µ‚½—Ê
+	// ã‚¢ãƒ‹ãƒ¡ãŒè…°ã‚’å‹•ã‹ã—ãŸé‡
 	VECTOR GetRootMove(void) const;
 
-	// ˜‚Ì¶‰E‚Ì‰ñ“]‚ğ‘Å‚¿Á‚·ƒAƒjƒ‚ğİ’è
+	// è…°ã®å·¦å³ã®å›è»¢ã‚’æ‰“ã¡æ¶ˆã™ã‚¢ãƒ‹ãƒ¡ã‚’è¨­å®š
 	void SetCancelRootRot(int type);
 
-	// ƒAƒjƒ‚ª˜‚ğ¶‰E‚É‰ñ‚µ‚½Šp“x
+	// ã‚¢ãƒ‹ãƒ¡ãŒè…°ã‚’å·¦å³ã«å›ã—ãŸè§’åº¦
 	float GetRootYaw(const MATRIX& rootParentMat) const;
 
 private:
 
-	// ƒAƒjƒ[ƒVƒ‡ƒ“‚·‚éƒ‚ƒfƒ‹‚Ìƒnƒ“ƒhƒ‹ID
+	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã™ã‚‹ãƒ¢ãƒ‡ãƒ«ã®ãƒãƒ³ãƒ‰ãƒ«ID
 	int modelId_;
 
-	// í—Ş•Ê‚ÌƒAƒjƒ[ƒVƒ‡ƒ“ƒf[ƒ^
+	// ç¨®é¡åˆ¥ã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ãƒ‡ãƒ¼ã‚¿
 	std::map<int, Animation> animations_;
 
-	// ƒAƒjƒ[ƒVƒ‡ƒ“ƒ^ƒCƒv
+	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚¿ã‚¤ãƒ—
 	int playType_;
 
-	// Ä¶’†‚ÌƒAƒjƒ[ƒVƒ‡ƒ“
+	// å†ç”Ÿä¸­ã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³
 	Animation playAnim_;
 
-	// ƒAƒjƒ[ƒVƒ‡ƒ“‚ğƒ‹[ƒv‚·‚é‚©
+	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’ãƒ«ãƒ¼ãƒ—ã™ã‚‹ã‹
 	bool isLoop_;
 
-	// ƒtƒF[ƒhƒAƒEƒg’†‚ÌƒAƒjƒ[ƒVƒ‡ƒ“
+	// ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¢ã‚¦ãƒˆä¸­ã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³
 	Animation prevAnim_;
 
-	// ƒ‹[ƒv‚¾‚Á‚½‚©
+	// ãƒ«ãƒ¼ãƒ—ã ã£ãŸã‹
 	bool isPrevLoop_;
 
-	// ƒuƒŒƒ“ƒh‚Ì_’º
+	// ãƒ–ãƒ¬ãƒ³ãƒ‰ã®ç¥å‹…
 	float blendRate_;
 
-	// 1ƒtƒŒ[ƒ€‚Ì‘‰Á—Ê
+	// 1ãƒ•ãƒ¬ãƒ¼ãƒ ã®å¢—åŠ é‡
 	float blendStep_;
 
-	// ƒC[ƒWƒ“ƒO
+	// ã‚¤ãƒ¼ã‚¸ãƒ³ã‚°
 	Math::EASE_TYPE blendEase_;
 
-	 // Ä¶‘¬“x‚Ì”{—¦
+	 // å†ç”Ÿé€Ÿåº¦ã®å€ç‡
 	float speedRate_;
 
-	// ˆê“I‚ÈÄ¶”{—¦
+	// ä¸€æ™‚çš„ãªå†ç”Ÿå€ç‡
 	float tempSpeedRate_;
 
-	// c‚èƒtƒŒ[ƒ€
+	// æ®‹ã‚Šãƒ•ãƒ¬ãƒ¼ãƒ 
 	int tempSpeedFrame_;
 
-	// ‘OƒtƒŒ[ƒ€‚ÌÄ¶ˆÊ’u
+	// å‰ãƒ•ãƒ¬ãƒ¼ãƒ ã®å†ç”Ÿä½ç½®
 	float preStep_;
 
-	// ‚±‚ÌƒtƒŒ[ƒ€‚Åƒ‹[ƒv‚µ‚½‚©
+	// ã“ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã§ãƒ«ãƒ¼ãƒ—ã—ãŸã‹
 	bool isLooped_;
 
-	// ƒ‹[ƒv‰ñ”
+	// ãƒ«ãƒ¼ãƒ—å›æ•°
 	int loopCount_;
 
-	// ˜‚ÌƒtƒŒ[ƒ€”Ô†
+	// è…°ã®ãƒ•ãƒ¬ãƒ¼ãƒ ç•ªå·
 	int rootFrameIndex_;
 
-	// ’Ç‰Á‚Ì‹¤’Êˆ—
+	// è¿½åŠ ã®å…±é€šå‡¦ç†
 	void Register(int type, float speed, Animation animation);
 
-	// ƒ‚ƒfƒ‹‚ÉƒAƒjƒ[ƒVƒ‡ƒ“‚ğƒAƒ^ƒbƒ`
+	// ãƒ¢ãƒ‡ãƒ«ã«ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’ã‚¢ã‚¿ãƒƒãƒ
 	int Attach(const Animation& anim);
 
-	// ƒuƒŒƒ“ƒhŠJn
+	// ãƒ–ãƒ¬ãƒ³ãƒ‰é–‹å§‹
 	void StartBlend(float blendFrame, Math::EASE_TYPE ease);
 
-	// Ä¶ˆÊ’u‚ği‚ß‚é
+	// å†ç”Ÿä½ç½®ã‚’é€²ã‚ã‚‹
 	bool StepAnim(Animation& anim, bool isLoop, float rate);
 
-	// ƒuƒŒƒ“ƒh‚ÌXV
+	// ãƒ–ãƒ¬ãƒ³ãƒ‰ã®æ›´æ–°
 	void UpdateBlend(float rate);
 
-	// ƒuƒŒƒ“ƒh—¦‚ğƒ‚ƒfƒ‹‚É”½‰f
+	// ãƒ–ãƒ¬ãƒ³ãƒ‰ç‡ã‚’ãƒ¢ãƒ‡ãƒ«ã«åæ˜ 
 	void ApplyBlendRate(void);
 
-	// ‹ŒƒAƒjƒ[ƒVƒ‡ƒ“‚ğŠO‚·
+	// æ—§ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’å¤–ã™
 	void DetachPrev(void);
 
-	// ˆê‘¬“x‚Ìc‚èƒtƒŒ[ƒ€‚ğŒ¸‚ç‚·
+	// ä¸€æ™‚é€Ÿåº¦ã®æ®‹ã‚Šãƒ•ãƒ¬ãƒ¼ãƒ ã‚’æ¸›ã‚‰ã™
 	void UpdatetempSpeed(void);
 
-	// ‘S‘Ì‚Ì‘¬“x”{—¦
+	// å…¨ä½“ã®é€Ÿåº¦å€ç‡
 	float CalcGlobalRate(void) const;
 
-	// ‘¬“xƒJ[ƒu‚Ì”{—¦
+	// é€Ÿåº¦ã‚«ãƒ¼ãƒ–ã®å€ç‡
 	float CalcCurveRate(void) const;
 
-	// ¡‚ÌÄ¶ˆÊ’u‚Å‚Ì˜‚ÌˆÊ’u
+	// ä»Šã®å†ç”Ÿä½ç½®ã§ã®è…°ã®ä½ç½®
 	VECTOR GetRootLocalPos(const Animation& anim) const;
 
-	// 1‚Â‚ÌƒAƒjƒ‚ªÄ¶‚ğn‚ß‚Ä‚©‚ç˜‚ğ“®‚©‚µ‚½—Ê
+	// 1ã¤ã®ã‚¢ãƒ‹ãƒ¡ãŒå†ç”Ÿã‚’å§‹ã‚ã¦ã‹ã‚‰è…°ã‚’å‹•ã‹ã—ãŸé‡
 	VECTOR CalcRootMove(const Animation& anim) const;
 
-	// ¡‚ÌÄ¶ˆÊ’u‚Å‚Ì˜‚Ìƒ[ƒJƒ‹s—ñ
+	// ä»Šã®å†ç”Ÿä½ç½®ã§ã®è…°ã®ãƒ­ãƒ¼ã‚«ãƒ«è¡Œåˆ—
 	MATRIX GetRootLocalMat(const Animation& anim) const;
 
-	// 1‚Â‚ÌƒAƒjƒ‚ªÄ¶‚ğn‚ß‚Ä‚©‚ç˜‚ğ¶‰E‚É‰ñ‚µ‚½Šp“x
+	// 1ã¤ã®ã‚¢ãƒ‹ãƒ¡ãŒå†ç”Ÿã‚’å§‹ã‚ã¦ã‹ã‚‰è…°ã‚’å·¦å³ã«å›ã—ãŸè§’åº¦
 	float CalcRootYaw(const Animation& anim, const MATRIX& rootParentMat) const;
 
-	// ˜‚ÌŒü‚«‚ğ‘ª‚é‚Ì‚Ég‚¤²‚ğ‘I‚Ô
+	// è…°ã®å‘ãã‚’æ¸¬ã‚‹ã®ã«ä½¿ã†è»¸ã‚’é¸ã¶
 	VECTOR PickRootYawAxis(const MATRIX& rootLocalMat, const MATRIX& rootParentMat) const;
 
-	// ˜‚Ìƒ[ƒJƒ‹‚Ì²‚ğAƒ[ƒ‹ƒh‚ÅŒ©‚½‚Æ‚«‚Ì¶‰E‚ÌŠp“x‚É‚·‚é
+	// è…°ã®ãƒ­ãƒ¼ã‚«ãƒ«ã®è»¸ã‚’ã€ãƒ¯ãƒ¼ãƒ«ãƒ‰ã§è¦‹ãŸã¨ãã®å·¦å³ã®è§’åº¦ã«ã™ã‚‹
 	float CalcAxisWorldYaw(const VECTOR& localAxis, const MATRIX& rootLocalMat, const MATRIX& rootParentMat) const;
 };

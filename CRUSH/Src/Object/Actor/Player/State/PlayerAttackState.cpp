@@ -1,4 +1,4 @@
-#include "../../../Common/AnimationController/AnimationController.h"
+ï»¿#include "../../../Common/AnimationController/AnimationController.h"
 #include "../../../Common/Attack/AttackParam.h"
 #include "../Player.h"
 
@@ -16,7 +16,7 @@ PLAYER_STATE PlayerAttackState::Update(Player& owner)
 		return PLAYER_STATE::IDLE;
 	}
 
-	// ‰½‚à‚È‚¯‚ê‚ÎAØ‚è‘Ö‚¦‚È‚¢
+	// ä½•ã‚‚ãªã‘ã‚Œã°ã€åˆ‡ã‚Šæ›¿ãˆãªã„
 	return PLAYER_STATE::NONE;
 }
 

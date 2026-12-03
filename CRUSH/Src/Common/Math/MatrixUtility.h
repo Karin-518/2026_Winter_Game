@@ -1,14 +1,14 @@
-#pragma once
+ï»¿#pragma once
 #include <DxLib.h>
 
 namespace Matrix
 {
-	// ƒIƒCƒ‰[Šp‚©‚ç‰ñ“]s—ñXYZ‡‚ğæ“¾
+	// ã‚ªã‚¤ãƒ©ãƒ¼è§’ã‹ã‚‰å›è»¢è¡Œåˆ—XYZé †ã‚’å–å¾—
 	MATRIX GetMatrixRotateXYZ(const VECTOR& euler);
 
-	// eq‚Ì‰ñ“]s—ñ‚ğ‡¬‚·‚é
+	// è¦ªå­ã®å›è»¢è¡Œåˆ—ã‚’åˆæˆã™ã‚‹
 	MATRIX Multiplication(const MATRIX& child, const MATRIX& parent);
 
-	// eq‚ÌƒIƒCƒ‰[Šp‚ğ‡¬‚·‚é
+	// è¦ªå­ã®ã‚ªã‚¤ãƒ©ãƒ¼è§’ã‚’åˆæˆã™ã‚‹
 	MATRIX Multiplication(const VECTOR& childEuler, const VECTOR& parentEuler);
 }

@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include <vector>
 #include <DxLib.h>
 
@@ -7,82 +7,82 @@ class AnimationController;
 class Hurtbox;
 
 /// <summary>
-/// UŒ‚‚Ì”»’è‚ğŠÇ—‚·‚é•”•i
+/// æ”»æ’ƒã®åˆ¤å®šã‚’ç®¡ç†ã™ã‚‹éƒ¨å“
 /// </summary>
 class AttackController
 {
 public:
 
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	AttackController(void);
 
-	// ƒfƒXƒgƒ‰ƒNƒ^
+	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	~AttackController(void);
 
-	// UŒ‚ŠJn
+	// æ”»æ’ƒé–‹å§‹
 	void Start(const AttackParam& param);
 
-	// UŒ‚I—¹
+	// æ”»æ’ƒçµ‚äº†
 	void Stop(void);
 
-	// ”»’è‹æ‰æ‚©‚Ç‚¤‚©‚ğXV
+	// åˆ¤å®šåŒºç”»ã‹ã©ã†ã‹ã‚’æ›´æ–°
 	void Update(const AnimationController& anim);
 
-	// ”»’è‚ÌƒIƒ“ƒIƒt‚ğŠO‚©‚çŒˆ‚ß‚é
+	// åˆ¤å®šã®ã‚ªãƒ³ã‚ªãƒ•ã‚’å¤–ã‹ã‚‰æ±ºã‚ã‚‹
 	void SetActive(bool isActive) { manualActive_ = isActive; }
 
-	// ‚±‚ÌƒtƒŒ[ƒ€‚Å“–‚Ä‚Ä‚¢‚¢‚©
+	// ã“ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã§å½“ã¦ã¦ã„ã„ã‹
 	bool CanHit(void) const;
 
-	// UŒ‚‚ÌƒJƒvƒZƒ‹‚ÆH‚ç‚¢”»’è‚ªd‚È‚Á‚Ä‚¢‚é‚©
+	// æ”»æ’ƒã®ã‚«ãƒ—ã‚»ãƒ«ã¨é£Ÿã‚‰ã„åˆ¤å®šãŒé‡ãªã£ã¦ã„ã‚‹ã‹
 	bool IsHit(const Hurtbox& hurtbox) const;
 
-	// ƒJƒvƒZƒ‹‚ÌˆÊ’u‚ğŠO‚©‚ç“n‚·
+	// ã‚«ãƒ—ã‚»ãƒ«ã®ä½ç½®ã‚’å¤–ã‹ã‚‰æ¸¡ã™
 	void SetCapsulePos(int index, const VECTOR& startPos, const VECTOR& endPos);
 
-	// “–‚Ä‚½‚±‚Æ‚ğ‹L˜^
+	// å½“ã¦ãŸã“ã¨ã‚’è¨˜éŒ²
 	void NotifyHit(void);
 
-	// UŒ‚’†‚©
+	// æ”»æ’ƒä¸­ã‹
 	bool IsAttacking(void) const { return param_ != nullptr; }
 
-	// ¡‚ÌUŒ‚ƒf[ƒ^
+	// ä»Šã®æ”»æ’ƒãƒ‡ãƒ¼ã‚¿
 	const AttackParam* GetParam(void) const { return param_; }
 
-	// ƒfƒoƒbƒO•\¦
+	// ãƒ‡ãƒãƒƒã‚°è¡¨ç¤º
 	void DrawDebug(void) const;
 
 private:
 
-	// Às’†‚ÌƒJƒvƒZƒ‹1‚Â•ª
+	// å®Ÿè¡Œä¸­ã®ã‚«ãƒ—ã‚»ãƒ«1ã¤åˆ†
 	struct HitCapsule
 	{
-		VECTOR startPos;	// n“_
-		VECTOR endPos;		// I“_
-		bool isActive;		// ‚±‚ÌƒtƒŒ[ƒ€‚Å”»’è‚ªo‚Ä‚¢‚é‚©
+		VECTOR startPos;	// å§‹ç‚¹
+		VECTOR endPos;		// çµ‚ç‚¹
+		bool isActive;		// ã“ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã§åˆ¤å®šãŒå‡ºã¦ã„ã‚‹ã‹
 	};
 
-	// ¡‚ÌUŒ‚ƒf[ƒ^
+	// ä»Šã®æ”»æ’ƒãƒ‡ãƒ¼ã‚¿
 	const AttackParam* param_;
 
-	// ”»’è‹æˆæ“à‚©
+	// åˆ¤å®šåŒºåŸŸå†…ã‹
 	bool isActive_;
 
-	// 1U‚è‚Å“–‚½‚Á‚½‚©
+	// 1æŒ¯ã‚Šã§å½“ãŸã£ãŸã‹
 	bool hasHit_;
 
-	// ŠO‚©‚çw’è‚³‚ê‚½”»’è‚ÌƒIƒ“EƒIƒt
+	// å¤–ã‹ã‚‰æŒ‡å®šã•ã‚ŒãŸåˆ¤å®šã®ã‚ªãƒ³ãƒ»ã‚ªãƒ•
 	bool manualActive_;
 
-	// ¡‚ÌUŒ‚ƒJƒvƒZƒ‹
+	// ä»Šã®æ”»æ’ƒã‚«ãƒ—ã‚»ãƒ«
 	std::vector<HitCapsule> capsules_;
 
-	// ƒJƒvƒZƒ‹‚²‚Æ‚É”»’è‚ªo‚Ä‚¢‚é‚©Œˆ‚ß‚é
+	// ã‚«ãƒ—ã‚»ãƒ«ã”ã¨ã«åˆ¤å®šãŒå‡ºã¦ã„ã‚‹ã‹æ±ºã‚ã‚‹
 	void UpdateCapsuleActive(const AnimationController& anim);
 
-	// ƒJƒvƒZƒ‹1‚Â•ª‚Ì”»’è‚ªo‚Ä‚¢‚é‚©
+	// ã‚«ãƒ—ã‚»ãƒ«1ã¤åˆ†ã®åˆ¤å®šãŒå‡ºã¦ã„ã‚‹ã‹
 	bool IsVolumeActive(int volumeIndex, const AnimationController& anim) const;
 
-	// ƒJƒvƒZƒ‹1‚Â•ª‚ÌƒfƒoƒbƒO•`‰æ‚ÌF
+	// ã‚«ãƒ—ã‚»ãƒ«1ã¤åˆ†ã®ãƒ‡ãƒãƒƒã‚°æç”»ã®è‰²
 	unsigned int GetDebugColor(const HitCapsule& capsule) const;
 };

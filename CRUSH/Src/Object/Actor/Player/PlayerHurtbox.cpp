@@ -1,17 +1,17 @@
-#include "PlayerHurtbox.h"
+ï»¿#include "PlayerHurtbox.h"
 
 namespace
 {
-	// ”¼Œa
+	// åŠå¾„
 	constexpr float HURTBOX_RADIUS = 30.0f;
 
-	// “ª‚ÌƒtƒŒ[ƒ€–¼
+	// é ­ã®ãƒ•ãƒ¬ãƒ¼ãƒ å
 	constexpr const char* HEAD_FRAME_NAME = "mixamorig:Head";
 
-	// ¶‘«‚ÌƒtƒŒ[ƒ€–¼
+	// å·¦è¶³ã®ãƒ•ãƒ¬ãƒ¼ãƒ å
 	constexpr const char* LEFT_FOOT_FRAME_NAME = "mixamorig:LeftFoot";
 
-	// ‰E‘«‚ÌƒtƒŒ[ƒ€–¼
+	// å³è¶³ã®ãƒ•ãƒ¬ãƒ¼ãƒ å
 	constexpr const char* RIGHT_FOOT_FRAME_NAME = "mixamorig:RightFoot";
 }
 
@@ -34,19 +34,19 @@ PlayerHurtbox::~PlayerHurtbox(void)
 
 void PlayerHurtbox::Update(void)
 {
-	// ‚Ç‚ê‚©ˆê‚Â‚ª-1‚È‚çA‰½‚à‚µ‚È‚¢
+	// ã©ã‚Œã‹ä¸€ã¤ãŒ-1ãªã‚‰ã€ä½•ã‚‚ã—ãªã„
 	if (headFrameIndex_ == -1 || leftFootFrameIndex_ == -1 || rightFootFrameIndex_ == -1) return;
 
-	// “ª‚ÌˆÊ’u
+	// é ­ã®ä½ç½®
 	VECTOR headPos = MV1GetFramePosition(modelId_, headFrameIndex_);
 	
-	// ¶‘«‚ÌˆÊ’u
+	// å·¦è¶³ã®ä½ç½®
 	VECTOR leftFootPos = MV1GetFramePosition(modelId_, leftFootFrameIndex_);
 	
-	// ‰E‘«‚ÌˆÊ’u
+	// å³è¶³ã®ä½ç½®
 	VECTOR rightFootPos = MV1GetFramePosition(modelId_, rightFootFrameIndex_);
 
-	// —¼‘«‚Ì^‚ñ’†‚ÌˆÊ’u
+	// ä¸¡è¶³ã®çœŸã‚“ä¸­ã®ä½ç½®
 	VECTOR midFootPos = VScale(VAdd(leftFootPos, rightFootPos), 0.5f);
 
 	SetSegment(midFootPos, headPos);

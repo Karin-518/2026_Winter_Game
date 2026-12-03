@@ -1,4 +1,4 @@
-#include "Hurtbox.h"
+﻿#include "Hurtbox.h"
 
 namespace
 {

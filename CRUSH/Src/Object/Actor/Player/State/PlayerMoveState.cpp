@@ -1,42 +1,42 @@
-#include "../../../../Input/InputManager.h"
+ï»¿#include "../../../../Input/InputManager.h"
 #include "../../../Common/AnimationController/AnimationController.h"
 #include "../Player.h"
 #include "PlayerMoveState.h"
 
 namespace
 {
-	// ‘–‚èˆÚ“®‘¬“x
+	// èµ°ã‚Šç§»å‹•é€Ÿåº¦
 	constexpr float RUN_POW = 8.0f;
 
-	// ƒ_ƒbƒVƒ…ˆÚ“®‘¬“x
+	// ãƒ€ãƒƒã‚·ãƒ¥ç§»å‹•é€Ÿåº¦
 	constexpr float SPRINT_POW = 12.0f;
 
-	// ƒuƒŒƒ“ƒhƒtƒŒ[ƒ€”
+	// ãƒ–ãƒ¬ãƒ³ãƒ‰ãƒ•ãƒ¬ãƒ¼ãƒ æ•°
 	constexpr float  BLEND_FRAME = 10.0f;
 }
 
 void PlayerMoveState::Enter(Player& owner)
 {
-	// ‘–‚éƒAƒjƒ[ƒVƒ‡ƒ“‚ÌÄ¶
+	// èµ°ã‚‹ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®å†ç”Ÿ
 	owner.GetAnimationController()->Play(static_cast<int>(Player::ANIM_TYPE::RUN));
 }
 
 PLAYER_STATE PlayerMoveState::Update(Player& owner)
 {
-	// UŒ‚“ü—Í‚ª‚ ‚ê‚ÎAUŒ‚ƒXƒe[ƒg‚ÉØ‚è‘Ö‚¦
+	// æ”»æ’ƒå…¥åŠ›ãŒã‚ã‚Œã°ã€æ”»æ’ƒã‚¹ãƒ†ãƒ¼ãƒˆã«åˆ‡ã‚Šæ›¿ãˆ
 	if (InputManager::GetInstance()->IsActionDown(INPUT_INFO::ACTION::ATTACK))
 	{
 		return PLAYER_STATE::ATTACK;
 	}
 
-	// ‰ñ”ğ“ü—Í‚ª‚ ‚èAƒXƒ^ƒ~ƒi‚ğg‚¦‚éó‘Ô‚È‚çA‰ñ”ğƒXƒe[ƒg‚ÉØ‚è‘Ö‚¦
+	// å›é¿å…¥åŠ›ãŒã‚ã‚Šã€ã‚¹ã‚¿ãƒŸãƒŠã‚’ä½¿ãˆã‚‹çŠ¶æ…‹ãªã‚‰ã€å›é¿ã‚¹ãƒ†ãƒ¼ãƒˆã«åˆ‡ã‚Šæ›¿ãˆ
 	if (InputManager::GetInstance()->IsActionDown(INPUT_INFO::ACTION::DODGE)
 		&& owner.CanUseStamina())
 	{
 		return PLAYER_STATE::DODGE;
 	}
 
-	// ˆÚ“®“ü—Í‚ª‚È‚¯‚ê‚ÎA‘Ò‹@ƒXƒe[ƒg‚ÉØ‚è‘Ö‚¦
+	// ç§»å‹•å…¥åŠ›ãŒãªã‘ã‚Œã°ã€å¾…æ©Ÿã‚¹ãƒ†ãƒ¼ãƒˆã«åˆ‡ã‚Šæ›¿ãˆ
 	if (!InputManager::GetInstance()->IsAction(INPUT_INFO::ACTION::MOVE_UP) &&
 		!InputManager::GetInstance()->IsAction(INPUT_INFO::ACTION::MOVE_DOWN) &&
 		!InputManager::GetInstance()->IsAction(INPUT_INFO::ACTION::MOVE_LEFT) &&
@@ -45,11 +45,11 @@ PLAYER_STATE PlayerMoveState::Update(Player& owner)
 		return PLAYER_STATE::IDLE;
 	}
 	
-	// ‘–‚è‚ğƒfƒtƒHƒ‹ƒg‚É‚µ‚Ä‚¨‚­
+	// èµ°ã‚Šã‚’ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã«ã—ã¦ãŠã
 	Player::ANIM_TYPE anim = Player::ANIM_TYPE::RUN;
 	float pow = RUN_POW;
 
-	// ƒ_ƒbƒVƒ…“ü—Í‚ª‚ ‚ê‚ÎAˆÚ“®‘¬“x‚ğã‚°‚é
+	// ãƒ€ãƒƒã‚·ãƒ¥å…¥åŠ›ãŒã‚ã‚Œã°ã€ç§»å‹•é€Ÿåº¦ã‚’ä¸Šã’ã‚‹
 	if (InputManager::GetInstance()->IsAction(INPUT_INFO::ACTION::SPRINT)
 		&& owner.CanUseStamina())
 	{
@@ -58,12 +58,12 @@ PLAYER_STATE PlayerMoveState::Update(Player& owner)
 		owner.ConsumeSprintStamina();
 	}
 
-	// ƒAƒjƒ[ƒVƒ‡ƒ“‚ÌÄ¶‚ÆˆÚ“®
+	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®å†ç”Ÿã¨ç§»å‹•
 	AnimationController::PlayParam playParam;
 	playParam.blendFrame = BLEND_FRAME;
 	owner.GetAnimationController()->Play(static_cast<int>(anim), playParam);
 	owner.MoveByInput(pow);
 
-	// ‰½‚à‚È‚¯‚ê‚ÎAØ‚è‘Ö‚¦‚È‚¢
+	// ä½•ã‚‚ãªã‘ã‚Œã°ã€åˆ‡ã‚Šæ›¿ãˆãªã„
 	return PLAYER_STATE::NONE;
 }

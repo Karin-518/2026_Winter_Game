@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 // プレイヤーの攻撃の種類
 enum class PLAYER_ATTACK_ID

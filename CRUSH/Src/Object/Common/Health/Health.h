@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include <functional>
 #include "../Gauge/Gauge.h"
 
@@ -6,56 +6,56 @@ class Health
 {
 public:
 
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	Health(void);
 
-	// ƒfƒXƒgƒ‰ƒNƒ^
+	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	~Health(void) = default;
 
-	// ‰Šú‰»
+	// åˆæœŸåŒ–
 	void Init(int maxHp);
 
-	// XV
+	// æ›´æ–°
 	void Update(void);
 	
-	// ƒ_ƒ[ƒW‚ğ—^‚¦‚é
+	// ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚’ä¸ãˆã‚‹
 	bool Damage(int damage);
 
-	// –³“G‚É‚·‚é
+	// ç„¡æ•µã«ã™ã‚‹
 	void SetInvincible(int frame);
 
-	// –³“G’†‚©
+	// ç„¡æ•µä¸­ã‹
 	bool IsInvincible(void) const { return invincibleFrame_ > 0; }
 
-	// HP‚Ìæ“¾
+	// HPã®å–å¾—
 	int GetHp(void) const { return static_cast<int>(hpGauge_.GetValue()); }
 
-	// Å‘åHP‚Ìæ“¾
+	// æœ€å¤§HPã®å–å¾—
 	int GetMaxHp(void) const { return static_cast<int>(hpGauge_.GetMax()); }
 
-	// HPƒQ[ƒW‚Ìæ“¾
+	// HPã‚²ãƒ¼ã‚¸ã®å–å¾—
 	const Gauge& GetHpGauge(void) const { return hpGauge_; }
 
-	// –³“G‚Ìc‚èƒtƒŒ[ƒ€‚Ìæ“¾
+	// ç„¡æ•µã®æ®‹ã‚Šãƒ•ãƒ¬ãƒ¼ãƒ ã®å–å¾—
 	int GetInvincibleFrame(void) const { return invincibleFrame_; }
 
-	// ’Ê’m‚Ì“o˜^
+	// é€šçŸ¥ã®ç™»éŒ²
 	void SetOnDead(std::function<void(void)> func) { onDead_ = func; }
 
-	// €–S‚µ‚½‚©Šm”F
+	// æ­»äº¡ã—ãŸã‹ç¢ºèª
 	bool IsDead(void) const { return hpGauge_.IsEmpty(); }
 
 private:
 
-	// HP‚Ì’l‚ğŠÇ—‚·‚éƒQ[ƒW
+	// HPã®å€¤ã‚’ç®¡ç†ã™ã‚‹ã‚²ãƒ¼ã‚¸
 	Gauge hpGauge_;
 
-	// –³“G‚Ìc‚èƒtƒŒ[ƒ€
+	// ç„¡æ•µã®æ®‹ã‚Šãƒ•ãƒ¬ãƒ¼ãƒ 
 	int invincibleFrame_;
 
-	// HP‚ª0‚É‚È‚Á‚½‚Æ‚«‚Ì’Ê’mæ
+	// HPãŒ0ã«ãªã£ãŸã¨ãã®é€šçŸ¥å…ˆ
 	std::function<void(void)> onDead_;
 
-	// “o˜^‚³‚ê‚Ä‚¢‚ê‚ÎŒÄ‚Ô
+	// ç™»éŒ²ã•ã‚Œã¦ã„ã‚Œã°å‘¼ã¶
 	void Notify(const std::function<void(void)>& func) const;
 };

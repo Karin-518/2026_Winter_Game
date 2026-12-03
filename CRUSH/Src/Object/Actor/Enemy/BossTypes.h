@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 // ボスの攻撃の種類
 enum class BOSS_ATTACK_ID

@@ -1,4 +1,4 @@
-#include <memory>
+ï»¿#include <memory>
 #include "../../../Audio/AudioManager.h"
 #include "../../../Input/InputManager.h"
 #include "../../../Common/Math/Math.h"
@@ -25,97 +25,97 @@
 
 namespace
 {
-	// ‰Šúƒ[ƒJƒ‹Šp“x
+	// åˆæœŸãƒ­ãƒ¼ã‚«ãƒ«è§’åº¦
 	constexpr float DEFAULT_LOCAL_ANGLE_DEG_Y = 180.0f;
 
-	// ‘«Œ³‚Ìü•ª‚Ìn“_
+	// è¶³å…ƒã®ç·šåˆ†ã®å§‹ç‚¹
 	constexpr VECTOR LINE_START_POS = { 0.0f, 10.0f, 0.0f };
 
-	// ‘«Œ³‚Ìü•ª‚ÌI“_
+	// è¶³å…ƒã®ç·šåˆ†ã®çµ‚ç‚¹
 	constexpr VECTOR LINE_END_POS = { 0.0f, -10.0f, 0.0f };
 
-	// “–‚½‚è”»’è‚ÌƒJƒvƒZƒ‹‚ÌŠJnˆÊ’u
+	// å½“ãŸã‚Šåˆ¤å®šã®ã‚«ãƒ—ã‚»ãƒ«ã®é–‹å§‹ä½ç½®
 	constexpr VECTOR START_CAPSULE_POS = { 0.0f, 110.0f, 0.0f };
 
-	// “–‚½‚è”»’è‚ÌƒJƒvƒZƒ‹‚ÌI—¹ˆÊ’u
+	// å½“ãŸã‚Šåˆ¤å®šã®ã‚«ãƒ—ã‚»ãƒ«ã®çµ‚äº†ä½ç½®
 	constexpr VECTOR END_CAPSULE_POS = { 0.0f, 30.0f, 0.0f };
 
-	// “–‚½‚è”»’è‚ÌƒJƒvƒZƒ‹‚Ì”¼Œa
+	// å½“ãŸã‚Šåˆ¤å®šã®ã‚«ãƒ—ã‚»ãƒ«ã®åŠå¾„
 	constexpr float CAPSULE_RADIUS = 20.0f;
 
-	// ƒAƒjƒ[ƒVƒ‡ƒ“‚Ì‘¬“x
+	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®é€Ÿåº¦
 	constexpr float ANIMATION_SPEED = 0.6f;
 
-	// UŒ‚‚ÌƒAƒjƒ[ƒVƒ‡ƒ“‚Ì‘¬“x
+	// æ”»æ’ƒæ™‚ã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®é€Ÿåº¦
 	constexpr float ATTACK_ANIMATION_SPEED = 0.8f;
 
-	// ‚«”ò‚Ñ‚ÌƒAƒjƒ[ƒVƒ‡ƒ“‚Ì‘¬“x
+	// å¹ãé£›ã³ã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®é€Ÿåº¦
 	constexpr float KNOCKBACK_ANIMATION_SPEED = 0.8f;
 
-	// ‹N‚«ã‚ª‚è‚ÌƒAƒjƒ[ƒVƒ‡ƒ“‚Ì‘¬“x
+	// èµ·ãä¸ŠãŒã‚Šã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®é€Ÿåº¦
 	constexpr float STANDING_ANIMATION_SPEED = 0.8f;
 
-	// ƒ_ƒbƒVƒ…‚ÌƒAƒjƒ[ƒVƒ‡ƒ“‚Ì‘¬“x
+	// ãƒ€ãƒƒã‚·ãƒ¥ã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®é€Ÿåº¦
 	constexpr float SPRINT_ANIMATION_SPEED = 0.8f;
 
-	// ‰ñ”ğ‚ÌƒAƒjƒ[ƒVƒ‡ƒ“‚Ì‘¬“x
+	// å›é¿æ™‚ã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®é€Ÿåº¦
 	constexpr float ROLL_ANIMATION_SPEED = 1.7f;
 
-	// “ü—Í’l‚Ì•âŠÔ’li¬‚³‚¢‚Ù‚ÇŠµ«‚ª‹­‚¢j
+	// å…¥åŠ›å€¤ã®è£œé–“å€¤ï¼ˆå°ã•ã„ã»ã©æ…£æ€§ãŒå¼·ã„ï¼‰
 	constexpr float INPUT_SMOOTH = 0.25f;
 
-	// ƒvƒŒƒCƒ„[‚ÌÅ‘åHP
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®æœ€å¤§HP
 	constexpr int MAX_HP = 100;
 
-	// –³“GŠÔ‚ÌƒtƒŒ[ƒ€
+	// ç„¡æ•µæ™‚é–“ã®ãƒ•ãƒ¬ãƒ¼ãƒ 
 	constexpr int HIT_INVINCIBLE_FRAME = 60;
 
-	// UŒ‚ƒAƒjƒ‚Ö‚ÌƒuƒŒƒ“ƒh‚ÌƒtƒŒ[ƒ€”
+	// æ”»æ’ƒã‚¢ãƒ‹ãƒ¡ã¸ã®ãƒ–ãƒ¬ãƒ³ãƒ‰ã®ãƒ•ãƒ¬ãƒ¼ãƒ æ•°
 	constexpr int ATTACK_BLEND_FRAME = 4;
 
-	// ‰ŠúˆÊ’u
+	// åˆæœŸä½ç½®
 	constexpr VECTOR INIT_POS = { -1673.0f, 0.0f, -1234.0f };
 
-	// ‰Šú‚ÌŒü‚«(Y²A“x)
+	// åˆæœŸã®å‘ã(Yè»¸ã€åº¦)
 	constexpr float INIT_ANGLE_DEG_Y = 73.0f;
 
-	// ‚Ì‚¯‚¼‚è‚ÌƒAƒjƒ[ƒVƒ‡ƒ“‚Ì‘¬“x
+	// ã®ã‘ãã‚Šã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®é€Ÿåº¦
 	constexpr float HIT_ANIMATION_SPEED = 1.5f;
 
-	// ‚Ì‚¯‚¼‚èƒAƒjƒ[ƒVƒ‡ƒ“‚Ö‚ÌƒuƒŒƒ“ƒhƒtƒŒ[ƒ€”
+	// ã®ã‘ãã‚Šã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã¸ã®ãƒ–ãƒ¬ãƒ³ãƒ‰ãƒ•ãƒ¬ãƒ¼ãƒ æ•°
 	constexpr int HIT_BLEND_FRAME = 4;
 
-	// Œ•‚ğ‚½‚¹‚éè‚ÌƒtƒŒ[ƒ€–¼
+	// å‰£ã‚’æŒãŸã›ã‚‹æ‰‹ã®ãƒ•ãƒ¬ãƒ¼ãƒ å
 	constexpr TCHAR HAND_FRAME_NAME[] = "mixamorig:RightHand";
 
-	// ˜‚ÌƒtƒŒ[ƒ€–¼
+	// è…°ã®ãƒ•ãƒ¬ãƒ¼ãƒ å
 	constexpr TCHAR ROOT_FRAME_NAME[] = "mixamorig:Hips";
 
-	// ‹N‚«ã‚ª‚èƒAƒjƒ[ƒVƒ‡ƒ“‚Ö‚ÌƒuƒŒƒ“ƒhƒtƒŒ[ƒ€”
+	// èµ·ãä¸ŠãŒã‚Šã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã¸ã®ãƒ–ãƒ¬ãƒ³ãƒ‰ãƒ•ãƒ¬ãƒ¼ãƒ æ•°
 	constexpr int STANDING_BLEND_FRAME = 8;
 
-	// Œ•‚ÌƒJƒvƒZƒ‹‚Ì”¼Œa
+	// å‰£ã®ã‚«ãƒ—ã‚»ãƒ«ã®åŠå¾„
 	constexpr float SWORD_RADIUS = 15.0f;
 
-	// UŒ‚‚Ì”»’èƒŠƒXƒg‚Ì’†‚ÅAŒ•‚ÌƒJƒvƒZƒ‹‚Ì”Ô†
+	// æ”»æ’ƒã®åˆ¤å®šãƒªã‚¹ãƒˆã®ä¸­ã§ã€å‰£ã®ã‚«ãƒ—ã‚»ãƒ«ã®ç•ªå·
 	constexpr int SWORD_VOLUME_INDEX = 0;
 
-	// ƒXƒ^ƒ~ƒi‚ÌÅ‘å’l
+	// ã‚¹ã‚¿ãƒŸãƒŠã®æœ€å¤§å€¤
 	constexpr float MAX_STAMINA = 100.0f;
 
-	// 1ƒtƒŒ[ƒ€‚Å‰ñ•œ‚·‚éƒXƒ^ƒ~ƒi
+	// 1ãƒ•ãƒ¬ãƒ¼ãƒ ã§å›å¾©ã™ã‚‹ã‚¹ã‚¿ãƒŸãƒŠ
 	constexpr float STAMINA_RECOVER_PER_FRAME = 0.5f;
 
-	// ƒXƒ^ƒ~ƒi‚ğg‚Á‚Ä‚©‚çA‰ñ•œ‚ªn‚Ü‚é‚Ü‚Å‚Ì‘Ò‚¿ƒtƒŒ[ƒ€”
+	// ã‚¹ã‚¿ãƒŸãƒŠã‚’ä½¿ã£ã¦ã‹ã‚‰ã€å›å¾©ãŒå§‹ã¾ã‚‹ã¾ã§ã®å¾…ã¡ãƒ•ãƒ¬ãƒ¼ãƒ æ•°
 	constexpr int STAMINA_RECOVER_WAIT_FRAME = 30;
 
-	// ‰ñ”ğ‚Åg‚¤ƒXƒ^ƒ~ƒi
+	// å›é¿ã§ä½¿ã†ã‚¹ã‚¿ãƒŸãƒŠ
 	constexpr float DODGE_STAMINA_COST = 25.0f;
 
-	// ƒ_ƒbƒVƒ…’†‚É1ƒtƒŒ[ƒ€‚Åg‚¤ƒXƒ^ƒ~ƒi
+	// ãƒ€ãƒƒã‚·ãƒ¥ä¸­ã«1ãƒ•ãƒ¬ãƒ¼ãƒ ã§ä½¿ã†ã‚¹ã‚¿ãƒŸãƒŠ
 	constexpr float SPRINT_STAMINA_PER_FRAME = 0.4f;
 
-	// ”æ‚ê‚½ó‘Ô‚©‚ç–ß‚éƒXƒ^ƒ~ƒi‚ÌŠ„‡
+	// ç–²ã‚ŒãŸçŠ¶æ…‹ã‹ã‚‰æˆ»ã‚‹ã‚¹ã‚¿ãƒŸãƒŠã®å‰²åˆ
 	constexpr float EXHAUSTED_RECOVER_RATE = 0.25f;
 }
 
@@ -143,28 +143,28 @@ void Player::Update(void)
 {
 	if (hitStop_->IsStopping()) return;
 
-	// –³“G‚Ìc‚è‚ğŒ¸‚ç‚·
+	// ç„¡æ•µã®æ®‹ã‚Šã‚’æ¸›ã‚‰ã™
 	health_.Update();
 
-	// ƒXƒ^ƒ~ƒi‚ÌXV
+	// ã‚¹ã‚¿ãƒŸãƒŠã®æ›´æ–°
 	UpdateStamina();
 
-	// ƒXƒe[ƒg‚ÌXV
+	// ã‚¹ãƒ†ãƒ¼ãƒˆã®æ›´æ–°
 	state_.Update();
 
 	ActorBase::Update();
 
-	// ˆÚ“®‚ª”½‰f‚³‚ê‚½ˆÊ’u‚É‡‚í‚¹‚é
+	// ç§»å‹•ãŒåæ˜ ã•ã‚ŒãŸä½ç½®ã«åˆã‚ã›ã‚‹
 	hurtbox_->Update();
 
-	// ”½‰f‚³‚ê‚½è‚ÌˆÊ’u‚É‡‚í‚¹‚é
+	// åæ˜ ã•ã‚ŒãŸæ‰‹ã®ä½ç½®ã«åˆã‚ã›ã‚‹
 	weapon_.Update();
 
-	// Œ•‚Ìn‚ÌˆÊ’u‚ğAUŒ‚‚ÌƒJƒvƒZƒ‹‚É“n‚·
+	// å‰£ã®åˆƒã®ä½ç½®ã‚’ã€æ”»æ’ƒã®ã‚«ãƒ—ã‚»ãƒ«ã«æ¸¡ã™
 	attackController_.SetCapsulePos(
 		SWORD_VOLUME_INDEX, weapon_.GetBladeRootPos(), weapon_.GetBladeTipPos());
 
-	// UŒ‚‚ÌXV
+	// æ”»æ’ƒã®æ›´æ–°
 	attackController_.Update(*animationController_);
 }
 
@@ -172,12 +172,12 @@ void Player::Draw(void)
 {
 	ActorBase::Draw();
 
-	// Œ•‚Ì•`‰æ
+	// å‰£ã®æç”»
 	weapon_.Draw();
 
 #ifdef _DEBUG
 
-	// UŒ‚‚ÌƒJƒvƒZƒ‹‚Æn‚Ìc
+	// æ”»æ’ƒã®ã‚«ãƒ—ã‚»ãƒ«ã¨åˆƒã®èŠ¯
 	attackController_.DrawDebug();
 	weapon_.DrawDebug();
 
@@ -185,24 +185,24 @@ void Player::Draw(void)
 
 	DrawFormatString(
 		0, 50, 0xffffff,
-		"ƒLƒƒƒ‰Šp“x@ F(%.1f, %.1f, %.1f)",
+		"ã‚­ãƒ£ãƒ©è§’åº¦ã€€ ï¼š(%.1f, %.1f, %.1f)",
 		Math::Rad2Deg(angle_.x),
 		Math::Rad2Deg(angle_.y),
 		Math::Rad2Deg(angle_.z)
 	);
 
-	// ƒfƒoƒbƒO•\¦
-	DrawFormatString(0, 90, 0xffffff, "HPF%d / %d", health_.GetHp(), health_.GetMaxHp());
-	DrawFormatString(0, 110, 0xffffff, "–³“GF%s", health_.IsInvincible() ? "‚ ‚è" : "‚È‚µ");
+	// ãƒ‡ãƒãƒƒã‚°è¡¨ç¤º
+	DrawFormatString(0, 90, 0xffffff, "HPï¼š%d / %d", health_.GetHp(), health_.GetMaxHp());
+	DrawFormatString(0, 110, 0xffffff, "ç„¡æ•µï¼š%s", health_.IsInvincible() ? "ã‚ã‚Š" : "ãªã—");
 
-	DrawFormatString(0, 250, 0xffffff, "ƒXƒ^ƒ~ƒiF%.1f / %.1f ”æ‚êF%d", staminaGauge_.GetValue(), staminaGauge_.GetMax(), isExhausted_);
+	DrawFormatString(0, 250, 0xffffff, "ã‚¹ã‚¿ãƒŸãƒŠï¼š%.1f / %.1f ç–²ã‚Œï¼š%d", staminaGauge_.GetValue(), staminaGauge_.GetMax(), isExhausted_);
 
 #endif //_DEBUG
 }
 
 void Player::MoveByInput(float speed)
 {
-	// “ü—Í‚Ì‡¬
+	// å…¥åŠ›ã®åˆæˆ
 	VECTOR dir = CalcInputDir();
 
 	if (Math::EqualsVZero(dir)) return;
@@ -211,53 +211,53 @@ void Player::MoveByInput(float speed)
 	dir.z = preInputDir_.z + (dir.z - preInputDir_.z) * INPUT_SMOOTH;
 	preInputDir_ = dir;
 
-	// ³‹K‰»‚ÆƒJƒƒ‰‚Ì‰ñ“]
+	// æ­£è¦åŒ–ã¨ã‚«ãƒ¡ãƒ©ã®å›è»¢
 	moveDir_ = ToWorldDir(dir);
 
-	// •ûŒü~ƒXƒs[ƒh‚ÅˆÚ“®—Ê‚ğì‚Á‚ÄAÀ•W‚É‘«‚µ‚ÄˆÚ“®
+	// æ–¹å‘Ã—ã‚¹ãƒ”ãƒ¼ãƒ‰ã§ç§»å‹•é‡ã‚’ä½œã£ã¦ã€åº§æ¨™ã«è¶³ã—ã¦ç§»å‹•
 	pos_ = VAdd(pos_, VScale(moveDir_, speed));
 }
 
 bool Player::OnHit(const HitInfo& hitInfo)
 {
-	// ƒ_ƒ[ƒW‚ª’Ê‚ç‚È‚©‚Á‚½‚ç‰½‚à‚µ‚È‚¢
+	// ãƒ€ãƒ¡ãƒ¼ã‚¸ãŒé€šã‚‰ãªã‹ã£ãŸã‚‰ä½•ã‚‚ã—ãªã„
 	if (!health_.Damage(hitInfo.damage)) return false;
 
 	SceneManager::GetInstance()->GetShader()->
 		SetVignettePower(Shader::DAMAGE_VIGNETTE_POWER);
 
-	// “|‚ê‚½‚çA‚Ì‚¯‚¼‚ç‚È‚¢
+	// å€’ã‚ŒãŸã‚‰ã€ã®ã‘ãã‚‰ãªã„
 	if (health_.IsDead()) return true;
 
-	// –³“G
+	// ç„¡æ•µ
 	health_.SetInvincible(HIT_INVINCIBLE_FRAME);
 	
-	// ‚«”ò‚Ñ
+	// å¹ãé£›ã³
 	if (hitInfo.reaction == HIT_REACTION::KNOCKBACK)
 	{
-		// ƒmƒbƒNƒoƒbƒNˆ—
+		// ãƒãƒƒã‚¯ãƒãƒƒã‚¯å‡¦ç†
 		PrepareKnockback(hitInfo);
 		state_.RequestState(PLAYER_STATE::KNOCKBACK);
 		return true;
 	}
 
-	// ‹¯‚İ
+	// æ€¯ã¿
 	state_.RequestState(PLAYER_STATE::HIT);
 	return true;
 }
 
 bool Player::IsDead(void) const
 {
-	// €–SƒXƒe[ƒg‚Å‚È‚¯‚ê‚ÎAI‚í‚Á‚Ä‚¢‚È‚¢
+	// æ­»äº¡ã‚¹ãƒ†ãƒ¼ãƒˆã§ãªã‘ã‚Œã°ã€çµ‚ã‚ã£ã¦ã„ãªã„
 	if (state_.GetStateId() != PLAYER_STATE::DEAD) return false;
 
-	// ƒAƒjƒ[ƒVƒ‡ƒ“‚ªÅŒã‚Ü‚ÅÄ¶‚µ‚½‚©
+	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ãŒæœ€å¾Œã¾ã§å†ç”Ÿã—ãŸã‹
 	return animationController_->IsEnd();
 }
 
 void Player::StartStanding(void)
 {
-	// ‹N‚«ã‚ª‚èƒAƒjƒ‚ğÄ¶
+	// èµ·ãä¸ŠãŒã‚Šã‚¢ãƒ‹ãƒ¡ã‚’å†ç”Ÿ
 	AnimationController::PlayParam playParam;
 	playParam.isLoop = false;
 	playParam.blendFrame = STANDING_BLEND_FRAME;
@@ -278,13 +278,13 @@ void Player::ConsumeSprintStamina(void)
 
 void Player::InitLoad(void)
 {
-	// ƒ‚ƒfƒ‹‚Ìƒ[ƒh
+	// ãƒ¢ãƒ‡ãƒ«ã®ãƒ­ãƒ¼ãƒ‰
 	ResourceManager::GetInstance()->Load(ResourceManager::SRC::PLAYER);
 
-	// Œ•‚Ìƒ[ƒh
+	// å‰£ã®ãƒ­ãƒ¼ãƒ‰
 	ResourceManager::GetInstance()->Load(ResourceManager::SRC::PLAYER_SWORD);
 
-	// ƒ‚ƒfƒ‹ƒAƒjƒ[ƒVƒ‡ƒ“‚Ìƒ[ƒh
+	// ãƒ¢ãƒ‡ãƒ«ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®ãƒ­ãƒ¼ãƒ‰
 	ResourceManager::GetInstance()->Load(ResourceManager::SRC::PLAYER_ANIM_IDLE);
 	ResourceManager::GetInstance()->Load(ResourceManager::SRC::PLAYER_ANIM_WALK);
 	ResourceManager::GetInstance()->Load(ResourceManager::SRC::PLAYER_ANIM_RUN);
@@ -304,45 +304,45 @@ void Player::InitTransform(void)
 												ResourceManager::SRC::PLAYER);
 	}
 
-	// ƒ‚ƒfƒ‹‚ÌŠp“x
+	// ãƒ¢ãƒ‡ãƒ«ã®è§’åº¦
 	angle_ = { 0.0f, Math::Deg2Rad(INIT_ANGLE_DEG_Y), 0.0f };
 	localAngle_ = { 0.0f, Math::Deg2Rad(DEFAULT_LOCAL_ANGLE_DEG_Y), 0.0f };
 
-	// Šp“x‚©‚ç•ûŒü‚É•ÏŠ·‚·‚é
+	// è§’åº¦ã‹ã‚‰æ–¹å‘ã«å¤‰æ›ã™ã‚‹
 	moveDir_ = { sinf(angle_.y), 0.0f, cosf(angle_.y) };
 	preInputDir_ = moveDir_;
 
-	// s—ñ‚Ì‡¬(q, e‚Æw’è‚·‚é‚ÆeËq‚Ì‡‚É“K—p‚³‚ê‚é)
+	// è¡Œåˆ—ã®åˆæˆ(å­, è¦ªã¨æŒ‡å®šã™ã‚‹ã¨è¦ªâ‡’å­ã®é †ã«é©ç”¨ã•ã‚Œã‚‹)
 	MATRIX mat = Matrix::Multiplication(localAngle_, angle_);
 
-	// ‰ñ“]s—ñ‚ğƒ‚ƒfƒ‹‚É”½‰f
+	// å›è»¢è¡Œåˆ—ã‚’ãƒ¢ãƒ‡ãƒ«ã«åæ˜ 
 	MV1SetRotationMatrix(modelId_, mat);
 
-	// ƒ‚ƒfƒ‹‚ÌˆÊ’uİ’è
+	// ãƒ¢ãƒ‡ãƒ«ã®ä½ç½®è¨­å®š
 	pos_ = INIT_POS;
 	MV1SetPosition(modelId_, pos_);
 }
 
 void Player::InitCollider(void)
 {
-	// ‘«Œ³‚Ìü•ª(’n–Ê”»’è)
+	// è¶³å…ƒã®ç·šåˆ†(åœ°é¢åˆ¤å®š)
 	groundLine_ = new ColliderLine(
 		ColliderBase::TAG::PLAYER, &pos_, LINE_START_POS, LINE_END_POS);
 
-	// ‘Ì‚ÌƒJƒvƒZƒ‹(•Ç”»’è)
+	// ä½“ã®ã‚«ãƒ—ã‚»ãƒ«(å£åˆ¤å®š)
 	bodyCapsule_ = new ColliderCapsule(
 		ColliderBase::TAG::PLAYER, &pos_, START_CAPSULE_POS, END_CAPSULE_POS, CAPSULE_RADIUS);
 
-	// H‚ç‚¢”»’è
+	// é£Ÿã‚‰ã„åˆ¤å®š
 	hurtbox_ = std::make_unique<PlayerHurtbox>(modelId_, this);
 }
 
 void Player::InitAnimation(void)
 {
-	// ƒ‚ƒfƒ‹ƒAƒjƒ[ƒVƒ‡ƒ“§Œä‚Ì‰Šú‰»
+	// ãƒ¢ãƒ‡ãƒ«ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³åˆ¶å¾¡ã®åˆæœŸåŒ–
 	animationController_ = new AnimationController(modelId_);
 
-	// ƒ‚ƒfƒ‹ƒAƒjƒ[ƒVƒ‡ƒ“‚Ì’Ç‰Á
+	// ãƒ¢ãƒ‡ãƒ«ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®è¿½åŠ 
 	AddAnimation(ANIM_TYPE::IDLE, ResourceManager::SRC::PLAYER_ANIM_IDLE, ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::RUN, ResourceManager::SRC::PLAYER_ANIM_RUN, ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::SPRINT, ResourceManager::SRC::PLAYER_ANIM_RUN, STANDING_ANIMATION_SPEED);
@@ -355,19 +355,19 @@ void Player::InitAnimation(void)
 
 	animationController_->SetRootFrame(MV1SearchFrame(modelId_, ROOT_FRAME_NAME));
 
-	// ‰ñ”ğƒAƒjƒ‚Ì˜‚Ì‚¸‚ê‚ğ‘Å‚¿Á‚·
+	// å›é¿ã‚¢ãƒ‹ãƒ¡ã®è…°ã®ãšã‚Œã‚’æ‰“ã¡æ¶ˆã™
 	animationController_->SetCancelRootMove(static_cast<int>(ANIM_TYPE::ROLL));
 	
-	// ƒmƒbƒNƒoƒbƒNƒAƒjƒ‚Ì˜‚Ì‚¸‚ê‚ğ‘Å‚¿Á‚·
+	// ãƒãƒƒã‚¯ãƒãƒƒã‚¯ã‚¢ãƒ‹ãƒ¡ã®è…°ã®ãšã‚Œã‚’æ‰“ã¡æ¶ˆã™
 	animationController_->SetCancelRootMove(static_cast<int>(ANIM_TYPE::KNOCKBACK));
 
-	// ‹N‚«ã‚ª‚èƒAƒjƒ‚Ì˜‚Ì‚¸‚ê‚ğ‘Å‚¿Á‚·
+	// èµ·ãä¸ŠãŒã‚Šã‚¢ãƒ‹ãƒ¡ã®è…°ã®ãšã‚Œã‚’æ‰“ã¡æ¶ˆã™
 	animationController_->SetCancelRootMove(static_cast<int>(ANIM_TYPE::STANDING));
 }
 
 void Player::InitPost(void)
 {
-	// ƒXƒe[ƒg‚Ì’Ç‰Á
+	// ã‚¹ãƒ†ãƒ¼ãƒˆã®è¿½åŠ 
 	state_.Register(PLAYER_STATE::IDLE, std::make_unique<PlayerIdleState>());
 	state_.Register(PLAYER_STATE::MOVE, std::make_unique<PlayerMoveState>());
 	state_.Register(PLAYER_STATE::ATTACK, std::make_unique<PlayerAttackState>());
@@ -378,11 +378,11 @@ void Player::InitPost(void)
 
 	state_.Start(PLAYER_STATE::IDLE);
 
-	// HP ‚ğ–ƒ^ƒ“‚É‚µ‚ÄA0 ‚É‚È‚Á‚½‚Æ‚«‚Ì’Ê’mæ‚ğ“o˜^‚·‚é
+	// HP ã‚’æº€ã‚¿ãƒ³ã«ã—ã¦ã€0 ã«ãªã£ãŸã¨ãã®é€šçŸ¥å…ˆã‚’ç™»éŒ²ã™ã‚‹
 	health_.Init(MAX_HP);
 	health_.SetOnDead([this]() { OnDead(); });
 
-	// ƒXƒ^ƒ~ƒi‚Í–ƒ^ƒ“‚©‚çn‚ß‚ÄAg‚¤‚Ì‚ğ‚â‚ß‚é‚Æ­‚µ‘Ò‚Á‚Ä‚©‚ç‰ñ•œ‚·‚é
+	// ã‚¹ã‚¿ãƒŸãƒŠã¯æº€ã‚¿ãƒ³ã‹ã‚‰å§‹ã‚ã¦ã€ä½¿ã†ã®ã‚’ã‚„ã‚ã‚‹ã¨å°‘ã—å¾…ã£ã¦ã‹ã‚‰å›å¾©ã™ã‚‹
 	GaugeParam staminaParam;
 	staminaParam.initValue = MAX_STAMINA;
 	staminaParam.max = MAX_STAMINA;
@@ -390,33 +390,33 @@ void Player::InitPost(void)
 	staminaParam.waitFrameMax = STAMINA_RECOVER_WAIT_FRAME;
 	staminaGauge_.Init(staminaParam);
 
-	// g‚¢Ø‚Á‚½‚ç”æ‚ê‚½ó‘Ô‚É‚·‚é
+	// ä½¿ã„åˆ‡ã£ãŸã‚‰ç–²ã‚ŒãŸçŠ¶æ…‹ã«ã™ã‚‹
 	staminaGauge_.SetOnEmpty([this]() { isExhausted_ = true; });
 
 	isExhausted_ = false;
 
-	// UŒ‚ƒpƒ‰ƒ[ƒ^‚Ìİ’è
+	// æ”»æ’ƒãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ã®è¨­å®š
 	InitAttackParam();
 
-	// Œ•‚ğ‰Eè‚É‚½‚¹‚é
+	// å‰£ã‚’å³æ‰‹ã«æŒãŸã›ã‚‹
 	weapon_.Init(modelId_, HAND_FRAME_NAME);
 }
 
 void Player::OnDead(void)
 {
-	// €–S‚ÍŠO•”‚©‚çØ‚è‘Ö‚¦‚ğˆË—Š
+	// æ­»äº¡ã¯å¤–éƒ¨ã‹ã‚‰åˆ‡ã‚Šæ›¿ãˆã‚’ä¾é ¼
 	state_.RequestState(PLAYER_STATE::DEAD);
 }
 
 void Player::UpdateStamina(void)
 {
-	// ©“®‰ñ•œ
+	// è‡ªå‹•å›å¾©
 	staminaGauge_.Update();
 
-	// ”æ‚ê‚Ä‚¢‚È‚¯‚ê‚ÎA‰½‚à‚µ‚È‚¢
+	// ç–²ã‚Œã¦ã„ãªã‘ã‚Œã°ã€ä½•ã‚‚ã—ãªã„
 	if (!isExhausted_) return;
 
-	// ‚ ‚é’ö“x‰ñ•œ‚µ‚½‚çA”æ‚ê‚½ó‘Ô‚©‚ç–ß‚é
+	// ã‚ã‚‹ç¨‹åº¦å›å¾©ã—ãŸã‚‰ã€ç–²ã‚ŒãŸçŠ¶æ…‹ã‹ã‚‰æˆ»ã‚‹
 	if (staminaGauge_.GetRate() < EXHAUSTED_RECOVER_RATE) return;
 
 	isExhausted_ = false;
@@ -428,7 +428,7 @@ void Player::InitAttackParam(void)
 	slash1.damage = 20;
 	slash1.animType = static_cast<int>(ANIM_TYPE::ATTACK_1);
 
-	// Œ•‚ÌƒJƒvƒZƒ‹
+	// å‰£ã®ã‚«ãƒ—ã‚»ãƒ«
 	AttackHitVolume swordVolume;
 	swordVolume.radius = SWORD_RADIUS;
 	swordVolume.activeStart = 18.0f;
@@ -450,7 +450,7 @@ VECTOR Player::CalcInputDir(void) const
 
 VECTOR Player::ToWorldDir(const VECTOR& localDir) const
 {
-	// ƒJƒƒ‰‚Ì Y ‰ñ“]‚¾‚¯‚ğg‚¤
+	// ã‚«ãƒ¡ãƒ©ã® Y å›è»¢ã ã‘ã‚’ä½¿ã†
 	VECTOR cameraAngles = camera_->GetAngle();
 	MATRIX mat = MGetRotY(cameraAngles.y);
 
@@ -461,34 +461,34 @@ void Player::FaceInputDir(void)
 {
 	VECTOR dir = CalcInputDir();
 
-	// ??‚ª‚È‚¯‚ê‚ÎA¡‚ÌŒü‚«‚Ì‚Ü‚Ü
+	// ??ãŒãªã‘ã‚Œã°ã€ä»Šã®å‘ãã®ã¾ã¾
 	if (Math::EqualsVZero(dir)) return;
 
-	// ˆÚ“®‚Ì•âŠÔ‚ÌŠî€‚à‚»‚ë‚¦‚Ä‚¨‚­
+	// ç§»å‹•ã®è£œé–“ã®åŸºæº–ã‚‚ãã‚ãˆã¦ãŠã
 	preInputDir_ = VNorm(dir);
 
-	// Œü‚«‚ğ‘¦À‚É•Ï‚¦‚é
+	// å‘ãã‚’å³åº§ã«å¤‰ãˆã‚‹
 	moveDir_ = ToWorldDir(dir);
 	angle_.y = atan2f(moveDir_.x, moveDir_.z);
 }
 
 void Player::PrepareKnockback(const HitInfo& hitInfo)
 {
-	// UŒ‚‚µ‚½‘¤‚©‚ç©•ª‚ÖŒü‚©‚¤Œü‚«
+	// æ”»æ’ƒã—ãŸå´ã‹ã‚‰è‡ªåˆ†ã¸å‘ã‹ã†å‘ã
 	VECTOR awayDir = VSub(pos_, hitInfo.attackerPos);
 	awayDir.y = 0.0f;
 
-	// “¯‚¶ˆÊ’u‚È‚çA¡‚ÌŒü‚«‚ÌŒã‚ë‚Ö”ò‚Î‚·
+	// åŒã˜ä½ç½®ãªã‚‰ã€ä»Šã®å‘ãã®å¾Œã‚ã¸é£›ã°ã™
 	if (Math::EqualsVZero(awayDir))
 	{
 		awayDir = VScale(GetForward(), -1.0f);
 	}
 	awayDir = VNorm(awayDir);
 
-	// ‰¡‚É‚«”ò‚Î‚·Œü‚«
+	// æ¨ªã«å¹ãé£›ã°ã™å‘ã
 	VECTOR sideDir = CalcKnockbackSideDir(hitInfo);
 
-	// —£‚ê‚éŒü‚«‚É‰¡Œü‚«‚ğ¬‚º‚é
+	// é›¢ã‚Œã‚‹å‘ãã«æ¨ªå‘ãã‚’æ··ãœã‚‹
 	VECTOR mixedDir = VAdd(awayDir, VScale(sideDir, hitInfo.knockbackSideRate));
 
 	knockbackDir_ = VNorm(mixedDir);
@@ -497,17 +497,17 @@ void Player::PrepareKnockback(const HitInfo& hitInfo)
 
 VECTOR Player::CalcKnockbackSideDir(const HitInfo& hitInfo) const
 {
-	// UŒ‚‚µ‚½‘¤‚Ì‰E•ûŒü
+	// æ”»æ’ƒã—ãŸå´ã®å³æ–¹å‘
 	VECTOR attackerRight = { hitInfo.attackerForward.z, 0.0f, -hitInfo.attackerForward.x };
 
-	// UŒ‚‚Å‰¡‚ÌŒü‚«‚ªŒˆ‚Ü‚Á‚Ä‚¢‚ê‚ÎA‚»‚ÌŒü‚«‚Ö”ò‚Î‚·
+	// æ”»æ’ƒã§æ¨ªã®å‘ããŒæ±ºã¾ã£ã¦ã„ã‚Œã°ã€ãã®å‘ãã¸é£›ã°ã™
 	if (hitInfo.knockbackSide == KNOCKBACK_SIDE::RIGHT) return attackerRight;
 	if (hitInfo.knockbackSide == KNOCKBACK_SIDE::LEFT) return VScale(attackerRight, -1.0f);
 
-	// UŒ‚‚µ‚½‘¤‚©‚ç©•ª‚Ö‚ÌŒü‚«
+	// æ”»æ’ƒã—ãŸå´ã‹ã‚‰è‡ªåˆ†ã¸ã®å‘ã
 	VECTOR toSelf = VSub(pos_, hitInfo.attackerPos);
 
-	// ‰E‘¤‚É‚¢‚ê‚Î‰E‚ÖA¶‘¤‚É‚¢‚ê‚Î¶‚Ö”ò‚Î‚·
+	// å³å´ã«ã„ã‚Œã°å³ã¸ã€å·¦å´ã«ã„ã‚Œã°å·¦ã¸é£›ã°ã™
 	if (VDot(toSelf, attackerRight) >= 0.0f) return attackerRight;
 
 	return VScale(attackerRight, -1.0f);
@@ -517,17 +517,17 @@ void Player::StartAttack(PLAYER_ATTACK_ID id)
 {
 	const AttackParam& param = attackParams_[static_cast<int>(id)];
 
-	// “ü—Í‚ª‚ ‚ê‚ÎA‚»‚Ì•ûŒü‚Ö‚·‚®Œü‚­
+	// å…¥åŠ›ãŒã‚ã‚Œã°ã€ãã®æ–¹å‘ã¸ã™ãå‘ã
 	FaceInputDir();
 
-	// UŒ‚ƒAƒjƒ[ƒVƒ‡ƒ“‚ğÄ¶
+	// æ”»æ’ƒã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’å†ç”Ÿ
 	AnimationController::PlayParam playParam;
 	playParam.isLoop = false;
 	playParam.blendFrame = ATTACK_BLEND_FRAME;
 	playParam.isForce = true;
 	animationController_->Play(param.animType, playParam);
 
-	// ”»’è‚Ì€”õ
+	// åˆ¤å®šã®æº–å‚™
 	attackController_.Start(param);
 }
 
@@ -547,13 +547,13 @@ void Player::StartDodge(int invincibleFrame)
 
 	animationController_->Play(static_cast<int>(ANIM_TYPE::ROLL), false);
 
-	// “ü—Í‚ª‚ ‚ê‚ÎA‚»‚Ì•ûŒü‚Ö‚·‚®Œü‚­
+	// å…¥åŠ›ãŒã‚ã‚Œã°ã€ãã®æ–¹å‘ã¸ã™ãå‘ã
 	FaceInputDir();
 
-	// ‘O”¼‚¾‚¯–³“G
+	// å‰åŠã ã‘ç„¡æ•µ
 	health_.SetInvincible(invincibleFrame);
 
-	// ‰ñ”ğ‚ÅƒXƒ^ƒ~ƒi‚ğg‚¤
+	// å›é¿ã§ã‚¹ã‚¿ãƒŸãƒŠã‚’ä½¿ã†
 	staminaGauge_.Sub(DODGE_STAMINA_COST);
 }
 
@@ -564,7 +564,7 @@ const Hurtbox* Player::GetHurtbox(void) const
 
 void Player::StartHit(void)
 {
-	// ‚Ì‚¯‚¼‚èƒAƒjƒ[ƒVƒ‡ƒ“‚ğÄ¶
+	// ã®ã‘ãã‚Šã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’å†ç”Ÿ
 	AnimationController::PlayParam playParam;
 	playParam.isLoop = false;
 	playParam.blendFrame = HIT_BLEND_FRAME;
@@ -581,7 +581,7 @@ void Player::ExtendInvincible(int frame)
 
 void Player::StartKnockback(void)
 {
-	// UŒ‚‚µ‚½‘¤‚ğŒü‚­
+	// æ”»æ’ƒã—ãŸå´ã‚’å‘ã
 	VECTOR faceDir = VScale(knockbackDir_, -1.0f);
 	angle_.y = atan2f(faceDir.x, faceDir.z);
 
@@ -598,9 +598,9 @@ void Player::StartKnockback(void)
 
 void Player::UpdateKnockbackMove(float decayRate)
 {
-	// ‚«”ò‚ÔŒü‚«‚Öi‚Ş
+	// å¹ãé£›ã¶å‘ãã¸é€²ã‚€
 	pos_ = VAdd(pos_, VScale(knockbackDir_, knockbackSpeed_));
 
-	// ­‚µ‚¸‚Â’x‚­‚·‚é
+	// å°‘ã—ãšã¤é…ãã™ã‚‹
 	knockbackSpeed_ *= decayRate;
 }

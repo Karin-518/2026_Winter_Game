@@ -1,4 +1,4 @@
-#include <DxLib.h>
+ï»¿#include <DxLib.h>
 #include "../Application.h"
 
 #include "ResourceManager.h"
@@ -11,7 +11,7 @@ ResourceManager::ResourceManager(void)
 
 ResourceManager::~ResourceManager(void)
 {
-	// “Ç‚Ýž‚ñ‚¾‚à‚Ì‚ð‰ð•ú‚µ‚Ä‚©‚çA“o˜^‚ðÁ‚·
+	// èª­ã¿è¾¼ã‚“ã ã‚‚ã®ã‚’è§£æ”¾ã—ã¦ã‹ã‚‰ã€ç™»éŒ²ã‚’æ¶ˆã™
 	Release();
 
 	for (auto& [src, res] : resources_)
@@ -23,13 +23,13 @@ ResourceManager::~ResourceManager(void)
 
 void ResourceManager::Init(void)
 {
-	// ƒvƒŒƒCƒ„[ƒ‚ƒfƒ‹
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãƒ¢ãƒ‡ãƒ«
 	Register(SRC::PLAYER, Resource::TYPE::MODEL, Application::PATH_MODEL + "Player/Warrior.mv1");
 
-	// ƒvƒŒƒCƒ„[‚ÌŒ•ƒ‚ƒfƒ‹
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®å‰£ãƒ¢ãƒ‡ãƒ«
 	Register(SRC::PLAYER_SWORD, Resource::TYPE::MODEL, Application::PATH_MODEL + "Player/sword.mv1");
 
-	// ƒvƒŒƒCƒ„[‚ÌƒAƒjƒ[ƒVƒ‡ƒ“
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³
 	Register(SRC::PLAYER_ANIM_IDLE, Resource::TYPE::MODEL, Application::PATH_MODEL + "Player/Animations/Idle.mv1");
 	Register(SRC::PLAYER_ANIM_WALK, Resource::TYPE::MODEL, Application::PATH_MODEL + "Player/Animations/Walk.mv1");
 	Register(SRC::PLAYER_ANIM_RUN, Resource::TYPE::MODEL, Application::PATH_MODEL + "Player/Animations/Run.mv1");
@@ -40,10 +40,10 @@ void ResourceManager::Init(void)
 	Register(SRC::PLAYER_ANIM_KNOCKBACK, Resource::TYPE::MODEL, Application::PATH_MODEL + "Player/Animations/Knockback.mv1");
 	Register(SRC::PLAYER_ANIM_STANDING, Resource::TYPE::MODEL, Application::PATH_MODEL + "Player/Animations/Standing.mv1");
 
-	// ƒ{ƒXƒ‚ƒfƒ‹
+	// ãƒœã‚¹ãƒ¢ãƒ‡ãƒ«
 	Register(SRC::BOSS, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Wyvern.mv1");
 
-	// ƒ{ƒX‚ÌƒAƒjƒ[ƒVƒ‡ƒ“
+	// ãƒœã‚¹ã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³
 	Register(SRC::BOSS_ANIM_BITE_1, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/Bite01.mv1");
 	Register(SRC::BOSS_ANIM_BITE_2, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/Bite02.mv1");
 	Register(SRC::BOSS_ANIM_DEATH, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/Death.mv1");
@@ -64,20 +64,20 @@ void ResourceManager::Init(void)
 	Register(SRC::BOSS_ANIM_TURNRIGHT, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/TurnRight.mv1");
 	Register(SRC::BOSS_ANIM_WALK, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/Walk.mv1");
 
-	// ƒXƒe[ƒWƒ‚ƒfƒ‹
+	// ã‚¹ãƒ†ãƒ¼ã‚¸ãƒ¢ãƒ‡ãƒ«
 	Register(SRC::STAGE, Resource::TYPE::MODEL, Application::PATH_MODEL + "Stage/Stage.mv1");
 	Register(SRC::SKYDOME, Resource::TYPE::MODEL, Application::PATH_MODEL + "Skydome/Skydome.mv1");
 
-	// ƒ^ƒCƒgƒ‹ƒƒS
+	// ã‚¿ã‚¤ãƒˆãƒ«ãƒ­ã‚´
 	Register(SRC::TITLE_LOGO, Resource::TYPE::IMG, Application::PATH_IMAGE + "CRUSHLOGO.png");
 
-	// ƒQ[ƒWŒn‚Ì‰æ‘œ
+	// ã‚²ãƒ¼ã‚¸ç³»ã®ç”»åƒ
 	Register(SRC::GAUGE_FRAME, Resource::TYPE::IMG, Application::PATH_IMAGE + "GameScene/Gauge/frame.png");
 	Register(SRC::GAUGE_BAR_RED, Resource::TYPE::IMG, Application::PATH_IMAGE + "GameScene/Gauge/redBar.png");
 	Register(SRC::GAUGE_BAR_GREEN, Resource::TYPE::IMG, Application::PATH_IMAGE + "GameScene/Gauge/greenBar.png");
 	Register(SRC::GAUGE_BAR_YELLOW, Resource::TYPE::IMG, Application::PATH_IMAGE + "GameScene/Gauge/yellowBar.png");
 
-	// ƒGƒtƒFƒNƒg
+	// ã‚¨ãƒ•ã‚§ã‚¯ãƒˆ
 	Register(SRC::EFFECT_HIT_SPARK, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "HitSpark.efkefc");
 	Register(SRC::EFFECT_RUSH_DUST, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "Dust.efkefc");
 	Register(SRC::EFFECT_WINDUP_GLOW, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "WindupGlow.efkefc");
@@ -95,7 +95,7 @@ const Resource& ResourceManager::Load(SRC src)
 {
 	Resource* res = Find(src);
 
-	// “o˜^‚³‚ê‚Ä‚¢‚È‚¢
+	// ç™»éŒ²ã•ã‚Œã¦ã„ãªã„
 	if (res == nullptr) return dummy_;
 
 	res->Load();
@@ -106,7 +106,7 @@ int ResourceManager::LoadModelDuplicate(SRC src)
 {
 	Resource* res = Find(src);
 
-	// “o˜^‚³‚ê‚Ä‚¢‚È‚¢
+	// ç™»éŒ²ã•ã‚Œã¦ã„ãªã„
 	if (res == nullptr) return -1;
 
 	res->Load();
@@ -115,7 +115,7 @@ int ResourceManager::LoadModelDuplicate(SRC src)
 
 void ResourceManager::Register(SRC src, Resource::TYPE type, const std::string& path)
 {
-	// “¯‚¶–¼‘O‚Å2‰ñ“o˜^‚µ‚È‚¢
+	// åŒã˜åå‰ã§2å›žç™»éŒ²ã—ãªã„
 	if (Find(src) != nullptr) return;
 
 	resources_.emplace(src, new Resource(type, path));
@@ -125,7 +125,7 @@ Resource* ResourceManager::Find(SRC src) const
 {
 	const auto it = resources_.find(src);
 
-	// Œ©‚Â‚©‚ç‚È‚¢
+	// è¦‹ã¤ã‹ã‚‰ãªã„
 	if (it == resources_.end()) return nullptr;
 
 	return it->second;

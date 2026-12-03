@@ -1,43 +1,43 @@
-#pragma once
+ï»¿#pragma once
 #include "../SceneBase.h"
 
 class GameClear : public SceneBase
 {
 public:
 
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	GameClear(void);
 
-	// ƒfƒXƒgƒ‰ƒNƒ^
+	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	~GameClear(void) override;
 
-	// ‰Šú‰»
+	// åˆæœŸåŒ–
 	void Init(void) override;
 
-	// “Ç‚İ‚İ
+	// èª­ã¿è¾¼ã¿
 	void Load(void) override;
 
-	// “Ç‚İ‚İŒã‚Ìˆ—
+	// èª­ã¿è¾¼ã¿å¾Œã®å‡¦ç†
 	void LoadEnd(void) override;
 
-	// XV
+	// æ›´æ–°
 	void Update(void) override;
 
-	// •`‰æ
+	// æç”»
 	void Draw(void) override;
 
-	// ‰ğ•ú
+	// è§£æ”¾
 	void Release(void) override;
 
 private:
 
-	// ƒQ[ƒ€ƒNƒŠƒA‚Ì‰æ‘œƒnƒ“ƒhƒ‹
+	// ã‚²ãƒ¼ãƒ ã‚¯ãƒªã‚¢ã®ç”»åƒãƒãƒ³ãƒ‰ãƒ«
 	int handle_;
 
-	// ƒAƒ‹ƒtƒ@’l
+	// ã‚¢ãƒ«ãƒ•ã‚¡å€¤
 	float alpha_;
 
-	// ’l‚ª‘•‚µ‚Ä‚¢‚é‚©
+	// å€¤ãŒå¢—å¹…ã—ã¦ã„ã‚‹ã‹
 	bool isIncreasing_;
 };
 

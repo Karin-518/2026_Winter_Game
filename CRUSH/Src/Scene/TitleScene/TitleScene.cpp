@@ -1,4 +1,4 @@
-#include <DxLib.h>
+ï»¿#include <DxLib.h>
 #include "../../Application.h"
 #include "../../Resource/ResourceManager.h"
 #include "../../Input/InputManager.h"
@@ -41,7 +41,7 @@ void TitleScene::LoadEnd(void)
 
 void TitleScene::Update(void)
 {
-	// Esc ‚ğ‰Ÿ‚µ‚½‚çI—¹Šm”F‚Ö
+	// Esc ã‚’æŠ¼ã—ãŸã‚‰çµ‚äº†ç¢ºèªã¸
 	if (InputManager::GetInstance()->IsActionUp(INPUT_INFO::ACTION::CANCEL))
 	{
 		AudioManager::GetInstance()->PlaySE(SOUND_ID::SYS_BUTTON_CANCEL);
@@ -49,21 +49,21 @@ void TitleScene::Update(void)
 		return;
 	}
 
-	// ƒXƒy[ƒX‚ª‰Ÿ‚³‚ê‚é‚ÆŸ‚ÌƒV[ƒ“‚Ö
+	// ã‚¹ãƒšãƒ¼ã‚¹ãŒæŠ¼ã•ã‚Œã‚‹ã¨æ¬¡ã®ã‚·ãƒ¼ãƒ³ã¸
 	if(InputManager::GetInstance()->IsActionUp(INPUT_INFO::ACTION::DECIDE))
 	{
-		// ƒQ[ƒ€ƒV[ƒ“‚Ö
+		// ã‚²ãƒ¼ãƒ ã‚·ãƒ¼ãƒ³ã¸
 		AudioManager::GetInstance()->PlaySE(SOUND_ID::TITLE_PUSH_BUTTON);
 		SceneManager::GetInstance()->ChangeScene(std::make_shared<GameScene>());
 		return;
 	}
 
-	// ƒ{ƒ^ƒ“‚ÌƒAƒ‹ƒtƒ@’l‚ğ•Ï‰»‚³‚¹‚é
+	// ãƒœã‚¿ãƒ³ã®ã‚¢ãƒ«ãƒ•ã‚¡å€¤ã‚’å¤‰åŒ–ã•ã›ã‚‹
 	if (isIncreasing_)
 	{
 		alpha_ += 5.0f;
 
-		// ‘‰Á‚ªÅ‘å‚É‚È‚Á‚½‚çŒ¸­‚ÉØ‚è‘Ö‚¦‚é
+		// å¢—åŠ ãŒæœ€å¤§ã«ãªã£ãŸã‚‰æ¸›å°‘ã«åˆ‡ã‚Šæ›¿ãˆã‚‹
 		if (alpha_ >= 255.0f)
 		{
 			alpha_ = 255.0f;
@@ -72,9 +72,9 @@ void TitleScene::Update(void)
 	}
 	else
 	{
-		alpha_ -= 5.0f; // Œ¸­‘¬“x
+		alpha_ -= 5.0f; // æ¸›å°‘é€Ÿåº¦
 
-		// Œ¸­‚ªÅ¬‚É‚È‚Á‚½‚ç‘‰Á‚ÉØ‚è‘Ö‚¦‚é
+		// æ¸›å°‘ãŒæœ€å°ã«ãªã£ãŸã‚‰å¢—åŠ ã«åˆ‡ã‚Šæ›¿ãˆã‚‹
 		if (alpha_ <= 0.0f)
 		{
 			alpha_ = 0.0f;

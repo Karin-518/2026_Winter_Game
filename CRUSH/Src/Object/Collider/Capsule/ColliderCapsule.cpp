@@ -1,19 +1,19 @@
-#include "../Model/ColliderModel.h"
+ï»¿#include "../Model/ColliderModel.h"
 
 #include "ColliderCapsule.h"
 
 namespace
 {
-	// ‘SƒtƒŒ[ƒ€‚ğ”»’è‘ÎÛ‚É‚·‚éw’è
+	// å…¨ãƒ•ãƒ¬ãƒ¼ãƒ ã‚’åˆ¤å®šå¯¾è±¡ã«ã™ã‚‹æŒ‡å®š
 	constexpr int ALL_FRAME = -1;
 
-	// ƒ|ƒŠƒSƒ“1–‡‚ ‚½‚è‰Ÿ‚µo‚µ‚ğ‚·Å‘å‰ñ”
+	// ãƒãƒªã‚´ãƒ³1æšã‚ãŸã‚ŠæŠ¼ã—å‡ºã—ã‚’è©¦ã™æœ€å¤§å›æ•°
 	constexpr int PUSH_TRY_MAX = 10;
 
-	// 1‰ñ‚Ì‰Ÿ‚µo‚µ—Ê
+	// 1å›ã®æŠ¼ã—å‡ºã—é‡
 	constexpr float PUSH_DIS = 1.0f;
 
-	// ƒfƒoƒbƒO•\¦‚Ì•ªŠ„”
+	// ãƒ‡ãƒãƒƒã‚°è¡¨ç¤ºã®åˆ†å‰²æ•°
 	constexpr int DEBUG_DIV_NUM = 8;
 }
 
@@ -49,18 +49,18 @@ VECTOR ColliderCapsule::GetPosDown(void) const
 
 void ColliderCapsule::PushBackFromModel(const ColliderModel& stage, VECTOR& pos) const
 {
-	// ƒJƒvƒZƒ‹‚Æ“–‚½‚Á‚Ä‚¢‚éƒ|ƒŠƒSƒ“‚ğ‘S‚ÄW‚ß‚é
+	// ã‚«ãƒ—ã‚»ãƒ«ã¨å½“ãŸã£ã¦ã„ã‚‹ãƒãƒªã‚´ãƒ³ã‚’å…¨ã¦é›†ã‚ã‚‹
 	MV1_COLL_RESULT_POLY_DIM hits = MV1CollCheck_Capsule(
 		stage.GetModelId(), ALL_FRAME,
 		VAdd(pos, localTop_), VAdd(pos, localDown_), radius_);
 
-	// ƒ|ƒŠƒSƒ“1–‡‚¸‚Â‰Ÿ‚µo‚·
+	// ãƒãƒªã‚´ãƒ³1æšãšã¤æŠ¼ã—å‡ºã™
 	for (int i = 0; i < hits.HitNum; i++)
 	{
 		pos = PushBackFromPolygon(hits.Dim[i], pos);
 	}
 
-	// ŒŸo‚µ‚½ƒ|ƒŠƒSƒ“î•ñ‚ÌŒãn––
+	// æ¤œå‡ºã—ãŸãƒãƒªã‚´ãƒ³æƒ…å ±ã®å¾Œå§‹æœ«
 	MV1CollResultPolyDimTerminate(hits);
 }
 
@@ -70,10 +70,10 @@ VECTOR ColliderCapsule::PushBackFromPolygon(const MV1_COLL_RESULT_POLY& poly, co
 
 	for (int tryCnt = 0; tryCnt < PUSH_TRY_MAX; tryCnt++)
 	{
-		// “–‚½‚ç‚È‚­‚È‚Á‚½‚çI‚í‚è
+		// å½“ãŸã‚‰ãªããªã£ãŸã‚‰çµ‚ã‚ã‚Š
 		if (!IsHitPolygon(poly, ret)) break;
 
-		// ƒ|ƒŠƒSƒ“‚Ì–@ü•ûŒü‚Ö­‚µ‰Ÿ‚µo‚·
+		// ãƒãƒªã‚´ãƒ³ã®æ³•ç·šæ–¹å‘ã¸å°‘ã—æŠ¼ã—å‡ºã™
 		ret = VAdd(ret, VScale(poly.Normal, PUSH_DIS));
 	}
 
@@ -82,7 +82,7 @@ VECTOR ColliderCapsule::PushBackFromPolygon(const MV1_COLL_RESULT_POLY& poly, co
 
 bool ColliderCapsule::IsHitPolygon(const MV1_COLL_RESULT_POLY& poly, const VECTOR& pos) const
 {
-	// GetPosTop() ‚Å‚Í‚È‚­Aˆø”‚Ì pos(‰Ÿ‚µo‚µ“r’†‚ÌˆÊ’u)‚Å”»’è‚·‚é
+	// GetPosTop() ã§ã¯ãªãã€å¼•æ•°ã® pos(æŠ¼ã—å‡ºã—é€”ä¸­ã®ä½ç½®)ã§åˆ¤å®šã™ã‚‹
 	return HitCheck_Capsule_Triangle(
 		VAdd(pos, localTop_), VAdd(pos, localDown_), radius_,
 		poly.Position[0], poly.Position[1], poly.Position[2]) != FALSE;

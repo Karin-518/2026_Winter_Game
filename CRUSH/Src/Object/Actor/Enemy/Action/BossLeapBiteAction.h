@@ -1,23 +1,23 @@
-#pragma once
+ï»¿#pragma once
 #include "BossAttackAction.h"
 
 class BossLeapBiteAction : public BossAttackAction
 {
 public:
 
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	BossLeapBiteAction(void);
 
-	// ƒfƒXƒgƒ‰ƒNƒ^
+	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	~BossLeapBiteAction(void) override;
 
-	// —­‚ß’†
+	// æºœã‚ä¸­
 	void UpdateWindup(Boss& owner) override;
 
-	// UŒ‚–{‘Ì‚É“ü‚Á‚½
+	// æ”»æ’ƒæœ¬ä½“ã«å…¥ã£ãŸæ™‚
 	void OnActiveStart(Boss& owner) override;
 
-	// UŒ‚–{‘Ì‚ÌŠÔA•‘ƒtƒŒ[ƒ€ŒÄ‚Î‚ê‚é
+	// æ”»æ’ƒæœ¬ä½“ã®é–“ã€èˆãƒ•ãƒ¬ãƒ¼ãƒ å‘¼ã°ã‚Œã‚‹
 	bool UpdateActive(Boss& owner) override;
 
 	SOUND_ID GetSignSoundID(void) const override;
@@ -25,12 +25,12 @@ public:
 
 private:
 
-	// ”ò‚Ô—\’è‚Ì‹——£
+	// é£›ã¶äºˆå®šã®è·é›¢
 	float leapDistance_;
 
-	// i‚ñ‚¾‹——£
+	// é€²ã‚“ã è·é›¢
 	float movedDistance_;
 
-	// ˆÚ“®ˆ—
+	// ç§»å‹•å‡¦ç†
 	void UpdateLeapMove(Boss& owner);
 };

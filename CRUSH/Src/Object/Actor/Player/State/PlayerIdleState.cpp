@@ -1,4 +1,4 @@
-#include "../../../../Input/InputManager.h"
+ï»¿#include "../../../../Input/InputManager.h"
 #include "../../../Common/AnimationController/AnimationController.h"
 #include "../Player.h"
 
@@ -6,26 +6,26 @@
 
 void PlayerIdleState::Enter(Player& owner)
 {
-	// ‘Ò‹@ƒAƒjƒ[ƒVƒ‡ƒ“‚ğÄ¶
+	// å¾…æ©Ÿã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’å†ç”Ÿ
 	owner.GetAnimationController()->Play(static_cast<int>(Player::ANIM_TYPE::IDLE));
 }
 
 PLAYER_STATE PlayerIdleState::Update(Player& owner)
 {
-	// UŒ‚“ü—Í‚ª‚ ‚ê‚ÎAUŒ‚ƒXƒe[ƒg‚ÉØ‚è‘Ö‚¦
+	// æ”»æ’ƒå…¥åŠ›ãŒã‚ã‚Œã°ã€æ”»æ’ƒã‚¹ãƒ†ãƒ¼ãƒˆã«åˆ‡ã‚Šæ›¿ãˆ
 	if (InputManager::GetInstance()->IsActionDown(INPUT_INFO::ACTION::ATTACK))
 	{
 		return PLAYER_STATE::ATTACK;
 	}
 
-	// ‰ñ”ğ“ü—Í‚ª‚ ‚èAƒXƒ^ƒ~ƒi‚ğg‚¦‚éó‘Ô‚È‚çA‰ñ”ğƒXƒe[ƒg‚ÉØ‚è‘Ö‚¦
+	// å›é¿å…¥åŠ›ãŒã‚ã‚Šã€ã‚¹ã‚¿ãƒŸãƒŠã‚’ä½¿ãˆã‚‹çŠ¶æ…‹ãªã‚‰ã€å›é¿ã‚¹ãƒ†ãƒ¼ãƒˆã«åˆ‡ã‚Šæ›¿ãˆ
 	if (InputManager::GetInstance()->IsActionDown(INPUT_INFO::ACTION::DODGE) &&
 		owner.CanUseStamina())
 	{
 		return PLAYER_STATE::DODGE;
 	}
 
-	// ˆÚ“®“ü—Í‚ª‚ ‚ê‚ÎAˆÚ“®ƒXƒe[ƒg‚ÉØ‚è‘Ö‚¦
+	// ç§»å‹•å…¥åŠ›ãŒã‚ã‚Œã°ã€ç§»å‹•ã‚¹ãƒ†ãƒ¼ãƒˆã«åˆ‡ã‚Šæ›¿ãˆ
 	if (InputManager::GetInstance()->IsAction(INPUT_INFO::ACTION::MOVE_UP) ||
 	   InputManager::GetInstance()->IsAction(INPUT_INFO::ACTION::MOVE_DOWN) ||
 	   InputManager::GetInstance()->IsAction(INPUT_INFO::ACTION::MOVE_LEFT) ||
@@ -34,6 +34,6 @@ PLAYER_STATE PlayerIdleState::Update(Player& owner)
 		return PLAYER_STATE::MOVE;
 	}
 
-	// ‰½‚à‚È‚¯‚ê‚ÎAØ‚è‘Ö‚¦‚È‚¢
+	// ä½•ã‚‚ãªã‘ã‚Œã°ã€åˆ‡ã‚Šæ›¿ãˆãªã„
 	return PLAYER_STATE::NONE;
 }

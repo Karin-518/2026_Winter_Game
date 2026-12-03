@@ -1,8 +1,8 @@
-#include <DxLib.h>
+ï»¿#include <DxLib.h>
 
 #include "Loading.h"
 
-// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 Loading::Loading(void)
 	: handle_(-1)
 	, posX_(0)
@@ -11,11 +11,11 @@ Loading::Loading(void)
 	, loadTimer_(0)
 {}
 
-// ƒfƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 Loading::~Loading(void)
 {}
 
-// ‰Šú‰»
+// åˆæœŸåŒ–
 void Loading::Init(void)
 {
 	loadTimer_ = 0;
@@ -24,57 +24,57 @@ void Loading::Init(void)
 	posY_ = 0.0f;
 }
 
-// “Ç‚İ‚İ
+// èª­ã¿è¾¼ã¿
 void Loading::Load(void)
 {
 	handle_ = LoadGraph("Data/Image/Loading.png");
 }
 
-// XV
+// æ›´æ–°
 void Loading::Update(void)
 {
 	loadTimer_++;
 
-	// “Ç’†‚Ì‚à‚Ì‚ª‚È‚­‚È‚Á‚½‚ç or Å’áƒ[ƒhŠÔŒo‰ß
+	// èª­è¾¼ä¸­ã®ã‚‚ã®ãŒãªããªã£ãŸã‚‰ or æœ€ä½ãƒ­ãƒ¼ãƒ‰æ™‚é–“çµŒé
 	if (GetASyncLoadNum() == 0 && loadTimer_ >= MIN_LOAD_TIME)
 	{
-		// ƒ[ƒhI—¹
+		// ãƒ­ãƒ¼ãƒ‰çµ‚äº†
 		Init();
 	}
-	// “Ç‚İ‚İ’†
+	// èª­ã¿è¾¼ã¿ä¸­
 	else
 	{
-		// ƒ[ƒh‰æ–Ê‚ğ“®ì‚³‚¹‚é‚È‚ç‚±‚±‚É‹Lq
+		// ãƒ­ãƒ¼ãƒ‰ç”»é¢ã‚’å‹•ä½œã•ã›ã‚‹ãªã‚‰ã“ã“ã«è¨˜è¿°
 	}
 }
 
-// •`‰æ
+// æç”»
 void Loading::Draw(void)
 {
 	DrawGraphF(
-		posX_, posY_,	// À•W
-		handle_,		// ƒnƒ“ƒhƒ‹
-		true			// “§‰ßƒtƒ‰ƒO
+		posX_, posY_,	// åº§æ¨™
+		handle_,		// ãƒãƒ³ãƒ‰ãƒ«
+		true			// é€éãƒ•ãƒ©ã‚°
 	);
 }
 
-// ‰ğ•ú
+// è§£æ”¾
 void Loading::Release(void)
 {
 	DeleteGraph(handle_);
 }
 
-// ”ñ“¯Šú“Ç‚İ‚İ‚ÉØ‚è‘Ö‚¦‚é
+// éåŒæœŸèª­ã¿è¾¼ã¿ã«åˆ‡ã‚Šæ›¿ãˆã‚‹
 void Loading::StartAsyncLoad(void)
 {
 	isLoading_ = true;
-	// ”ñ“¯Šú“Ç‚İ‚İŠJn
+	// éåŒæœŸèª­ã¿è¾¼ã¿é–‹å§‹
 	SetUseASyncLoadFlag(true);
 }
 
-// “¯Šú“Ç‚İ‚İ‚ÉØ‚è‘Ö‚¦‚é
+// åŒæœŸèª­ã¿è¾¼ã¿ã«åˆ‡ã‚Šæ›¿ãˆã‚‹
 void Loading::EndAsyncLoad(void)
 {
-	// ”ñ“¯Šú“Ç‚İ‚İI—¹
+	// éåŒæœŸèª­ã¿è¾¼ã¿çµ‚äº†
 	SetUseASyncLoadFlag(false);
 }

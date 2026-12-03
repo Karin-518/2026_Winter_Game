@@ -1,30 +1,30 @@
-#pragma once
+ï»¿#pragma once
 #include "../../Collider/Hurtbox.h"
 
 class PlayerHurtbox : public Hurtbox
 {
 public:
 
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	PlayerHurtbox(int modelId, ActorBase* owner);
 
-	// ƒfƒXƒgƒ‰ƒNƒ^
+	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	~PlayerHurtbox(void) override;
 
-	// XV
+	// æ›´æ–°
 	void Update(void) override;
 
 private:
 
-	// ƒ‚ƒfƒ‹ID
+	// ãƒ¢ãƒ‡ãƒ«ID
 	int modelId_;
 
-	// “ª‚ÌƒtƒŒ[ƒ€
+	// é ­ã®ãƒ•ãƒ¬ãƒ¼ãƒ 
 	int headFrameIndex_;
 
-	// ¶‘«‚ÌƒtƒŒ[ƒ€
+	// å·¦è¶³ã®ãƒ•ãƒ¬ãƒ¼ãƒ 
 	int leftFootFrameIndex_;
 
-	// ‰E‘«‚ÌƒtƒŒ[ƒ€
+	// å³è¶³ã®ãƒ•ãƒ¬ãƒ¼ãƒ 
 	int rightFootFrameIndex_;
 };

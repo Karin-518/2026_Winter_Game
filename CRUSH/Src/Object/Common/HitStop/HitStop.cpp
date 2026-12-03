@@ -1,4 +1,4 @@
-#include "HitStop.h"
+﻿#include "HitStop.h"
 
 HitStop::HitStop(void)
     :

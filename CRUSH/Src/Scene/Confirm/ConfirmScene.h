@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include <vector>
 #include <DxLib.h>
 #include "../SceneBase.h"
@@ -7,7 +7,7 @@ class ConfirmScene : public SceneBase
 {
 public:
 
-	// ‘I‘ğ€–Ú‚Ìí—Ş
+	// é¸æŠé …ç›®ã®ç¨®é¡
 	enum class MENU_TYPE
 	{
 		NONE = -1,
@@ -15,7 +15,7 @@ public:
 		NO,
 	};
 
-	// ‘I‘ğ€–Ú‚Ìƒf[ƒ^
+	// é¸æŠé …ç›®ã®ãƒ‡ãƒ¼ã‚¿
 	struct MenuData
 	{
 		MENU_TYPE menuType_;
@@ -23,65 +23,65 @@ public:
 		RECT rect_;
 	};
 
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	ConfirmScene(void);
 	
-	// ƒfƒXƒgƒ‰ƒNƒ^
+	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	~ConfirmScene(void) override;
 
-	// ‰Šú‰»
+	// åˆæœŸåŒ–
 	void Init(void)	override;
 	
-	// “Ç‚İ‚İ
+	// èª­ã¿è¾¼ã¿
 	void Load(void)	override;
 	
-	// “Ç‚İ‚İŒã
+	// èª­ã¿è¾¼ã¿å¾Œ
 	void LoadEnd(void) override;
 	
-	// XV
+	// æ›´æ–°
 	void Update(void) override;
 	
-	// •`‰æ
+	// æç”»
 	void Draw(void) override;
 	
-	// ‰ğ•ú
+	// è§£æ”¾
 	void Release(void) override;
 
 private:
 
-	// Œ»İ‘I‘ğ‚³‚ê‚Ä‚¢‚é€–Ú‚Ì”Ô†
+	// ç¾åœ¨é¸æŠã•ã‚Œã¦ã„ã‚‹é …ç›®ã®ç•ªå·
 	int selectIndex_;
 
-	// ‘I‘ğ€–Úƒ{ƒ^ƒ“‚Ìî•ñ‚ğŠi”[
+	// é¸æŠé …ç›®ãƒœã‚¿ãƒ³ã®æƒ…å ±ã‚’æ ¼ç´
 	std::vector<MenuData> menuButtons_;
 
-	// ƒ{ƒ^ƒ“‚ğ’Ç‰Á
+	// ãƒœã‚¿ãƒ³ã‚’è¿½åŠ 
 	void AddButton(MENU_TYPE type, int handle, const RECT& rect);
 
-	// ƒfƒoƒCƒX‚²‚Æ‚Ì‘I‘ğ
+	// ãƒ‡ãƒã‚¤ã‚¹ã”ã¨ã®é¸æŠ
 	void UpdateSelect(void);
 
-	// ‘I‘ğ‚Ì•ÏXiƒL[ƒ{[ƒhEƒpƒbƒhj
+	// é¸æŠã®å¤‰æ›´ï¼ˆã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ãƒ»ãƒ‘ãƒƒãƒ‰ï¼‰
 	void SelectByAction(void);
 
-	// ‘I‘ğ‚Ì•ÏXiƒ}ƒEƒXj
+	// é¸æŠã®å¤‰æ›´ï¼ˆãƒã‚¦ã‚¹ï¼‰
 	void SelectByMouse(void);
 
-	// ‘I‘ğ’†‚Ì€–Ú‚ğÀs
+	// é¸æŠä¸­ã®é …ç›®ã‚’å®Ÿè¡Œ
 	void Decide(void);
 
-	// ƒL[ƒ{[ƒhEƒpƒbƒh‚ÅŒˆ’è‚µ‚½‚©
+	// ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ãƒ»ãƒ‘ãƒƒãƒ‰ã§æ±ºå®šã—ãŸã‹
 	bool IsDecidedByAction(void);
 
-	// ƒ}ƒEƒX‚ÅŒˆ’è‚µ‚½‚©
+	// ãƒã‚¦ã‚¹ã§æ±ºå®šã—ãŸã‹
 	bool IsDecidedByMouse(void);
 
-	// €–Ú‚²‚Æ‚Ìˆ—‚ğÀs
+	// é …ç›®ã”ã¨ã®å‡¦ç†ã‚’å®Ÿè¡Œ
 	void Execute(MENU_TYPE type);
 
-	// ƒ}ƒEƒX‚ª“®‚¢‚½‚©‚Ç‚¤‚©
+	// ãƒã‚¦ã‚¹ãŒå‹•ã„ãŸã‹ã©ã†ã‹
 	bool IsMouseMoved(void);
 
-	// ƒ}ƒEƒX‚ªæ‚Á‚Ä‚¢‚éƒ{ƒ^ƒ“‚Ì“Y‚¦š‚ğ•Ô‚·
+	// ãƒã‚¦ã‚¹ãŒä¹—ã£ã¦ã„ã‚‹ãƒœã‚¿ãƒ³ã®æ·»ãˆå­—ã‚’è¿”ã™
 	int FindHoveredButtonIndex(int mouseX, int mouseY) const;
 };

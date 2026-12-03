@@ -1,4 +1,4 @@
-#include "../../Application.h"
+ï»¿#include "../../Application.h"
 #include "../../Audio/AudioManager.h"
 #include "../../Input/InputManager.h"
 #include "../../Common/Collision/Collision.h"
@@ -16,32 +16,32 @@ namespace
 	// EXIT
 	constexpr RECT EXIT_RECT = { 250, 290, 500, 350 };
 
-	// ‰Šú‘I‘ğ
+	// åˆæœŸé¸æŠ
 	constexpr int DEFAULT_SELECT_INDEX = 0;
 
 
-	// ‰½‚à‘I‘ğ‚µ‚Ä‚¢‚È‚¢‚Æ‚«‚Ì“Y‚¦š
+	// ä½•ã‚‚é¸æŠã—ã¦ã„ãªã„ã¨ãã®æ·»ãˆå­—
 	constexpr int NO_SELECT_INDEX = -1;
 
-	// –³Œø‚Èƒnƒ“ƒhƒ‹
+	// ç„¡åŠ¹ãªãƒãƒ³ãƒ‰ãƒ«
 	constexpr int INVALID_HANDLE = -1;
 
-	// ƒfƒoƒbƒO•\¦‚ÌF
+	// ãƒ‡ãƒãƒƒã‚°è¡¨ç¤ºã®è‰²
 	constexpr unsigned int TEXT_COLOR = 0xffffff;
 	constexpr unsigned int SELECT_COLOR = 0xffffff;
 	constexpr unsigned int UNSELECT_COLOR = 0x808080;
 
-	// ƒfƒoƒbƒO•\¦‚Ì•¶šˆÊ’u
+	// ãƒ‡ãƒãƒƒã‚°è¡¨ç¤ºã®æ–‡å­—ä½ç½®
 	constexpr int TEXT_OFFSET_X = 20;
 	constexpr int TEXT_OFFSET_Y = 15;
 
-	// ƒfƒoƒbƒO•\¦—p‚Ì€–Ú–¼
+	// ãƒ‡ãƒãƒƒã‚°è¡¨ç¤ºç”¨ã®é …ç›®å
 	const char* GetMenuLabel(PauseScene::MENU_TYPE type)
 	{
 		switch (type)
 		{
-		case PauseScene::MENU_TYPE::CONTINUE:	return "‘±‚¯‚é";
-		case PauseScene::MENU_TYPE::EXIT:		return "ƒQ[ƒ€I—¹";
+		case PauseScene::MENU_TYPE::CONTINUE:	return "ç¶šã‘ã‚‹";
+		case PauseScene::MENU_TYPE::EXIT:		return "ã‚²ãƒ¼ãƒ çµ‚äº†";
 		default:								return "";
 		}
 	}
@@ -62,16 +62,16 @@ void PauseScene::Init(void)
 {
 	selectIndex_ = DEFAULT_SELECT_INDEX;
 
-	// ƒ|[ƒY’†‚Íƒ}ƒEƒXƒJ[ƒ\ƒ‹‚ğ“®‚©‚¹‚é‚æ‚¤‚É‚·‚é
+	// ãƒãƒ¼ã‚ºä¸­ã¯ãƒã‚¦ã‚¹ã‚«ãƒ¼ã‚½ãƒ«ã‚’å‹•ã‹ã›ã‚‹ã‚ˆã†ã«ã™ã‚‹
 	InputManager::GetInstance()->SetMouseLock(false);
 }
 
 void PauseScene::Load(void)
 {
-	// “ñd‚É“Ç‚İ‚Ü‚ê‚Ä‚àƒ{ƒ^ƒ“‚ª‘‚¦‚È‚¢‚æ‚¤‚É‚·‚é
+	// äºŒé‡ã«èª­ã¿è¾¼ã¾ã‚Œã¦ã‚‚ãƒœã‚¿ãƒ³ãŒå¢—ãˆãªã„ã‚ˆã†ã«ã™ã‚‹
 	menuButtons_.clear();
 
-	// ƒ{ƒ^ƒ“‚Ì’Ç‰Á
+	// ãƒœã‚¿ãƒ³ã®è¿½åŠ 
 	AddButton(MENU_TYPE::CONTINUE, INVALID_HANDLE, CONTINUE_RECT);
 	AddButton(MENU_TYPE::EXIT, INVALID_HANDLE, EXIT_RECT);
 }
@@ -83,28 +83,28 @@ void PauseScene::LoadEnd(void)
 
 void PauseScene::Update(void)
 {
-	// ƒ|[ƒY’†‚Éƒ|[ƒYƒ{ƒ^ƒ“‚ğ‰Ÿ‚µ‚½‚ç
+	// ãƒãƒ¼ã‚ºä¸­ã«ãƒãƒ¼ã‚ºãƒœã‚¿ãƒ³ã‚’æŠ¼ã—ãŸã‚‰
 	if (InputManager::GetInstance()->IsActionUp(INPUT_INFO::ACTION::PAUSE))
 	{
 		AudioManager::GetInstance()->PlaySE(SOUND_ID::SYS_BUTTON_CANCEL);
-		// ƒQ[ƒ€ƒV[ƒ“‚Ö
+		// ã‚²ãƒ¼ãƒ ã‚·ãƒ¼ãƒ³ã¸
 		Execute(MENU_TYPE::CONTINUE);
 		return;
 	}
 
-	// ‘I‘ğˆ—
+	// é¸æŠå‡¦ç†
 	UpdateSelect();
 
-	// ‘I‘ğ‚µ‚½€–Ú‚ğÀs
+	// é¸æŠã—ãŸé …ç›®ã‚’å®Ÿè¡Œ
 	Decide();
 }
 
 void PauseScene::Draw(void)
 {
 	DrawBox(0, 0, Application::SCREEN_SIZE_X, Application::SCREEN_SIZE_Y, 0x000000, true);
-	DrawString(10, 10, "ƒ|[ƒY‰æ–Ê", 0xffffff);
+	DrawString(10, 10, "ãƒãƒ¼ã‚ºç”»é¢", 0xffffff);
 
-	// €–Ú‚Ì•`‰æi‰æ‘œ‚ª‚Å‚«‚é‚Ü‚Å‚Í˜g‚Æ•¶š‚Å•\¦j
+	// é …ç›®ã®æç”»ï¼ˆç”»åƒãŒã§ãã‚‹ã¾ã§ã¯æ ã¨æ–‡å­—ã§è¡¨ç¤ºï¼‰
 	for (const auto& button : menuButtons_)
 	{
 		DrawBox(button.rect_.left, button.rect_.top,
@@ -119,7 +119,7 @@ void PauseScene::Draw(void)
 
 	if (selectIndex_ == NO_SELECT_INDEX) return;
 
-	// ‘I‘ğ’†‚Ì€–Ú‚Ì˜g‚ğ”’‚Åã‘‚«‚·‚é
+	// é¸æŠä¸­ã®é …ç›®ã®æ ã‚’ç™½ã§ä¸Šæ›¸ãã™ã‚‹
 	const RECT& selectRect = menuButtons_[selectIndex_].rect_;
 	DrawBox(selectRect.left, selectRect.top,
 		selectRect.right, selectRect.bottom,
@@ -138,10 +138,10 @@ void PauseScene::AddButton(MENU_TYPE type, int handle, const RECT& rect)
 
 void PauseScene::UpdateSelect(void)
 {
-	// ƒL[ƒ{[ƒhEƒpƒbƒh
+	// ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ãƒ»ãƒ‘ãƒƒãƒ‰
 	SelectByAction();
 
-	// ƒ}ƒEƒX
+	// ãƒã‚¦ã‚¹
 	SelectByMouse();
 }
 
@@ -152,7 +152,7 @@ void PauseScene::SelectByAction(void)
 	bool isUpPressed = InputManager::GetInstance()->IsActionDown(INPUT_INFO::ACTION::UI_MOVE_UP);
 	bool isDownPressed = InputManager::GetInstance()->IsActionDown(INPUT_INFO::ACTION::UI_MOVE_DOWN);
 
-	// –¢‘I‘ğ‚Ì‚Æ‚«‚ÍAƒL[‚ğ‰Ÿ‚µ‚½‚ç‰ŠúˆÊ’u‚ğ‘I‚Ô‚¾‚¯‚É‚·‚é
+	// æœªé¸æŠã®ã¨ãã¯ã€ã‚­ãƒ¼ã‚’æŠ¼ã—ãŸã‚‰åˆæœŸä½ç½®ã‚’é¸ã¶ã ã‘ã«ã™ã‚‹
 	if (selectIndex_ == NO_SELECT_INDEX)
 	{
 		if (!isUpPressed && !isDownPressed) return;
@@ -164,14 +164,14 @@ void PauseScene::SelectByAction(void)
 
 	int buttonCount = static_cast<int>(menuButtons_.size());
 
-	// ‰º‚Ö
+	// ä¸‹ã¸
 	if (isDownPressed && selectIndex_ < buttonCount - 1)
 	{
 		AudioManager::GetInstance()->PlaySE(SOUND_ID::SYS_SELECT);
 		selectIndex_++;
 	}
 
-	// ã‚Ö
+	// ä¸Šã¸
 	if (isUpPressed && selectIndex_ > 0)
 	{
 		AudioManager::GetInstance()->PlaySE(SOUND_ID::SYS_SELECT);
@@ -181,16 +181,16 @@ void PauseScene::SelectByAction(void)
 
 void PauseScene::SelectByMouse(void)
 {
-	// ƒ}ƒEƒX‚ğ“®‚©‚µ‚Ä‚¢‚È‚¢‚Æ‚«‚ÍAƒpƒbƒh‚Ì‘I‘ğ‚ğã‘‚«‚µ‚È‚¢
+	// ãƒã‚¦ã‚¹ã‚’å‹•ã‹ã—ã¦ã„ãªã„ã¨ãã¯ã€ãƒ‘ãƒƒãƒ‰ã®é¸æŠã‚’ä¸Šæ›¸ãã—ãªã„
 	if (!IsMouseMoved()) return;
 
 	int mouseX, mouseY;
 	GetMousePoint(&mouseX, &mouseY);
 
-	// ƒ}ƒEƒX‚ªæ‚Á‚Ä‚¢‚éƒ{ƒ^ƒ“‚Ì“Yši‚Ç‚±‚É‚àæ‚Á‚Ä‚¢‚È‚¯‚ê‚Î NO_SELECT_INDEXj
+	// ãƒã‚¦ã‚¹ãŒä¹—ã£ã¦ã„ã‚‹ãƒœã‚¿ãƒ³ã®æ·»å­—ï¼ˆã©ã“ã«ã‚‚ä¹—ã£ã¦ã„ãªã‘ã‚Œã° NO_SELECT_INDEXï¼‰
 	int hoveredIndex = FindHoveredButtonIndex(mouseX, mouseY);
 
-	// •Ê‚Ìƒ{ƒ^ƒ“‚Éæ‚Á‚½‚Æ‚«‚¾‚¯‰¹‚ğ–Â‚ç‚·iŠO‚Éo‚½‚Æ‚«‚Í–Â‚ç‚³‚È‚¢j
+	// åˆ¥ã®ãƒœã‚¿ãƒ³ã«ä¹—ã£ãŸã¨ãã ã‘éŸ³ã‚’é³´ã‚‰ã™ï¼ˆå¤–ã«å‡ºãŸã¨ãã¯é³´ã‚‰ã•ãªã„ï¼‰
 	if (hoveredIndex != selectIndex_ && hoveredIndex != NO_SELECT_INDEX)
 	{
 		AudioManager::GetInstance()->PlaySE(SOUND_ID::SYS_SELECT);
@@ -225,7 +225,7 @@ bool PauseScene::IsDecidedByMouse(void)
 	int mouseX, mouseY;
 	GetMousePoint(&mouseX, &mouseY);
 
-	// ‘I‘ğ’†‚Ìƒ{ƒ^ƒ“‚Ìã‚ÅƒNƒŠƒbƒN‚µ‚½‚Æ‚«‚¾‚¯Œˆ’è
+	// é¸æŠä¸­ã®ãƒœã‚¿ãƒ³ã®ä¸Šã§ã‚¯ãƒªãƒƒã‚¯ã—ãŸã¨ãã ã‘æ±ºå®š
 	return Collision2D::HitPointRect(mouseX, mouseY, menuButtons_[selectIndex_].rect_);
 }
 

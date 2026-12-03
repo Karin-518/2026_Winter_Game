@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include <array>
 #include <map>
 #include <vector>
@@ -13,20 +13,20 @@ class InputManager
 
 public:
 
-	// ƒVƒ“ƒOƒ‹ƒgƒ“i¶¬Eæ“¾Eíœj
+	// ã‚·ãƒ³ã‚°ãƒ«ãƒˆãƒ³ï¼ˆç”Ÿæˆãƒ»å–å¾—ãƒ»å‰Šé™¤ï¼‰
 	static void CreateInstance(void) { if (instance_ == nullptr) { instance_ = new InputManager(); } };
 	static InputManager* GetInstance(void) { return instance_; };
 	static void DeleteInstance(void) { if (instance_ != nullptr) { delete instance_; instance_ = nullptr; } }
 
 private:
 
-	// ƒCƒ“ƒXƒ^ƒ“ƒX
+	// ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
 	static InputManager* instance_;
 	
-	InputManager(void);			// ƒfƒtƒHƒ‹ƒgƒRƒ“ƒXƒgƒ‰ƒNƒ^‚ğprivate‚É‚µ‚ÄA
-	~InputManager(void);		// ŠO•”‚©‚ç¶¬‚Å‚«‚È‚¢—l‚É‚·‚é
+	InputManager(void);			// ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã‚’privateã«ã—ã¦ã€
+	~InputManager(void);		// å¤–éƒ¨ã‹ã‚‰ç”Ÿæˆã§ããªã„æ§˜ã«ã™ã‚‹
 
-	// ƒRƒs[Eƒ€[ƒu‘€ì‚ğ‹Ö~
+	// ã‚³ãƒ”ãƒ¼ãƒ»ãƒ ãƒ¼ãƒ–æ“ä½œã‚’ç¦æ­¢
 	InputManager(const InputManager&) = delete;
 	InputManager& operator=(const InputManager&) = delete;
 	InputManager(InputManager&&) = delete;
@@ -34,10 +34,10 @@ private:
 
 public:
 
-	// ƒL[ƒoƒCƒ“ƒh‚ÌÛ‚ÌƒXƒƒbƒg”
+	// ã‚­ãƒ¼ãƒã‚¤ãƒ³ãƒ‰ã®éš›ã®ã‚¹ãƒ­ãƒƒãƒˆæ•°
 	static constexpr int MAX_BIND_PER_TYPE = 3;
 
-	// “ü—Íí•Ê
+	// å…¥åŠ›ç¨®åˆ¥
 	enum class BindType
 	{
 		KEY,
@@ -55,7 +55,7 @@ public:
 		INPUT_INFO::JOYPAD_NO pad = INPUT_INFO::JOYPAD_NO::PAD1;
 	};
 
-	// ŠeƒAƒNƒVƒ‡ƒ“‚Ì“ü—Í‘•’u‚Ì“o˜^—p
+	// å„ã‚¢ã‚¯ã‚·ãƒ§ãƒ³ã®å…¥åŠ›è£…ç½®ã®ç™»éŒ²ç”¨
 	struct ActionBind
 	{
 		std::array<BindInput, MAX_BIND_PER_TYPE> keyMouse;
@@ -71,13 +71,13 @@ public:
 		}
 	};
 
-	// ƒAƒNƒVƒ‡ƒ““o˜^
+	// ã‚¢ã‚¯ã‚·ãƒ§ãƒ³ç™»éŒ²
 	void AddBind(INPUT_INFO::ACTION action, int slot, const BindInput& input);
 
-	// ƒAƒNƒVƒ‡ƒ“”»’è
-	bool IsAction(INPUT_INFO::ACTION action) const;			// ‰Ÿ‚µ‚Á‚Ï‚È‚µ
-	bool IsActionDown(INPUT_INFO::ACTION action) const;		// ‰Ÿ‚µ‚½uŠÔ
-	bool IsActionUp(INPUT_INFO::ACTION action) const;		// —£‚µ‚½uŠÔ
+	// ã‚¢ã‚¯ã‚·ãƒ§ãƒ³åˆ¤å®š
+	bool IsAction(INPUT_INFO::ACTION action) const;			// æŠ¼ã—ã£ã±ãªã—
+	bool IsActionDown(INPUT_INFO::ACTION action) const;		// æŠ¼ã—ãŸç¬é–“
+	bool IsActionUp(INPUT_INFO::ACTION action) const;		// é›¢ã—ãŸç¬é–“
 
 	const std::map<INPUT_INFO::ACTION, ActionBind>& GetActionBinds() const { return actionBinds_; }
 
@@ -87,25 +87,25 @@ public:
 		PAD
 	};
 
-	// Œ»İƒAƒNƒeƒBƒu‚È“ü—Í‘•’u‚ğæ“¾
+	// ç¾åœ¨ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãªå…¥åŠ›è£…ç½®ã‚’å–å¾—
 	ActiveDevice GetActiveDevice(void) const { return activeDevice_; }
 
 private:
 
-	// ƒL[î•ñ
+	// ã‚­ãƒ¼æƒ…å ±
 	struct KeyState
 	{
-		bool now = false;	// Œ»ƒtƒŒ[ƒ€
-		bool old = false;	// 1ƒtƒŒ[ƒ€‘O
-		bool down = false;	// Œ»ƒtƒŒ[ƒ€‚Åƒ{ƒ^ƒ“‚ª‰Ÿ‚³‚ê‚½‚©
-		bool up = false;	// Œ»ƒtƒŒ[ƒ€‚Åƒ{ƒ^ƒ“‚ª—£‚³‚ê‚½‚©
+		bool now = false;	// ç¾ãƒ•ãƒ¬ãƒ¼ãƒ 
+		bool old = false;	// 1ãƒ•ãƒ¬ãƒ¼ãƒ å‰
+		bool down = false;	// ç¾ãƒ•ãƒ¬ãƒ¼ãƒ ã§ãƒœã‚¿ãƒ³ãŒæŠ¼ã•ã‚ŒãŸã‹
+		bool up = false;	// ç¾ãƒ•ãƒ¬ãƒ¼ãƒ ã§ãƒœã‚¿ãƒ³ãŒé›¢ã•ã‚ŒãŸã‹
 	};
 
-	// ƒpƒbƒhî•ñ
+	// ãƒ‘ãƒƒãƒ‰æƒ…å ±
 	struct PadState
 	{
-		KeyState dir[(int)INPUT_INFO::PAD_DIR::MAX]; // \šƒL[
-		KeyState btn[(int)INPUT_INFO::PAD_BTN::MAX]; // ƒ{ƒ^ƒ“
+		KeyState dir[(int)INPUT_INFO::PAD_DIR::MAX]; // åå­—ã‚­ãƒ¼
+		KeyState btn[(int)INPUT_INFO::PAD_BTN::MAX]; // ãƒœã‚¿ãƒ³
 		KeyState stick[(int)INPUT_INFO::PAD_STICK::MAX];
 
 		KeyState lt;
@@ -123,19 +123,19 @@ private:
 
 public:
 
-	void Init(void);		// ‰Šú‰»
-	void Update(void);		// XV
+	void Init(void);		// åˆæœŸåŒ–
+	void Update(void);		// æ›´æ–°
 
-	// ƒ}ƒEƒX
+	// ãƒã‚¦ã‚¹
 	Vector2 GetMousePos(void) const;
 	Vector2 GetMouseMove(void) const;
 	void SetMouseLock(bool isLock);
 	bool IsMouseLock(void) const;
-	bool IsMouse(INPUT_INFO::MouseBtn btn) const;			// ‰Ÿ‚µ‚Á‚Ï‚È‚µ
-	bool IsMouseDown(INPUT_INFO::MouseBtn btn) const;		// ‰Ÿ‚µ‚½uŠÔ
-	bool IsMouseUp(INPUT_INFO::MouseBtn btn) const;			// —£‚µ‚½uŠÔ
+	bool IsMouse(INPUT_INFO::MouseBtn btn) const;			// æŠ¼ã—ã£ã±ãªã—
+	bool IsMouseDown(INPUT_INFO::MouseBtn btn) const;		// æŠ¼ã—ãŸç¬é–“
+	bool IsMouseUp(INPUT_INFO::MouseBtn btn) const;			// é›¢ã—ãŸç¬é–“
 
-	// ƒpƒbƒhˆÚ“®
+	// ãƒ‘ãƒƒãƒ‰ç§»å‹•
 	bool IsPadDir(INPUT_INFO::JOYPAD_NO pad, INPUT_INFO::PAD_DIR dir) const;
 	bool IsPadDirDown(INPUT_INFO::JOYPAD_NO pad, INPUT_INFO::PAD_DIR dir) const;
 	bool IsPadDirUp(INPUT_INFO::JOYPAD_NO pad, INPUT_INFO::PAD_DIR dir) const;
@@ -145,12 +145,12 @@ public:
 	float GetPadLTValue(INPUT_INFO::JOYPAD_NO pad) const;
 	float GetPadRTValue(INPUT_INFO::JOYPAD_NO pad) const;
 
-	// ƒAƒiƒƒOƒL[‚Ì“ü—Í’l‚©‚ç•ûŒü‚ğæ“¾
+	// ã‚¢ãƒŠãƒ­ã‚°ã‚­ãƒ¼ã®å…¥åŠ›å€¤ã‹ã‚‰æ–¹å‘ã‚’å–å¾—
 	VECTOR GetDirectionXZAKey(INPUT_INFO::JOYPAD_NO pad) const;
 	VECTOR GetRightStickDirection(INPUT_INFO::JOYPAD_NO pad) const;
 	Vector2 GetRightStickAnalog(INPUT_INFO::JOYPAD_NO pad) const;
 
-	// ƒL[Š„‚è“–‚Ä
+	// ã‚­ãƒ¼å‰²ã‚Šå½“ã¦
 	void SetActionKey(INPUT_INFO::ACTION action, const std::vector<int>& keys);
 	void SetActionMouse(INPUT_INFO::ACTION action, INPUT_INFO::MouseBtn btn);
 
@@ -158,7 +158,7 @@ public:
 	void SetActionPadDir(INPUT_INFO::ACTION action, INPUT_INFO::JOYPAD_NO pad, INPUT_INFO::PAD_DIR dir);
 	void SetActionPadTrigger(INPUT_INFO::ACTION action, INPUT_INFO::JOYPAD_NO pad, INPUT_INFO::PAD_TRIGGER trigger);
 
-	// ƒL[ƒRƒ“ƒtƒBƒO
+	// ã‚­ãƒ¼ã‚³ãƒ³ãƒ•ã‚£ã‚°
 	void ClearActionBind(INPUT_INFO::ACTION action);
 	void ClearBindByType(INPUT_INFO::ACTION action, BindType type, INPUT_INFO::JOYPAD_NO pad = INPUT_INFO::JOYPAD_NO::PAD1);
 	void ClearKeyMouse(INPUT_INFO::ACTION action);

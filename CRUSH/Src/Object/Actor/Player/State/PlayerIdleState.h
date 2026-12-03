@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "../../../Common/State/StateBase.h"
 #include "PlayerState.h"
 

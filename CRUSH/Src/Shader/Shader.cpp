@@ -1,20 +1,20 @@
-#include "../Application.h"
+ï»¿#include "../Application.h"
 #include "../Scene/SceneManager.h"
 
 #include "Shader.h"
 
 namespace
 {
-	// ƒpƒ‰ƒ[ƒ^‚ª–Ú•W’l‚É“’B‚µ‚½‚Æ‚İ‚È‚·Œë·
+	// ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ãŒç›®æ¨™å€¤ã«åˆ°é”ã—ãŸã¨ã¿ãªã™èª¤å·®
 	constexpr float PARAM_EPSILON = 0.0001f;
 
-	// •`‰æŒ³ƒeƒNƒXƒ`ƒƒ‚ÌƒXƒƒbƒg”Ô†
+	// æç”»å…ƒãƒ†ã‚¯ã‚¹ãƒãƒ£ã®ã‚¹ãƒ­ãƒƒãƒˆç•ªå·
 	constexpr int SRC_TEXTURE_SLOT = 0;
 
-	// ’è”ƒoƒbƒtƒ@‚ÌƒXƒƒbƒg”Ô†
+	// å®šæ•°ãƒãƒƒãƒ•ã‚¡ã®ã‚¹ãƒ­ãƒƒãƒˆç•ªå·
 	constexpr int CRT_CBUFFER_SLOT = 4;
 
-	// lŠpŒ`‚ğ\¬‚·‚éOŠpŒ`ƒ|ƒŠƒSƒ“‚Ì”
+	// å››è§’å½¢ã‚’æ§‹æˆã™ã‚‹ä¸‰è§’å½¢ãƒãƒªã‚´ãƒ³ã®æ•°
 	constexpr int SQUARE_POLYGON_NUM = 2;
 }
 
@@ -28,60 +28,60 @@ Shader::~Shader(void)
 
 void Shader::Init(void)
 {
-	// ƒsƒNƒZƒ‹ƒVƒF[ƒ_[‚Ì“Ç‚İ‚İ
+	// ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®èª­ã¿è¾¼ã¿
 	psCrt_ = LoadPixelShader("Data/Shader/vignette.pso");
 
-	// ƒsƒNƒZƒ‹ƒVƒF[ƒ_[—p‚Ì’è”ƒoƒbƒtƒ@
+	// ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ç”¨ã®å®šæ•°ãƒãƒƒãƒ•ã‚¡
 	psCrtConstBuf_ = CreateShaderConstantBuffer(sizeof(Vignette));
 
-	// ‰Šú’l‚ÌƒZƒbƒg
-	targetCrtParam_ = DEFAULT_PARAM;	// –Ú•W’l
-	currentCrtParam_ = DEFAULT_PARAM;	// Œ»İ’l
+	// åˆæœŸå€¤ã®ã‚»ãƒƒãƒˆ
+	targetCrtParam_ = DEFAULT_PARAM;	// ç›®æ¨™å€¤
+	currentCrtParam_ = DEFAULT_PARAM;	// ç¾åœ¨å€¤
 
-	// ƒ|ƒŠƒSƒ“¶¬
+	// ãƒãƒªã‚´ãƒ³ç”Ÿæˆ
 	MakeSquareVertex();
 }
 
 void Shader::Draw(int texture)
 {
-	// ƒrƒlƒbƒg
+	// ãƒ“ãƒãƒƒãƒˆ
 	UpdateParam(currentCrtParam_.vignettePower, targetCrtParam_.vignettePower);
 
-	// ƒsƒNƒZƒ‹ƒVƒF[ƒ_[‚ğƒZƒbƒg
+	// ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã‚’ã‚»ãƒƒãƒˆ
 	SetUsePixelShader(psCrt_);
 
-	// ƒeƒNƒXƒ`ƒƒ‚ğƒZƒbƒg
+	// ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’ã‚»ãƒƒãƒˆ
 	SetUseTextureToShader(SRC_TEXTURE_SLOT, texture);
 
-	// ƒsƒNƒZƒ‹ƒVƒF[ƒ_[—p‚Ì’è”ƒoƒbƒtƒ@‚ÌƒAƒhƒŒƒX‚ğæ“¾
+	// ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ç”¨ã®å®šæ•°ãƒãƒƒãƒ•ã‚¡ã®ã‚¢ãƒ‰ãƒ¬ã‚¹ã‚’å–å¾—
 	Vignette* cbBuf = (Vignette*)GetBufferShaderConstantBuffer(psCrtConstBuf_);
 	*cbBuf = currentCrtParam_;
 
-	// ƒsƒNƒZƒ‹ƒVƒF[ƒ_[—p‚Ì’è”ƒoƒbƒtƒ@‚ğXV‚µ‚Ä‘‚«‚ñ‚¾“à—e‚ğ”½‰f
+	// ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ç”¨ã®å®šæ•°ãƒãƒƒãƒ•ã‚¡ã‚’æ›´æ–°ã—ã¦æ›¸ãè¾¼ã‚“ã å†…å®¹ã‚’åæ˜ 
 	UpdateShaderConstantBuffer(psCrtConstBuf_);
 
-	// ƒsƒNƒZƒ‹ƒVƒF[ƒ_[—p‚Ì’è”ƒoƒbƒtƒ@‚ğ’è”ƒoƒbƒtƒ@ƒŒƒWƒXƒ^‚ÉƒZƒbƒg
+	// ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ç”¨ã®å®šæ•°ãƒãƒƒãƒ•ã‚¡ã‚’å®šæ•°ãƒãƒƒãƒ•ã‚¡ãƒ¬ã‚¸ã‚¹ã‚¿ã«ã‚»ãƒƒãƒˆ
 	SetShaderConstantBuffer(psCrtConstBuf_, DX_SHADERTYPE_PIXEL, CRT_CBUFFER_SLOT);
 
-	// ‰æ–ÊŠO‚ğ•˜g‚É‚·‚é
+	// ç”»é¢å¤–ã‚’é»’æ ã«ã™ã‚‹
 	SetTextureAddressModeUV(DX_TEXADDRESS_BORDER, DX_TEXADDRESS_BORDER);
 
-	// •`‰æ
+	// æç”»
 	DrawPolygonIndexed2DToShader(vertex_, SQUARE_VERTEX_NUM, index_, SQUARE_POLYGON_NUM);
 }
 
 void Shader::Release(void)
 {
-	// ƒsƒNƒZƒ‹ƒVƒF[ƒ_[‚Ì‰ğ•ú
+	// ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®è§£æ”¾
 	DeleteShader(psCrt_);
 
-	// ƒsƒNƒZƒ‹ƒVƒF[ƒ_[—p‚Ì’è”ƒoƒbƒtƒ@‚Ì‰ğ•ú
+	// ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ç”¨ã®å®šæ•°ãƒãƒƒãƒ•ã‚¡ã®è§£æ”¾
 	DeleteShaderConstantBuffer(psCrtConstBuf_);
 }
 
 void Shader::MakeSquareVertex(void)
 {
-	// ‚S’¸“_‚Ì‰Šú‰»
+	// ï¼”é ‚ç‚¹ã®åˆæœŸåŒ–
 	for (int i = 0; i < SQUARE_VERTEX_NUM; i++)
 	{
 		vertex_[i].rhw = 1.0f;
@@ -91,37 +91,37 @@ void Shader::MakeSquareVertex(void)
 		vertex_[i].sv = 0.0f;
 	}
 
-	// ƒVƒF[ƒ_[’Ç‰Á‚Ìì‹Æ‚ğŒ¸‚ç‚·‚½‚ßA‚ ‚ç‚©‚¶‚ßlŠpŒ`‚Ì’¸“_‚ğì¬
+	// ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼è¿½åŠ æ™‚ã®ä½œæ¥­ã‚’æ¸›ã‚‰ã™ãŸã‚ã€ã‚ã‚‰ã‹ã˜ã‚å››è§’å½¢ã®é ‚ç‚¹ã‚’ä½œæˆ
 	int cnt = 0;
 	float sX = 0;
 	float sY = 0;
 	float eX = static_cast<float>(Application::SCREEN_SIZE_X);
 	float eY = static_cast<float>(Application::SCREEN_SIZE_Y);
 
-	// ¶ã
+	// å·¦ä¸Š
 	vertex_[cnt].pos = VGet(sX, sY, 0.0f);
 	vertex_[cnt].u = 0.0f;
 	vertex_[cnt].v = 0.0f;
 	cnt++;
 
-	// ‰Eã
+	// å³ä¸Š
 	vertex_[cnt].pos = VGet(eX, sY, 0.0f);
 	vertex_[cnt].u = 1.0f;
 	vertex_[cnt].v = 0.0f;
 	cnt++;
 
-	// ‰E‰º
+	// å³ä¸‹
 	vertex_[cnt].pos = VGet(eX, eY, 0.0f);
 	vertex_[cnt].u = 1.0f;
 	vertex_[cnt].v = 1.0f;
 	cnt++;
 
-	// ¶‰º
+	// å·¦ä¸‹
 	vertex_[cnt].pos = VGet(sX, eY, 0.0f);
 	vertex_[cnt].u = 0.0f;
 	vertex_[cnt].v = 1.0f;
 
-	// ’¸“_ƒCƒ“ƒfƒbƒNƒX
+	// é ‚ç‚¹ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
 	cnt = 0;
 	index_[cnt++] = 0;
 	index_[cnt++] = 1;
@@ -134,15 +134,15 @@ void Shader::MakeSquareVertex(void)
 
 void Shader::UpdateParam(float& current, float target)
 {
-	// –Ú•W’l‚ÆŒ»İ’l‚Ì·‚ª0.0001–¢–‚È‚çAŒ»İ’l‚ğ–Ú•W’l‚É‡‚í‚¹‚é
+	// ç›®æ¨™å€¤ã¨ç¾åœ¨å€¤ã®å·®ãŒ0.0001æœªæº€ãªã‚‰ã€ç¾åœ¨å€¤ã‚’ç›®æ¨™å€¤ã«åˆã‚ã›ã‚‹
 	if (fabsf(target - current) < PARAM_EPSILON)
 	{
-		// –Ú•W’l‚ÆŒ»İ’l‚ğ“¯Šú‚³‚¹‚é
+		// ç›®æ¨™å€¤ã¨ç¾åœ¨å€¤ã‚’åŒæœŸã•ã›ã‚‹
 		current = target;
 	}
 	else
 	{
-		// üŒ`•âŠÔ‚ÅŒ»İ’l‚ğ–Ú•W’l‚É‹ß‚Ã‚¯‚é
+		// ç·šå½¢è£œé–“ã§ç¾åœ¨å€¤ã‚’ç›®æ¨™å€¤ã«è¿‘ã¥ã‘ã‚‹
 		current += (target - current) * LERP_SPEED;
 	}
 }

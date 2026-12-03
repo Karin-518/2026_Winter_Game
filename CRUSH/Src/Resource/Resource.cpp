@@ -1,11 +1,11 @@
-#include <DxLib.h>
+ï»¿#include <DxLib.h>
 #include <EffekseerForDXLib.h>
 
 #include "Resource.h"
 
 namespace
 {
-	// ƒnƒ“ƒhƒ‹‚ğ‚Á‚Ä‚¢‚È‚¢‚±‚Æ‚ğ•\‚·’l
+	// ãƒãƒ³ãƒ‰ãƒ«ã‚’æŒã£ã¦ã„ãªã„ã“ã¨ã‚’è¡¨ã™å€¤
 	constexpr int INVALID_HANDLE = -1;
 }
 
@@ -39,13 +39,13 @@ Resource::~Resource(void)
 
 void Resource::Load(void)
 {
-	// “Ç‚İ‚İÏ‚İ‚È‚ç‰½‚à‚µ‚È‚¢
+	// èª­ã¿è¾¼ã¿æ¸ˆã¿ãªã‚‰ä½•ã‚‚ã—ãªã„
 	if (IsLoaded()) return;
 
 	switch (type_)
 	{
 	case Resource::TYPE::IMG:
-		// ‰æ‘œ
+		// ç”»åƒ
 		handleId_ = LoadGraph(path_.c_str());
 		break;
 
@@ -54,7 +54,7 @@ void Resource::Load(void)
 		break;
 
 	case Resource::TYPE::MODEL:
-		// ƒ‚ƒfƒ‹
+		// ãƒ¢ãƒ‡ãƒ«
 		handleId_ = MV1LoadModel(path_.c_str());
 		break;
 
@@ -100,7 +100,7 @@ void Resource::Release(void)
 
 int Resource::DuplicateModel(void)
 {
-	// ƒ‚ƒfƒ‹ˆÈŠO‚Í•¡»‚Å‚«‚È‚¢
+	// ãƒ¢ãƒ‡ãƒ«ä»¥å¤–ã¯è¤‡è£½ã§ããªã„
 	if (type_ != TYPE::MODEL) return INVALID_HANDLE;
 
 	const int duplicateId = MV1DuplicateModel(handleId_);
@@ -149,7 +149,7 @@ void Resource::ReleaseImgs(void)
 
 void Resource::ReleaseModel(void)
 {
-	// •¡»‚µ‚½ƒ‚ƒfƒ‹‚©‚ç‰ğ•ú‚·‚é
+	// è¤‡è£½ã—ãŸãƒ¢ãƒ‡ãƒ«ã‹ã‚‰è§£æ”¾ã™ã‚‹
 	for (int id : duplicateModelIds_)
 	{
 		MV1DeleteModel(id);
@@ -157,6 +157,6 @@ void Resource::ReleaseModel(void)
 
 	duplicateModelIds_.clear();
 
-	// Œ³‚Ìƒ‚ƒfƒ‹‚ğ‰ğ•ú‚·‚é
+	// å…ƒã®ãƒ¢ãƒ‡ãƒ«ã‚’è§£æ”¾ã™ã‚‹
 	MV1DeleteModel(handleId_);
 }

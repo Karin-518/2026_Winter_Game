@@ -1,4 +1,4 @@
-#include <cmath>
+ï»¿#include <cmath>
 #include <DxLib.h>
 #include "../../Common/Math/Math.h"
 
@@ -6,22 +6,22 @@
 
 namespace
 {
-	// 1ƒtƒŒ[ƒ€‚ÅAc‚è‚Ì·‚Ì‰½Š„‚ğ‹l‚ß‚é‚©
+	// 1ãƒ•ãƒ¬ãƒ¼ãƒ ã§ã€æ®‹ã‚Šã®å·®ã®ä½•å‰²ã‚’è©°ã‚ã‚‹ã‹
 	constexpr float LERP_RATE = 0.1f;
 
-	// ·‚ª‚±‚ê‚æ‚è¬‚³‚­‚È‚Á‚½‚çA–{“–‚ÌŠ„‡‚É‡‚í‚¹‚é
+	// å·®ãŒã“ã‚Œã‚ˆã‚Šå°ã•ããªã£ãŸã‚‰ã€æœ¬å½“ã®å‰²åˆã«åˆã‚ã›ã‚‹
 	constexpr float SNAP_THRESHOLD = 0.001f;
 
-	// ’†g‚ÌŒã‚ë‚Ì”wŒi‚ÌF
+	// ä¸­èº«ã®å¾Œã‚ã®èƒŒæ™¯ã®è‰²
 	constexpr unsigned int BACK_COLOR = 0x000000;
 
-	// ”wŒi‚Ì”Z‚³i0`255j
+	// èƒŒæ™¯ã®æ¿ƒã•ï¼ˆ0ï½255ï¼‰
 	constexpr int BACK_ALPHA = 180;
 
-	// c‚èƒo[‚Ì–¾‚é‚³i0`255B¬‚³‚¢‚Ù‚ÇˆÃ‚¢j
+	// æ®‹ã‚Šãƒãƒ¼ã®æ˜ã‚‹ã•ï¼ˆ0ï½255ã€‚å°ã•ã„ã»ã©æš—ã„ï¼‰
 	constexpr int TRAIL_BRIGHT = 150;
 
-	// Œ¸‚Á‚Ä‚©‚çAc‚èƒo[‚ªk‚İn‚ß‚é‚Ü‚Å‚Ì‘Ò‚¿ƒtƒŒ[ƒ€”
+	// æ¸›ã£ã¦ã‹ã‚‰ã€æ®‹ã‚Šãƒãƒ¼ãŒç¸®ã¿å§‹ã‚ã‚‹ã¾ã§ã®å¾…ã¡ãƒ•ãƒ¬ãƒ¼ãƒ æ•°
 	constexpr int TRAIL_WAIT_FRAME = 30;
 }
 
@@ -63,7 +63,7 @@ void GaugeBar::Init(const GaugeBarParam& param)
 	trailWaitFrame_ = 0;
 	useTrail_ = param.useTrail;
 
-	// ˜g‚Ì‰æ‘œ‚ÌŒ³‚Ì‘å‚«‚³
+	// æ ã®ç”»åƒã®å…ƒã®å¤§ãã•
 	int frameImageWidth = 0;
 	int frameImageHeight = 0;
 	if (frameHandle_ != -1)
@@ -71,7 +71,7 @@ void GaugeBar::Init(const GaugeBarParam& param)
 		GetGraphSize(frameHandle_, &frameImageWidth, &frameImageHeight);
 	}
 
-	// Ø‚èo‚µ‚Ä•`‚­‚½‚ß‚ÉA’†g‚Ì‰æ‘œ‚ÌŒ³‚Ì‘å‚«‚³‚ğ’²‚×‚Ä‚¨‚­
+	// åˆ‡ã‚Šå‡ºã—ã¦æããŸã‚ã«ã€ä¸­èº«ã®ç”»åƒã®å…ƒã®å¤§ãã•ã‚’èª¿ã¹ã¦ãŠã
 	if (barHandle_ != -1)
 	{
 		GetGraphSize(barHandle_, &barImageWidth_, &barImageHeight_);
@@ -83,7 +83,7 @@ void GaugeBar::Init(const GaugeBarParam& param)
 
 void GaugeBar::Update(float targetRate)
 {
-	// c‚èƒo[‚ğg‚í‚È‚¢‚È‚çA—¼•û‚·‚®‡‚í‚¹‚ÄI‚í‚é
+	// æ®‹ã‚Šãƒãƒ¼ã‚’ä½¿ã‚ãªã„ãªã‚‰ã€ä¸¡æ–¹ã™ãåˆã‚ã›ã¦çµ‚ã‚ã‚‹
 	if (!useTrail_)
 	{
 		rate_ = targetRate;
@@ -91,16 +91,16 @@ void GaugeBar::Update(float targetRate)
 		return;
 	}
 
-	// ‘O‚ÌƒtƒŒ[ƒ€‚æ‚èŒ¸‚Á‚Ä‚¢‚½‚çAc‚èƒo[‚Í‚µ‚Î‚ç‚­‘Ò‚½‚¹‚é
+	// å‰ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã‚ˆã‚Šæ¸›ã£ã¦ã„ãŸã‚‰ã€æ®‹ã‚Šãƒãƒ¼ã¯ã—ã°ã‚‰ãå¾…ãŸã›ã‚‹
 	if (targetRate < rate_)
 	{
 		trailWaitFrame_ = TRAIL_WAIT_FRAME;
 	}
 
-	// ’†g‚Í–{“–‚ÌŠ„‡‚É‚·‚®‡‚í‚¹‚é
+	// ä¸­èº«ã¯æœ¬å½“ã®å‰²åˆã«ã™ãåˆã‚ã›ã‚‹
 	rate_ = targetRate;
 
-	// ‰ñ•œ‚µ‚½‚Æ‚«‚ÍAc‚èƒo[‚àˆê‚É‡‚í‚¹‚é
+	// å›å¾©ã—ãŸã¨ãã¯ã€æ®‹ã‚Šãƒãƒ¼ã‚‚ä¸€ç·’ã«åˆã‚ã›ã‚‹
 	if (trailRate_ < rate_)
 	{
 		trailRate_ = rate_;
@@ -121,33 +121,33 @@ void GaugeBar::Draw(void) const
 
 void GaugeBar::CalcHeight(int frameImageWidth, int frameImageHeight)
 {
-	// ‚‚³‚ªw’è‚³‚ê‚Ä‚¢‚ê‚ÎA‚»‚Ì‚Ü‚Üg‚¤
+	// é«˜ã•ãŒæŒ‡å®šã•ã‚Œã¦ã„ã‚Œã°ã€ãã®ã¾ã¾ä½¿ã†
 	if (height_ > 0) return;
 
-	// ˜g‚Ì‰æ‘œ‚ª‚È‚¯‚ê‚ÎA”ä—¦‚ğŒvZ‚Å‚«‚È‚¢
+	// æ ã®ç”»åƒãŒãªã‘ã‚Œã°ã€æ¯”ç‡ã‚’è¨ˆç®—ã§ããªã„
 	if (frameImageWidth <= 0) return;
 
-	// • ~ (‰æ‘œ‚Ì‚‚³ € ‰æ‘œ‚Ì•) ‚ÅAc‰¡”ä‚ğ•Û‚Á‚½‚‚³‚É‚·‚é
+	// å¹… Ã— (ç”»åƒã®é«˜ã• Ã· ç”»åƒã®å¹…) ã§ã€ç¸¦æ¨ªæ¯”ã‚’ä¿ã£ãŸé«˜ã•ã«ã™ã‚‹
 	height_ = width_ * frameImageHeight / frameImageWidth;
 }
 
 void GaugeBar::CalcBarArea(const GaugeBarParam& param, int frameImageWidth, int frameImageHeight)
 {
-	// ‚Ü‚¸‚Í˜g‘S‘Ì‚ğ’†g‚Ì”ÍˆÍ‚É‚µ‚Ä‚¨‚­
+	// ã¾ãšã¯æ å…¨ä½“ã‚’ä¸­èº«ã®ç¯„å›²ã«ã—ã¦ãŠã
 	barPosX_ = posX_;
 	barPosY_ = posY_;
 	barWidth_ = width_;
 	barHeight_ = height_;
 
-	// ’†g‚Ì”ÍˆÍ‚ªw’è‚³‚ê‚Ä‚¢‚È‚¢A‚Ü‚½‚Í˜g‚Ì‰æ‘œ‚ª‚È‚¯‚ê‚ÎA˜g‘S‘Ì‚Ì‚Ü‚Ü
+	// ä¸­èº«ã®ç¯„å›²ãŒæŒ‡å®šã•ã‚Œã¦ã„ãªã„ã€ã¾ãŸã¯æ ã®ç”»åƒãŒãªã‘ã‚Œã°ã€æ å…¨ä½“ã®ã¾ã¾
 	if (param.barAreaWidth <= 0) return;
 	if (frameImageWidth <= 0 || frameImageHeight <= 0) return;
 
-	// ˜g‚Ì‰æ‘œ‚ğA‰½”{‚Ì‘å‚«‚³‚Å•`‚¢‚Ä‚¢‚é‚©
+	// æ ã®ç”»åƒã‚’ã€ä½•å€ã®å¤§ãã•ã§æã„ã¦ã„ã‚‹ã‹
 	float frameScaleX = static_cast<float>(width_) / static_cast<float>(frameImageWidth);
 	float frameScaleY = static_cast<float>(height_) / static_cast<float>(frameImageHeight);
 
-	// ‰æ‘œ‚Ì’†‚Ì”ÍˆÍ‚ğA“¯‚¶”{—¦‚Å‰æ–Êã‚Ì”ÍˆÍ‚É‚·‚é
+	// ç”»åƒã®ä¸­ã®ç¯„å›²ã‚’ã€åŒã˜å€ç‡ã§ç”»é¢ä¸Šã®ç¯„å›²ã«ã™ã‚‹
 	barPosX_ = posX_ + static_cast<int>(param.barAreaX * frameScaleX);
 	barPosY_ = posY_ + static_cast<int>(param.barAreaY * frameScaleY);
 	barWidth_ = static_cast<int>(param.barAreaWidth * frameScaleX);
@@ -156,24 +156,24 @@ void GaugeBar::CalcBarArea(const GaugeBarParam& param, int frameImageWidth, int 
 
 void GaugeBar::UpdateTrail(void)
 {
-	// ‘Ò‚¿ŠÔ’†‚Ík‚Ü‚È‚¢
+	// å¾…ã¡æ™‚é–“ä¸­ã¯ç¸®ã¾ãªã„
 	if (trailWaitFrame_ > 0)
 	{
 		trailWaitFrame_--;
 		return;
 	}
 
-	// –{“–‚ÌŠ„‡‚Æ‚Ì·
+	// æœ¬å½“ã®å‰²åˆã¨ã®å·®
 	float rateDifference = rate_ - trailRate_;
 
-	// ·‚ª‚Æ‚Ä‚à¬‚³‚¯‚ê‚ÎA‚Ò‚Á‚½‚è‡‚í‚¹‚ÄI‚í‚é
+	// å·®ãŒã¨ã¦ã‚‚å°ã•ã‘ã‚Œã°ã€ã´ã£ãŸã‚Šåˆã‚ã›ã¦çµ‚ã‚ã‚‹
 	if (std::fabs(rateDifference) < SNAP_THRESHOLD)
 	{
 		trailRate_ = rate_;
 		return;
 	}
 
-	// c‚è‚Ì·‚Ì LERP_RATE Š„‚¾‚¯‹ß‚Ã‚¯‚é
+	// æ®‹ã‚Šã®å·®ã® LERP_RATE å‰²ã ã‘è¿‘ã¥ã‘ã‚‹
 	trailRate_ = Math::Lerp(trailRate_, rate_, LERP_RATE);
 }
 
@@ -184,24 +184,24 @@ int GaugeBar::CalcRateWidth(float rate) const
 
 void GaugeBar::DrawBack(void) const
 {
-	// ”wŒi‚ÍŠ„‡‚ÉŠÖŒW‚È‚­A’†g‚Ì”ÍˆÍ‘S‘Ì‚É•`‚­
+	// èƒŒæ™¯ã¯å‰²åˆã«é–¢ä¿‚ãªãã€ä¸­èº«ã®ç¯„å›²å…¨ä½“ã«æã
 	SetDrawBlendMode(DX_BLENDMODE_ALPHA, BACK_ALPHA);
 	DrawBox(barPosX_, barPosY_, barPosX_ + barWidth_, barPosY_ + barHeight_, BACK_COLOR, true);
 
-	// ‚Ù‚©‚Ì•`‰æ‚Ü‚Å”¼“§–¾‚É‚È‚ç‚È‚¢‚æ‚¤‚É–ß‚·
+	// ã»ã‹ã®æç”»ã¾ã§åŠé€æ˜ã«ãªã‚‰ãªã„ã‚ˆã†ã«æˆ»ã™
 	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 }
 
 void GaugeBar::DrawTrail(void) const
 {
-	// ’†g‚Æ“¯‚¶‚©’Z‚¯‚ê‚ÎA’†g‚É‰B‚ê‚ÄŒ©‚¦‚È‚¢‚Ì‚Å•`‚©‚È‚¢
+	// ä¸­èº«ã¨åŒã˜ã‹çŸ­ã‘ã‚Œã°ã€ä¸­èº«ã«éš ã‚Œã¦è¦‹ãˆãªã„ã®ã§æã‹ãªã„
 	if (trailRate_ <= rate_) return;
 
-	// “¯‚¶‰æ‘œ‚ğˆÃ‚­‚µ‚Ä•`‚­
+	// åŒã˜ç”»åƒã‚’æš—ãã—ã¦æã
 	SetDrawBright(TRAIL_BRIGHT, TRAIL_BRIGHT, TRAIL_BRIGHT);
 	DrawBarImage(trailRate_);
 
-	// ‚Ù‚©‚Ì•`‰æ‚Ü‚ÅˆÃ‚­‚È‚ç‚È‚¢‚æ‚¤‚É–ß‚·
+	// ã»ã‹ã®æç”»ã¾ã§æš—ããªã‚‰ãªã„ã‚ˆã†ã«æˆ»ã™
 	SetDrawBright(255, 255, 255);
 }
 
@@ -212,14 +212,14 @@ void GaugeBar::DrawBar(void) const
 
 void GaugeBar::DrawBarImage(float rate) const
 {
-	// ‰æ‘œ‚ª‚È‚¢A‚Ü‚½‚Í‹ó‚È‚ç•`‚©‚È‚¢
+	// ç”»åƒãŒãªã„ã€ã¾ãŸã¯ç©ºãªã‚‰æã‹ãªã„
 	if (barHandle_ == -1) return;
 	if (rate <= 0.0f) return;
 
-	// ‰æ–Ê‚É•`‚­•
+	// ç”»é¢ã«æãå¹…
 	int drawWidth = CalcRateWidth(rate);
 
-	// ‰æ‘œ‚©‚çØ‚èo‚·•
+	// ç”»åƒã‹ã‚‰åˆ‡ã‚Šå‡ºã™å¹…
 	int cutWidth = static_cast<int>(barImageWidth_ * rate);
 
 	DrawRectExtendGraph(
@@ -230,7 +230,7 @@ void GaugeBar::DrawBarImage(float rate) const
 
 void GaugeBar::DrawFrame(void) const
 {
-	// ‰æ‘œ‚ª‚È‚¯‚ê‚Î•`‚©‚È‚¢
+	// ç”»åƒãŒãªã‘ã‚Œã°æã‹ãªã„
 	if (frameHandle_ == -1) return;
 
 	DrawExtendGraph(posX_, posY_, posX_ + width_, posY_ + height_, frameHandle_, true);

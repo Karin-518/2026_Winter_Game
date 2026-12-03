@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "../../../Common/State/StateBase.h"
 #include "BossState.h"
 
@@ -17,38 +17,38 @@ public:
 
 private:
 
-	// �U���̒i�K
+	// 攻撃の段階
 	enum class ATTACK_PHASE
 	{
-		WINDUP,		// ����
-		ACTIVE,		// �U���{��
-		RECOVERY,	// �U����̌�
+		WINDUP,		// 溜め
+		ACTIVE,		// 攻撃本体
+		RECOVERY,	// 攻撃後の隙
 	};
 
-	// ���̒i�K
+	// 今の段階
 	ATTACK_PHASE phase_ = ATTACK_PHASE::WINDUP;
 
-	// ���̒i�K�ɓ����Ă���̃t���[����
+	// 今の段階に入ってからのフレーム数
 	int phaseFrame_ = 0;
 
-	// ���̍U���̓���
+	// 今の攻撃の動き
 	BossAttackAction* action_ = nullptr;
 
-	// ���ߒ�
+	// 溜め中
 	void UpdateWindup(Boss& owner);
 
-	// �U���{�̂̊�
+	// 攻撃本体の間
 	void UpdateActive(Boss& owner);
 
-	// ���̊�
+	// 隙の間
 	BOSS_STATE UpdateRecovery(Boss& owner);
 
-	// �i�K��؂�ւ���
+	// 段階を切り替える
 	void ChangePhase(ATTACK_PHASE nextPhase);
 
-	// ���ߐ�p�̃A�j�����������Ƃ������A�{�̂̃A�j���ɐ؂�ւ���
+	// 溜め専用のアニメがあったときだけ、本体のアニメに切り替える
 	void PlayActiveAnim(Boss& owner);
 
-	// ���̃A�j�����Đ�����
+	// 隙のアニメを再生する
 	void PlayRecoveryAnim(Boss& owner);
 };
