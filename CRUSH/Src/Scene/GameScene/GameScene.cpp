@@ -14,6 +14,7 @@
 #include "../TitleScene/TitleScene.h"
 #include "../GameOver/GameOver.h"
 #include "../GameClear/GameClear.h"
+#include "../../Shader/Shader.h"
 
 #include "GameScene.h"
 
@@ -227,6 +228,8 @@ void GameScene::Draw(void)
 
 void GameScene::Release(void)
 {
+	SceneManager::GetInstance()->GetShader()->SetVignettePower(Shader::DEFAULT_VIGNETTE_POWER);
+
 	// 再生中のエフェクトを止める
 	EffectManager::GetInstance()->StopAll();
 

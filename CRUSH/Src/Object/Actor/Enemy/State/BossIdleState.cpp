@@ -14,6 +14,13 @@ void BossIdleState::Enter(Boss& owner)
     // フレームの初期化
     frame_ = 0;
 
+    // 怒り中の2回目の攻撃なら、待ち時間を飛ばしてすぐ攻撃を選び直す
+    // （プレイヤーが倒れている間は、Updateで今までどおり待つ）
+    if (owner.ConsumeSkipIdleWait())
+    {
+        frame_ = WAIT_FRAME;
+    }
+
     // 待機アニメーションを再生
     owner.GetAnimationController()->Play(static_cast<int>(Boss::ANIM_TYPE::IDLE_1));
 }

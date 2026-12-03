@@ -12,9 +12,8 @@ void BossAttackState::Enter(Boss& owner)
    owner.StartAttack();
    action_ = owner.GetCurrentAction();
 
-   // 溜めの間だけアニメの速さを変更
-   const AttackParam& param = owner.GetCurrentAttackParam();
-   owner.GetAnimationController()->ChangeSpeedForFrame(param.windupAnimRate, param.windupFrame);
+   // 溜めの間だけアニメの速さを変更（怒り中は速く、短くなる）
+   owner.GetAnimationController()->ChangeSpeedForFrame(owner.GetWindupAnimRate(), owner.GetWindupFrame());
 
    action_->OnWindupStart(owner);
    ChangePhase(ATTACK_PHASE::WINDUP);
@@ -49,7 +48,7 @@ void BossAttackState::UpdateWindup(Boss& owner)
 	action_->UpdateWindup(owner);
 	// 溜めが終わっていなければ待つ
 
-	if (phaseFrame_ < owner.GetCurrentAttackParam().windupFrame) return;
+	if (phaseFrame_ < owner.GetWindupFrame()) return;
 
 	// 攻撃本体へ
 	owner.SetAttackActive(true);
@@ -76,7 +75,10 @@ void BossAttackState::UpdateActive(Boss& owner)
 BOSS_STATE BossAttackState::UpdateRecovery(Boss& owner)
 {
 	// 隙が終わっていなければ待つ
-	if (phaseFrame_ < owner.GetCurrentAttackParam().recoveryFrame) return BOSS_STATE::NONE;
+	if (phaseFrame_ < owner.GetRecoveryFrame()) return BOSS_STATE::NONE;
+
+	// 怒り中なら、続けてもう1回攻撃するか決める
+	owner.OnAttackFinished();
 
 	return BOSS_STATE::IDLE;
 }

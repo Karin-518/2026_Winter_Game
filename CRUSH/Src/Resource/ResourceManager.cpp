@@ -67,7 +67,7 @@ void ResourceManager::Init(void)
 	Register(SRC::BOSS_ANIM_WALK, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/Walk.mv1");
 
 	// ステージモデル
-	Register(SRC::STAGE, Resource::TYPE::MODEL, Application::PATH_MODEL + "Stage/Stage.mv1");
+	Register(SRC::STAGE, Resource::TYPE::MODEL, Application::PATH_MODEL + "Stage/StageGround.mv1");
 	Register(SRC::SKYDOME, Resource::TYPE::MODEL, Application::PATH_MODEL + "Skydome/Skydome.mv1");
 
 	// タイトルロゴ

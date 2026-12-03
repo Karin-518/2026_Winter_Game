@@ -98,11 +98,35 @@ namespace
 	constexpr int HIT_STOP_FRAME = 5;
 
 	constexpr float FLINCH_GAUGE_MAX = 100.0f;
-	constexpr float FLINCH_DECAY_PER_FRAME = -0.3f;
-	constexpr int   FLINCH_DECAY_WAIT = 120;
+	// 怯みゲージが自然に減る量（1秒で3。満タンから空まで約33秒）
+	constexpr float FLINCH_DECAY_PER_FRAME = -0.05f;
+
+	// 最後に当ててから、怯みゲージが減り始めるまでのフレーム数（3秒）
+	constexpr int   FLINCH_DECAY_WAIT = 180;
 
 	// 傷口に当てたときのダメージ倍率
 	constexpr float WOUND_DAMAGE_RATE = 1.5f;
+
+	// 怒りゲージの最大値（受けたダメージの合計がこれに達すると怒る）
+	constexpr float RAGE_GAUGE_MAX = 300.0f;
+
+	// 怒りが続くフレーム数（60fpsで30秒）
+	constexpr int RAGE_DURATION_FRAME = 60 * 30;
+
+	// 怒り中の溜めの速さの倍率（溜めのアニメを速くして、溜めを短くする）
+	constexpr float RAGE_WINDUP_SPEED_RATE = 1.5f;
+
+	// 怒り中の怯みゲージの溜まりやすさ（1.0で怒っていないときと同じ）
+	constexpr float RAGE_FLINCH_RATE = 1.0f;
+
+	// 怒り中の体の色（白いほど元の色。赤以外を下げて赤っぽくする）
+	constexpr COLOR_F RAGE_BODY_COLOR = { 1.0f, 0.6f, 0.6f, 1.0f };
+
+	// 体の色が変わりきるまでのフレーム数
+	constexpr float RAGE_TINT_FRAME = 30.0f;
+
+	// 怒り中の1回目の攻撃の隙の長さの倍率（2回目は元の隙のまま）
+	constexpr float RAGE_CHAIN_RECOVERY_RATE = 0.25f;
 }
 
 Boss::Boss(Player* player, HitStop* hitStop)
@@ -115,6 +139,13 @@ Boss::Boss(Player* player, HitStop* hitStop)
 	attackParams_(),
 	attackSelector_(),
 	nextAttackId_(BOSS_ATTACK_ID::NONE),
+	flinchGauge_(),
+	rageGauge_(),
+	isRage_(false),
+	rageFrame_(0),
+	isChainAttack_(false),
+	isSkipIdleWait_(false),
+	rageTintRate_(0.0f),
 	fireballs_(),
 	targetSide_(TARGET_SIDE::NONE),
 	mouthFrameIndex_(-1)
@@ -133,6 +164,9 @@ void Boss::Update(void)
 	state_.Update();
 
 	flinchGauge_.Update();
+
+	// 怒りの残り時間
+	UpdateRage();
 
 	// アニメ・回転・位置の更新
 	ActorBase::Update();
@@ -162,6 +196,14 @@ void Boss::Update(void)
 
 void Boss::Draw(void)
 {
+	// 怒りの度合いに合わせて、元の色（白）と怒りの色の間をとる
+	COLOR_F bodyColor = GetColorF(
+		1.0f + (RAGE_BODY_COLOR.r - 1.0f) * rageTintRate_,
+		1.0f + (RAGE_BODY_COLOR.g - 1.0f) * rageTintRate_,
+		1.0f + (RAGE_BODY_COLOR.b - 1.0f) * rageTintRate_,
+		1.0f);
+	MV1SetDifColorScale(modelId_, bodyColor);
+
 	ActorBase::Draw();
 
 	// 火の玉の描画
@@ -238,6 +280,18 @@ void Boss::Draw(void)
 	DrawFormatString(0, 150, 0xffffff, "怯み：%.0f / %.0f",
 		flinchGauge_.GetValue(), flinchGauge_.GetMax());
 
+	// 怒り中は残り秒数と、続けての攻撃の何回目かを出す
+	if (isRage_)
+	{
+		DrawFormatString(0, 170, 0xff4040, "怒り中：残り%.1f秒 %s",
+			rageFrame_ / 60.0f, isChainAttack_ ? "（2回目）" : "（1回目）");
+	}
+	else
+	{
+		DrawFormatString(0, 170, 0xffffff, "怒り：%.0f / %.0f",
+			rageGauge_.GetValue(), rageGauge_.GetMax());
+	}
+
 	int y = 330;
 	for (const auto& part : parts_)
 	{
@@ -268,10 +322,14 @@ bool Boss::OnHit(const HitInfo& hitInfo)
 	bool isDamaged = health_.Damage(damage);
 	if (!isDamaged) return false;
 
-	// 死んでいなければ、部位のゲージ処理
-	// （ゲージの溜まり方は今までどおり、上げる前のダメージで調整する）
+	// 死んでいなければ、ゲージ処理
 	if (!health_.IsDead())
 	{
+		// 怒りゲージは、受けたダメージ（傷口で上がった分も含む）で溜める
+		// 怯みより先に溜める（同じ一撃で怯んだら、怯みの方で怒りを解除するため）
+		AddRageDamage(static_cast<float>(damage));
+
+		// 部位のゲージは今までどおり、上げる前のダメージで調整する
 		AddPartDamage(part, static_cast<float>(hitInfo.damage), hitInfo.hitPos);
 	}
 
@@ -440,7 +498,14 @@ void Boss::AddPartDamage(ColliderPart* part, float damage, const VECTOR& hitPos)
 			&& nextAttackId_ == BOSS_ATTACK_ID::FLY_FIRE;
 		if (isFlyFire) return;
 
-		flinchGauge_.Add(damage);
+		// 怒り中は遅めに溜まる
+		float flinchDamage = damage;
+		if (isRage_)
+		{
+			flinchDamage *= RAGE_FLINCH_RATE;
+		}
+
+		flinchGauge_.Add(flinchDamage);
 		return;
 	}
 
@@ -457,6 +522,107 @@ void Boss::EndFlinch(void)
 	{
 		if (part->IsWound()) part->CloseWound();
 	}
+}
+
+int Boss::GetWindupFrame(void) const
+{
+	int windupFrame = GetCurrentAttackParam().windupFrame;
+	if (!isRage_) return windupFrame;
+
+	// アニメを速くした分だけ、溜めのフレームを短くする（同じところまで再生される）
+	return static_cast<int>(std::ceil(windupFrame / RAGE_WINDUP_SPEED_RATE));
+}
+
+float Boss::GetWindupAnimRate(void) const
+{
+	float windupAnimRate = GetCurrentAttackParam().windupAnimRate;
+	if (!isRage_) return windupAnimRate;
+
+	return windupAnimRate * RAGE_WINDUP_SPEED_RATE;
+}
+
+int Boss::GetRecoveryFrame(void) const
+{
+	const AttackParam& param = GetCurrentAttackParam();
+
+	// 怒り中の1回目でなければ、元の隙のまま
+	if (!isRage_ || isChainAttack_) return param.recoveryFrame;
+
+	// 隙専用のアニメ（空中ブレスの着地など）は、途中で切ると不自然なので縮めない
+	if (param.recoveryAnimType != NO_ANIM) return param.recoveryFrame;
+
+	// すぐ2回目を出して、続けて攻撃しているように見せる
+	return static_cast<int>(std::ceil(param.recoveryFrame * RAGE_CHAIN_RECOVERY_RATE));
+}
+
+void Boss::OnAttackFinished(void)
+{
+	// 怒り中の1回目なら、待機の待ち時間を飛ばして、選び直した攻撃をすぐ出す
+	if (isRage_ && !isChainAttack_)
+	{
+		isChainAttack_ = true;
+		isSkipIdleWait_ = true;
+		return;
+	}
+
+	// 2回目が終わった、または怒っていない
+	isChainAttack_ = false;
+}
+
+bool Boss::ConsumeSkipIdleWait(void)
+{
+	bool isSkip = isSkipIdleWait_;
+	isSkipIdleWait_ = false;
+	return isSkip;
+}
+
+void Boss::AddRageDamage(float damage)
+{
+	// 怒り中・怯み中は溜めない
+	if (isRage_) return;
+	if (state_.GetStateId() == BOSS_STATE::FLINCH) return;
+
+	rageGauge_.Add(damage);
+}
+
+void Boss::UpdateRage(void)
+{
+	// 体の色を、怒り中は赤へ、そうでなければ元の色へ少しずつ近づける
+	float tintStep = 1.0f / RAGE_TINT_FRAME;
+	if (isRage_)
+	{
+		rageTintRate_ = (std::min)(rageTintRate_ + tintStep, 1.0f);
+	}
+	else
+	{
+		rageTintRate_ = (std::max)(rageTintRate_ - tintStep, 0.0f);
+	}
+
+	if (!isRage_) return;
+
+	rageFrame_--;
+
+	// 時間切れで解除
+	if (rageFrame_ <= 0) EndRage();
+}
+
+void Boss::StartRage(void)
+{
+	isRage_ = true;
+	rageFrame_ = RAGE_DURATION_FRAME;
+
+	// 次の怒りはまた0から溜める
+	rageGauge_.Sub(rageGauge_.GetMax());
+}
+
+void Boss::EndRage(void)
+{
+	isRage_ = false;
+	rageFrame_ = 0;
+
+	// 続けての攻撃も取りやめる
+	isChainAttack_ = false;
+	isSkipIdleWait_ = false;
 }
 
 void Boss::InitLoad(void)
@@ -533,7 +699,6 @@ void Boss::InitAnimation(void)
 	AddAnimation(ANIM_TYPE::TURNLEFT, ResourceManager::SRC::BOSS_ANIM_TURNLEFT, TURN_ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::TURNRIGHT, ResourceManager::SRC::BOSS_ANIM_TURNRIGHT, TURN_ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::WALK, ResourceManager::SRC::BOSS_ANIM_WALK, ANIMATION_SPEED);
-
 	animationController_->SetRootFrame(MV1SearchFrame(modelId_, "Root"));
 	animationController_->SetCancelRootMove(static_cast<int>(ANIM_TYPE::RUN));
 	animationController_->SetCancelRootMove(static_cast<int>(ANIM_TYPE::WALK));
@@ -555,7 +720,6 @@ void Boss::InitPost(void)
 	state_.Register(BOSS_STATE::DEAD, std::make_unique<BossDeadState>());
 	state_.Register(BOSS_STATE::TURN, std::make_unique<BossTurnState>());
 	state_.Register(BOSS_STATE::FLINCH, std::make_unique<BossFlinchState>());
-
 	state_.Start(BOSS_STATE::IDLE);
 
 	// HPを満タンにして、0になったときの通知先を登録する
@@ -573,7 +737,19 @@ void Boss::InitPost(void)
 	flinchParam.changePerFrame = FLINCH_DECAY_PER_FRAME;
 	flinchParam.waitFrameMax = FLINCH_DECAY_WAIT;
 	flinchGauge_.Init(flinchParam);
-	flinchGauge_.SetOnFull([this]() { state_.RequestState(BOSS_STATE::FLINCH); });
+	flinchGauge_.SetOnFull([this]()
+	{
+		// 怒り中に怯ませたら、怒りも解除（プレイヤーへのごほうび）
+		if (isRage_) EndRage();
+
+		state_.RequestState(BOSS_STATE::FLINCH);
+	});
+
+	// 怒りゲージ（自然には減らない）
+	GaugeParam rageParam;
+	rageParam.max = RAGE_GAUGE_MAX;
+	rageGauge_.Init(rageParam);
+	rageGauge_.SetOnFull([this]() { StartRage(); });
 
 	attackSelector_.AddCandidate(BOSS_ATTACK_ID::BITE, 0.0f, NEAR_RADIUS, 80.0f);
 	attackSelector_.AddCandidate(BOSS_ATTACK_ID::TAIL_RIGHT, 0.0f, 700.0f, 10.0f);

@@ -137,6 +137,23 @@ public:
 	// 怯みが終わったときの後片付け
 	void EndFlinch(void);
 
+	// 怒っているか
+	bool IsRage(void) const { return isRage_; }
+
+	// 今の攻撃の溜めのフレーム数（怒り中は短くなる）
+	int GetWindupFrame(void) const;
+
+	// 今の攻撃の溜めのアニメの速さ（怒り中は速くなる）
+	float GetWindupAnimRate(void) const;
+
+	// 今の攻撃の隙のフレーム数（怒り中の1回目は短くなる）
+	int GetRecoveryFrame(void) const;
+
+	// 攻撃の隙が終わったときに呼ぶ（怒り中なら、続けてもう1回攻撃するか決める）
+	void OnAttackFinished(void);
+
+	// 待機の待ち時間を飛ばすか（呼ぶと印は消える）
+	bool ConsumeSkipIdleWait(void);
 protected:
 
 	// リソースロード
@@ -186,6 +203,24 @@ private:
 	// 怯みゲージ
 	Gauge flinchGauge_;
 
+	// 怒りゲージ
+	Gauge rageGauge_;
+
+	// 怒っているか
+	bool isRage_;
+
+	// 怒りが終わるまでの残りフレーム
+	int rageFrame_;
+
+	// 今の攻撃が、怒り中に続けて出した2回目か
+	bool isChainAttack_;
+
+	// 次の待機で、待ち時間を飛ばすか
+	bool isSkipIdleWait_;
+
+	// 体の赤さ（0で元の色、1で怒りの色）
+	float rageTintRate_;
+
 	// 部位の当たり判定
 	std::vector<std::unique_ptr<ColliderPart>> parts_;
 
@@ -233,4 +268,16 @@ private:
 
 	// 部位に当たったときのゲージ処理
 	void AddPartDamage(ColliderPart* part, float damage, const VECTOR& hitPos);
+
+	// 怒りゲージにダメージを溜める
+	void AddRageDamage(float damage);
+
+	// 怒りの更新（時間で解除）
+	void UpdateRage(void);
+
+	// 怒り始める
+	void StartRage(void);
+
+	// 怒りを解除する
+	void EndRage(void);
 };
