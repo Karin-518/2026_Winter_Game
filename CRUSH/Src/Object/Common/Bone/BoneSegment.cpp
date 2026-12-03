@@ -38,6 +38,14 @@ void BoneSegment::Update(void)
 	endPos_ = MV1GetFramePosition(modelId_, endFrameIndex_);
 }
 
+MATRIX BoneSegment::GetStartMatrix(void) const
+{
+	// フレームが見つかっていなければ、何も変えない行列
+	if (!IsValid()) return MGetIdent();
+
+	return MV1GetFrameLocalWorldMatrix(modelId_, startFrameIndex_);
+}
+
 bool BoneSegment::IsValid(void) const
 {
 	// フレームが見つからないならfalseを返す

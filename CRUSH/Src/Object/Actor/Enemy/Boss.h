@@ -232,5 +232,5 @@ private:
 	ColliderPart* FindPart(const Hurtbox* hurtbox);
 
 	// 部位に当たったときのゲージ処理
-	void AddPartDamage(ColliderPart* part, float damage);
+	void AddPartDamage(ColliderPart* part, float damage, const VECTOR& hitPos);
 };

@@ -100,6 +100,9 @@ namespace
 	constexpr float FLINCH_GAUGE_MAX = 100.0f;
 	constexpr float FLINCH_DECAY_PER_FRAME = -0.3f;
 	constexpr int   FLINCH_DECAY_WAIT = 120;
+
+	// 傷口に当てたときのダメージ倍率
+	constexpr float WOUND_DAMAGE_RATE = 1.5f;
 }
 
 Boss::Boss(Player* player, HitStop* hitStop)
@@ -176,6 +179,7 @@ void Boss::Draw(void)
 	for (const auto& part : parts_)
 	{
 		part->DrawDebug();
+		part->DrawWoundDebug();
 	}
 
 	for (const auto& pushbox : pushboxes_)
@@ -249,14 +253,26 @@ void Boss::Draw(void)
 
 bool Boss::OnHit(const HitInfo& hitInfo)
 {
+	// 当たった部位
+	ColliderPart* part = FindPart(hitInfo.hurtbox);
+
+	// 傷口に当たったら、ダメージを上げる
+	// （この攻撃で傷口になった場合は上げない。ゲージ処理より先に見る）
+	int damage = hitInfo.damage;
+	if (part != nullptr && part->IsWound())
+	{
+		damage = static_cast<int>(std::round(damage * WOUND_DAMAGE_RATE));
+	}
+
 	// ダメージが通らなければ、何もしない
-	bool isDamaged = health_.Damage(hitInfo.damage);
+	bool isDamaged = health_.Damage(damage);
 	if (!isDamaged) return false;
 
 	// 死んでいなければ、部位のゲージ処理
+	// （ゲージの溜まり方は今までどおり、上げる前のダメージで調整する）
 	if (!health_.IsDead())
 	{
-		AddPartDamage(FindPart(hitInfo.hurtbox), static_cast<float>(hitInfo.damage));
+		AddPartDamage(part, static_cast<float>(hitInfo.damage), hitInfo.hitPos);
 	}
 
 	// 当たった位置に火花を出す
@@ -409,7 +425,7 @@ ColliderPart* Boss::FindPart(const Hurtbox* hurtbox)
 	return nullptr;
 }
 
-void Boss::AddPartDamage(ColliderPart* part, float damage)
+void Boss::AddPartDamage(ColliderPart* part, float damage, const VECTOR& hitPos)
 {
 	if (part == nullptr) return;
 
@@ -428,7 +444,7 @@ void Boss::AddPartDamage(ColliderPart* part, float damage)
 		return;
 	}
 
-	part->AddWoundDamage(damage);
+	part->AddWoundDamage(damage, hitPos);
 }
 
 void Boss::EndFlinch(void)
@@ -572,6 +588,10 @@ void Boss::InitPost(void)
 
 void Boss::InitParts(void)
 {
+	// 傷口の位置をモデルの表面に合わせるため、モデルの当たり判定情報を作っておく
+	// （アニメ後の形への更新は、傷口ができた瞬間だけ行う）
+	MV1SetupCollInfo(modelId_, -1);
+
 	for (const auto& param : PART_PARAMS)
 	{
 		parts_.push_back(std::make_unique<ColliderPart>(modelId_, param,this));

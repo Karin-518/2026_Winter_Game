@@ -24,6 +24,9 @@ public:
 	const VECTOR& GetStartPos(void) const { return startPos_; }
 	const VECTOR& GetEndPos(void) const { return endPos_; }
 
+	// 始点のフレームの行列（ボーンから見た位置とワールド座標の変換に使う）
+	MATRIX GetStartMatrix(void) const;
+
 private:
 
 	// モデルのハンドル
