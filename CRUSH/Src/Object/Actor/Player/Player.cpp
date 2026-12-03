@@ -73,6 +73,9 @@ namespace
 	// 攻撃アニメへのブレンドのフレーム数
 	constexpr int ATTACK_BLEND_FRAME = 4;
 
+	// コンボで次の攻撃へつなぐときのブレンドのフレーム数
+	constexpr float COMBO_BLEND_FRAME = 15.0f;
+
 	// 初期位置
 	constexpr VECTOR INIT_POS = { -1673.0f, 0.0f, -1234.0f };
 
@@ -289,6 +292,7 @@ void Player::InitLoad(void)
 	ResourceManager::GetInstance()->Load(ResourceManager::SRC::PLAYER_ANIM_WALK);
 	ResourceManager::GetInstance()->Load(ResourceManager::SRC::PLAYER_ANIM_RUN);
 	ResourceManager::GetInstance()->Load(ResourceManager::SRC::PLAYER_ANIM_ATTACK_1);
+	ResourceManager::GetInstance()->Load(ResourceManager::SRC::PLAYER_ANIM_ATTACK_2);
 	ResourceManager::GetInstance()->Load(ResourceManager::SRC::PLAYER_ANIM_ROLL);
 	ResourceManager::GetInstance()->Load(ResourceManager::SRC::PLAYER_ANIM_HIT);
 	ResourceManager::GetInstance()->Load(ResourceManager::SRC::PLAYER_ANIM_DEATH);
@@ -347,6 +351,7 @@ void Player::InitAnimation(void)
 	AddAnimation(ANIM_TYPE::RUN, ResourceManager::SRC::PLAYER_ANIM_RUN, ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::SPRINT, ResourceManager::SRC::PLAYER_ANIM_RUN, STANDING_ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::ATTACK_1, ResourceManager::SRC::PLAYER_ANIM_ATTACK_1, ATTACK_ANIMATION_SPEED);
+	AddAnimation(ANIM_TYPE::ATTACK_2, ResourceManager::SRC::PLAYER_ANIM_ATTACK_2, ATTACK_ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::ROLL, ResourceManager::SRC::PLAYER_ANIM_ROLL, ROLL_ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::HIT, ResourceManager::SRC::PLAYER_ANIM_HIT, HIT_ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::DEAD, ResourceManager::SRC::PLAYER_ANIM_DEATH, ANIMATION_SPEED);
@@ -434,6 +439,17 @@ void Player::InitAttackParam(void)
 	swordVolume.activeStart = 18.0f;
 	swordVolume.activeEnd = 25.0f;
 	slash1.hitVolumes.push_back(swordVolume);
+
+	AttackParam& slash2 = attackParams_[static_cast<int>(PLAYER_ATTACK_ID::SLASH_2)];
+	slash2.damage = 25;
+	slash2.animType = static_cast<int>(ANIM_TYPE::ATTACK_2);
+
+	// 剣のカプセル（判定の区間は、Attack2 のアニメに合わせて調整する）
+	AttackHitVolume swordVolume2;
+	swordVolume2.radius = SWORD_RADIUS;
+	swordVolume2.activeStart = 18.0f;
+	swordVolume2.activeEnd = 25.0f;
+	slash2.hitVolumes.push_back(swordVolume2);
 }
 
 VECTOR Player::CalcInputDir(void) const
@@ -513,7 +529,7 @@ VECTOR Player::CalcKnockbackSideDir(const HitInfo& hitInfo) const
 	return VScale(attackerRight, -1.0f);
 }
 
-void Player::StartAttack(PLAYER_ATTACK_ID id)
+void Player::StartAttack(PLAYER_ATTACK_ID id, bool isCombo)
 {
 	const AttackParam& param = attackParams_[static_cast<int>(id)];
 
@@ -523,7 +539,7 @@ void Player::StartAttack(PLAYER_ATTACK_ID id)
 	// 攻撃アニメーションを再生
 	AnimationController::PlayParam playParam;
 	playParam.isLoop = false;
-	playParam.blendFrame = ATTACK_BLEND_FRAME;
+	playParam.blendFrame = isCombo ? COMBO_BLEND_FRAME : ATTACK_BLEND_FRAME;
 	playParam.isForce = true;
 	animationController_->Play(param.animType, playParam);
 

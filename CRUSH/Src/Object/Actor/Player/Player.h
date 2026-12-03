@@ -26,6 +26,7 @@ public:
 		RUN,
 		SPRINT,
 		ATTACK_1,
+		ATTACK_2,
 		ROLL,
 		HIT,
 		DEAD,
@@ -62,11 +63,14 @@ public:
 	// 倒れたか
 	bool IsDead(void) const;
 
-	// 攻撃開始
-	void StartAttack(PLAYER_ATTACK_ID id);
+	// 攻撃開始（isCombo が true なら、前の攻撃から長めにブレンドしてつなぐ）
+	void StartAttack(PLAYER_ATTACK_ID id, bool isCombo = false);
 
 	// 攻撃終了
 	void EndAttack(void);
+
+	// 攻撃ごとのデータの取得
+	const AttackParam& GetAttackParam(PLAYER_ATTACK_ID id) const { return attackParams_[static_cast<int>(id)]; }
 
 	// 自分の攻撃が当たったときに呼ばれる
 	void OnAttackHit(void) override;

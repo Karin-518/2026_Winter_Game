@@ -34,6 +34,7 @@ void ResourceManager::Init(void)
 	Register(SRC::PLAYER_ANIM_WALK, Resource::TYPE::MODEL, Application::PATH_MODEL + "Player/Animations/Walk.mv1");
 	Register(SRC::PLAYER_ANIM_RUN, Resource::TYPE::MODEL, Application::PATH_MODEL + "Player/Animations/Run.mv1");
 	Register(SRC::PLAYER_ANIM_ATTACK_1, Resource::TYPE::MODEL, Application::PATH_MODEL + "Player/Animations/Attack1.mv1");
+	Register(SRC::PLAYER_ANIM_ATTACK_2, Resource::TYPE::MODEL, Application::PATH_MODEL + "Player/Animations/Attack2.mv1");
 	Register(SRC::PLAYER_ANIM_ROLL, Resource::TYPE::MODEL, Application::PATH_MODEL + "Player/Animations/Roll.mv1");
 	Register(SRC::PLAYER_ANIM_HIT, Resource::TYPE::MODEL, Application::PATH_MODEL + "Player/Animations/Hit.mv1");
 	Register(SRC::PLAYER_ANIM_DEATH, Resource::TYPE::MODEL, Application::PATH_MODEL + "Player/Animations/Death.mv1");
