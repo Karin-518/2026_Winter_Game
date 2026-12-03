@@ -20,6 +20,10 @@ BossFireballAction::~BossFireballAction(void)
 {
 }
 
+void BossFireballAction::OnWindupStart(Boss& owner)
+{
+}
+
 void BossFireballAction::OnActiveStart(Boss& owner)
 {
 	// 攻撃のたびに撃ち直せるようにする

@@ -12,6 +12,9 @@ public:
 	// デストラクタ
 	~BossFlyFireAction(void) override;
 
+	// 溜めに入ったとき
+	void OnWindupStart(Boss& owner) override;
+
 	// 攻撃本体に入ったとき
 	void OnActiveStart(Boss& owner) override;
 

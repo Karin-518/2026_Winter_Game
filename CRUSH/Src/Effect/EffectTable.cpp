@@ -8,5 +8,6 @@ namespace EffectTable
 		{ EFFECT_ID::RUSH_DUST,{ ResourceManager::SRC::EFFECT_RUSH_DUST, 100.0f } },
 		{ EFFECT_ID::FIREBALL,{ ResourceManager::SRC::EFFECT_FIREBALL, 200.0f } },
 		{ EFFECT_ID::EXPLOSION,{ ResourceManager::SRC::EFFECT_EXPLOSION, 150.0f } },
+		{ EFFECT_ID::MOUTH_FIRE,{ ResourceManager::SRC::EFFECT_MOUTH_FIRE, 80.0f } },
 	};
 }

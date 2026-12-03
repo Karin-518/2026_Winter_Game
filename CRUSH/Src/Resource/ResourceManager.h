@@ -65,6 +65,7 @@ public:
 		EFFECT_RUSH_DUST,
 		EFFECT_FIREBALL,
 		EFFECT_EXPLOSION,
+		EFFECT_MOUTH_FIRE,
 	};
 
 	// シングルトン（生成・取得・削除）

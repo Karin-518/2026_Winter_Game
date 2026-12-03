@@ -8,6 +8,7 @@ enum class EFFECT_ID
 	RUSH_DUST,	// 突進の土煙
 	FIREBALL,	// ファイアーボール（飛んでいる間）
 	EXPLOSION,	// ファイアーボールの爆発
+	MOUTH_FIRE,	// 火の玉を撃つ前の、口の炎
 };
 
 // エフェクト1種類分の情報
