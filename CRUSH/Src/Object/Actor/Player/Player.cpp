@@ -293,6 +293,7 @@ void Player::InitLoad(void)
 	ResourceManager::GetInstance()->Load(ResourceManager::SRC::PLAYER_ANIM_RUN);
 	ResourceManager::GetInstance()->Load(ResourceManager::SRC::PLAYER_ANIM_ATTACK_1);
 	ResourceManager::GetInstance()->Load(ResourceManager::SRC::PLAYER_ANIM_ATTACK_2);
+	ResourceManager::GetInstance()->Load(ResourceManager::SRC::PLAYER_ANIM_ATTACK_3);
 	ResourceManager::GetInstance()->Load(ResourceManager::SRC::PLAYER_ANIM_ROLL);
 	ResourceManager::GetInstance()->Load(ResourceManager::SRC::PLAYER_ANIM_HIT);
 	ResourceManager::GetInstance()->Load(ResourceManager::SRC::PLAYER_ANIM_DEATH);
@@ -352,6 +353,7 @@ void Player::InitAnimation(void)
 	AddAnimation(ANIM_TYPE::SPRINT, ResourceManager::SRC::PLAYER_ANIM_RUN, STANDING_ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::ATTACK_1, ResourceManager::SRC::PLAYER_ANIM_ATTACK_1, ATTACK_ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::ATTACK_2, ResourceManager::SRC::PLAYER_ANIM_ATTACK_2, ATTACK_ANIMATION_SPEED);
+	AddAnimation(ANIM_TYPE::ATTACK_3, ResourceManager::SRC::PLAYER_ANIM_ATTACK_3, ATTACK_ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::ROLL, ResourceManager::SRC::PLAYER_ANIM_ROLL, ROLL_ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::HIT, ResourceManager::SRC::PLAYER_ANIM_HIT, HIT_ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::DEAD, ResourceManager::SRC::PLAYER_ANIM_DEATH, ANIMATION_SPEED);
@@ -368,6 +370,11 @@ void Player::InitAnimation(void)
 
 	// 起き上がりアニメの腰のずれを打ち消す
 	animationController_->SetCancelRootMove(static_cast<int>(ANIM_TYPE::STANDING));
+
+	// 攻撃の移動を打ち消す
+	animationController_->SetCancelRootMove(static_cast<int>(ANIM_TYPE::ATTACK_1));
+	animationController_->SetCancelRootMove(static_cast<int>(ANIM_TYPE::ATTACK_2));
+	animationController_->SetCancelRootMove(static_cast<int>(ANIM_TYPE::ATTACK_3));
 }
 
 void Player::InitPost(void)
@@ -447,9 +454,20 @@ void Player::InitAttackParam(void)
 	// 剣のカプセル（判定の区間は、Attack2 のアニメに合わせて調整する）
 	AttackHitVolume swordVolume2;
 	swordVolume2.radius = SWORD_RADIUS;
-	swordVolume2.activeStart = 18.0f;
-	swordVolume2.activeEnd = 25.0f;
+	swordVolume2.activeStart = 23.0f;
+	swordVolume2.activeEnd = 26.0f;
 	slash2.hitVolumes.push_back(swordVolume2);
+
+	AttackParam& slash3 = attackParams_[static_cast<int>(PLAYER_ATTACK_ID::SLASH_3)];
+	slash3.damage = 35;
+	slash3.animType = static_cast<int>(ANIM_TYPE::ATTACK_3);
+
+	// 剣のカプセル（判定の区間は、Attack3 のアニメに合わせて調整する）
+	AttackHitVolume swordVolume3;
+	swordVolume3.radius = SWORD_RADIUS;
+	swordVolume3.activeStart = 40.0f;
+	swordVolume3.activeEnd = 45.0f;
+	slash3.hitVolumes.push_back(swordVolume3);
 }
 
 VECTOR Player::CalcInputDir(void) const
