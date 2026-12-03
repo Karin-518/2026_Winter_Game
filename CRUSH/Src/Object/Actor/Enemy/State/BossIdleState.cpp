@@ -15,7 +15,7 @@ void BossIdleState::Enter(Boss& owner)
     frame_ = 0;
 
     // 待機アニメーションを再生
-    owner.GetAnimationController()->Play(static_cast<int>(Boss::ANIM_TYPE::IDLE));
+    owner.GetAnimationController()->Play(static_cast<int>(Boss::ANIM_TYPE::IDLE_1));
 }
 
 BOSS_STATE BossIdleState::Update(Boss& owner)

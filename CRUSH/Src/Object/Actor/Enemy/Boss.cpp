@@ -77,7 +77,7 @@ namespace
 	};
 
 	// 近距離とみなす半径
-	constexpr float NEAR_RADIUS = 700.0f;
+	constexpr float NEAR_RADIUS = 500.0f;
 
 	// 長距離とみなす半径
 	constexpr float FAR_RADIUS = 2000.0f;
@@ -503,7 +503,9 @@ void Boss::InitAnimation(void)
 	AddAnimation(ANIM_TYPE::DEATH, ResourceManager::SRC::BOSS_ANIM_DEATH, ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::FIRE_BALL, ResourceManager::SRC::BOSS_ANIM_FIRE_BALL, ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::FLY_FIRE, ResourceManager::SRC::BOSS_ANIM_FLY_FIRE, ANIMATION_SPEED);
-	AddAnimation(ANIM_TYPE::IDLE, ResourceManager::SRC::BOSS_ANIM_IDLE_1, ANIMATION_SPEED);
+	AddAnimation(ANIM_TYPE::IDLE_1, ResourceManager::SRC::BOSS_ANIM_IDLE_1, ANIMATION_SPEED);
+	AddAnimation(ANIM_TYPE::IDLE_2, ResourceManager::SRC::BOSS_ANIM_IDLE_2, ANIMATION_SPEED);
+	AddAnimation(ANIM_TYPE::IDLE_3, ResourceManager::SRC::BOSS_ANIM_IDLE_3, ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::IMPACT_STRONG, ResourceManager::SRC::BOSS_ANIM_IMPACT_STRONG, ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::IMPACT_WEAK, ResourceManager::SRC::BOSS_ANIM_IMPACT_WEAK, ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::REPOSE, ResourceManager::SRC::BOSS_ANIM_REPOSE, ANIMATION_SPEED);
@@ -558,12 +560,12 @@ void Boss::InitPost(void)
 	flinchGauge_.SetOnFull([this]() { state_.RequestState(BOSS_STATE::FLINCH); });
 
 	attackSelector_.AddCandidate(BOSS_ATTACK_ID::BITE, 0.0f, NEAR_RADIUS, 80.0f);
-	attackSelector_.AddCandidate(BOSS_ATTACK_ID::TAIL_RIGHT, 0.0f, NEAR_RADIUS, 10.0f);
-	attackSelector_.AddCandidate(BOSS_ATTACK_ID::TAIL_LEFT, 0.0f, NEAR_RADIUS, 10.0f);
-	attackSelector_.AddCandidate(BOSS_ATTACK_ID::RUSH, NEAR_RADIUS, FAR_RADIUS, 30.0f);
-	attackSelector_.AddCandidate(BOSS_ATTACK_ID::FIRE_BALL, NEAR_RADIUS, FAR_RADIUS, 10.0f);
-	attackSelector_.AddCandidate(BOSS_ATTACK_ID::FLY_FIRE, NEAR_RADIUS, FAR_RADIUS, 20.0f);
-	attackSelector_.AddCandidate(BOSS_ATTACK_ID::LEAP_BITE, NEAR_RADIUS, FAR_RADIUS, 40.0f);
+	attackSelector_.AddCandidate(BOSS_ATTACK_ID::TAIL_RIGHT, 0.0f, 700.0f, 10.0f);
+	attackSelector_.AddCandidate(BOSS_ATTACK_ID::TAIL_LEFT, 0.0f, 700.0f, 10.0f);
+	attackSelector_.AddCandidate(BOSS_ATTACK_ID::RUSH, 700.0f, FAR_RADIUS, 30.0f);
+	attackSelector_.AddCandidate(BOSS_ATTACK_ID::FIRE_BALL, 700.0f, FAR_RADIUS, 10.0f);
+	attackSelector_.AddCandidate(BOSS_ATTACK_ID::FLY_FIRE, 700.0f, FAR_RADIUS, 20.0f);
+	attackSelector_.AddCandidate(BOSS_ATTACK_ID::LEAP_BITE, 700.0f, FAR_RADIUS, 40.0f);
 
 	mouthFrameIndex_ = MV1SearchFrame(modelId_, MOUTH_FRAME_NAME);
 }

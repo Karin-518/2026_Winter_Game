@@ -45,7 +45,7 @@ BOSS_STATE BossFlinchState::Update(Boss& owner)
 		playParam.isLoop = true;
 		playParam.blendFrame = HOLD_BLEND_FRAME;
 		playParam.isForce = true;
-		owner.GetAnimationController()->Play(static_cast<int>(Boss::ANIM_TYPE::IDLE), playParam);
+		owner.GetAnimationController()->Play(static_cast<int>(Boss::ANIM_TYPE::IDLE_3), playParam);
 	}
 
 	// 怯みアニメが終わっていなければ待つ

@@ -119,7 +119,7 @@ void BossAttackState::PlayRecoveryAnim(Boss& owner)
 	const AttackParam& param = owner.GetCurrentAttackParam();
 
 	// 隙専用のアニメがなければ、待機アニメをループで流す
-	int recoveryAnim = static_cast<int>(Boss::ANIM_TYPE::IDLE);
+	int recoveryAnim = static_cast<int>(Boss::ANIM_TYPE::IDLE_1);
 	bool isLoop = true;
 
 	// 隙専用のアニメがあれば、それを1回だけ流す
