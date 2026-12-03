@@ -3,7 +3,16 @@
 
 #include "BossFlyFireAction.h"
 
+namespace
+{
+	// 火の玉を撃つ、アニメの進み具合（0.0 = 最初、1.0 = 最後）
+	// 空中の火を吐くアニメで、口を開いて吐くところに合わせる（仮の値）
+	constexpr float SHOOT_ANIM_RATE = 0.3f;
+}
+
 BossFlyFireAction::BossFlyFireAction(void)
+	:
+	isShot_(false)
 {
 }
 
@@ -13,13 +22,31 @@ BossFlyFireAction::~BossFlyFireAction(void)
 
 void BossFlyFireAction::OnActiveStart(Boss& owner)
 {
-	owner.ShootFireball();
+	// 攻撃のたびに撃ち直せるようにする
+	isShot_ = false;
+
+	TryShoot(owner);
 }
 
 bool BossFlyFireAction::UpdateActive(Boss& owner)
 {
+	TryShoot(owner);
+
 	// アニメが最後まで再生されたら、攻撃本体を終える
 	return owner.GetAnimationController()->IsEnd();
+}
+
+void BossFlyFireAction::TryShoot(Boss& owner)
+{
+	// 1回の攻撃で撃つのは1発だけ
+	if (isShot_) return;
+
+	// 撃つところまでアニメが進んでいなければ待つ（最後まで来たら必ず撃つ）
+	AnimationController* anim = owner.GetAnimationController();
+	if (anim->GetRate() < SHOOT_ANIM_RATE && !anim->IsEnd()) return;
+
+	owner.ShootFireball();
+	isShot_ = true;
 }
 
 SOUND_ID BossFlyFireAction::GetSignSoundID(void) const

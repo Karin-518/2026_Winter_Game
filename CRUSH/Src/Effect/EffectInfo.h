@@ -6,7 +6,8 @@ enum class EFFECT_ID
 {
 	HIT_SPARK,	// ヒット火花
 	RUSH_DUST,	// 突進の土煙
-	WINDUP_GLOW,// 予備動作の光
+	FIREBALL,	// ファイアーボール（飛んでいる間）
+	EXPLOSION,	// ファイアーボールの爆発
 };
 
 // エフェクト1種類分の情報

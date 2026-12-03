@@ -1118,8 +1118,24 @@ void Boss::ShootFireball(void)
 	VECTOR aimPos = player_->GetPos();
 	aimPos.y += FIREBALL_AIM_HEIGHT;
 
-	// 口から狙う位置への向き（長さはBossFireballの中でそろえる）
-	VECTOR shootDir = VSub(aimPos, mouthPos);
+	// 口から狙う位置までの差
+	VECTOR toAim = VSub(aimPos, mouthPos);
+
+	// 狙う位置までの水平の距離
+	VECTOR toAimFlat = toAim;
+	toAimFlat.y = 0.0f;
+	float flatDistance = VSize(toAimFlat);
+
+	// ボスが向いている向き（水平）
+	VECTOR forwardFlat = moveDir_;
+	forwardFlat.y = 0.0f;
+	if (Math::EqualsVZero(forwardFlat)) return;
+	forwardFlat = VNorm(forwardFlat);
+
+	// 左右はボスの正面に飛ばし、上下だけ狙う位置の高さに合わせる
+	// （長さはBossFireballの中でそろえる）
+	VECTOR shootDir = VScale(forwardFlat, flatDistance);
+	shootDir.y = toAim.y;
 
 	// ダメージは攻撃データから取る
 	int damage = GetCurrentAttackParam().damage;

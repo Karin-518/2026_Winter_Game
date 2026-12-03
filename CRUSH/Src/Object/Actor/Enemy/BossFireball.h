@@ -57,4 +57,10 @@ private:
 
 	// まだ飛んでいるか
 	bool isAlive_;
+
+	// 飛んでいる間のエフェクトの再生ハンドル
+	int fireEffectHandle_;
+
+	// 消す（爆発させるかどうかを選ぶ）
+	void Die(bool isExplode);
 };

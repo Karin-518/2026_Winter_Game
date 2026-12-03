@@ -1,17 +1,18 @@
 ﻿#include "../../../Common/Math/Math.h"
+#include "../../../Effect/EffectManager.h"
 
 #include "BossFireball.h"
 
 namespace
 {
 	// 移動速度
-	constexpr float SPEED = 30.0f;
+	constexpr float SPEED = 45.0f;
 
 	// 半径
-	constexpr float RADIUS = 80.0f;
+	constexpr float RADIUS = 90.0f;
 
 	// 消えるまでのフレーム数
-	constexpr int LIFE_FRAME = 120;
+	constexpr int LIFE_FRAME = 60;
 
 	// デバッグ表示の球の分割数
 	constexpr int DEBUG_SPHERE_DIV_NUM = 8;
@@ -31,7 +32,8 @@ BossFireball::BossFireball(const VECTOR& startPos, const VECTOR& moveDir, int da
 	radius_(RADIUS),
 	damage_(damage),
 	lifeFrame_(LIFE_FRAME),
-	isAlive_(true)
+	isAlive_(true),
+	fireEffectHandle_(-1)
 {
 	// 向きがなければ、すぐ消す
 	if (Math::EqualsVZero(moveDir))
@@ -40,10 +42,17 @@ BossFireball::BossFireball(const VECTOR& startPos, const VECTOR& moveDir, int da
 		return;
 	}
 	moveDir_ = VNorm(moveDir);
+
+	// 飛んでいる間のエフェクトを出す
+	fireEffectHandle_ = EffectManager::GetInstance()->Play(EFFECT_ID::FIREBALL, pos_);
 }
 
 BossFireball::~BossFireball(void)
 {
+	// 飛んでいる途中で消されたときは、エフェクトも止める
+	EffectManager* effectManager = EffectManager::GetInstance();
+	if (effectManager == nullptr) return;
+	effectManager->Stop(fireEffectHandle_);
 }
 
 void BossFireball::Update(void)
@@ -55,10 +64,14 @@ void BossFireball::Update(void)
 	VECTOR moveAmount = VScale(moveDir_, speed_);
 	pos_ = VAdd(pos_, moveAmount);
 
-	// 地面より下に行ったら消える
+	// エフェクトを弾についていかせる
+	EffectManager::GetInstance()->SetPos(fireEffectHandle_, pos_);
+
+	// 地面より下に行ったら、地面の高さで爆発する
 	if (pos_.y < GROUND_HEIGHT)
 	{
-		isAlive_ = false;
+		pos_.y = GROUND_HEIGHT;
+		Die(true);
 		return;
 	}
 
@@ -68,8 +81,8 @@ void BossFireball::Update(void)
 	// 寿命が残っていれば、まだ飛ばす
 	if (lifeFrame_ > 0) return;
 
-	// 寿命が切れたら消える
-	isAlive_ = false;
+	// 寿命が切れたら、爆発せずに消える
+	Die(false);
 }
 
 void BossFireball::Draw(void) const
@@ -77,12 +90,30 @@ void BossFireball::Draw(void) const
 	// 消えていたら何もしない
 	if (!isAlive_) return;
 
-	// 仮の見た目
+#ifdef _DEBUG
+	// 当たり判定の大きさ
 	DrawSphere3D(pos_, radius_, DEBUG_SPHERE_DIV_NUM, DEBUG_COLOR, DEBUG_COLOR, false);
+#endif
 }
 
 void BossFireball::OnHit(void)
 {
-	// 当たったら消える
+	// 当たったら爆発して消える
+	Die(true);
+}
+
+void BossFireball::Die(bool isExplode)
+{
+	// 二重に消さない
+	if (!isAlive_) return;
 	isAlive_ = false;
+
+	// 飛んでいる間のエフェクトを止める
+	EffectManager* effectManager = EffectManager::GetInstance();
+	effectManager->Stop(fireEffectHandle_);
+	fireEffectHandle_ = -1;
+
+	// 爆発する
+	if (!isExplode) return;
+	effectManager->Play(EFFECT_ID::EXPLOSION, pos_);
 }

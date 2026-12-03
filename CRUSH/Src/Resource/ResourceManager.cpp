@@ -82,7 +82,8 @@ void ResourceManager::Init(void)
 	// エフェクト
 	Register(SRC::EFFECT_HIT_SPARK, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "HitSpark.efkefc");
 	Register(SRC::EFFECT_RUSH_DUST, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "Dust.efkefc");
-	Register(SRC::EFFECT_WINDUP_GLOW, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "WindupGlow.efkefc");
+	Register(SRC::EFFECT_FIREBALL, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "Fireball.efkefc");
+	Register(SRC::EFFECT_EXPLOSION, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "Explosion.efkefc");
 }
 
 void ResourceManager::Release(void)

@@ -20,4 +20,12 @@ public:
 
 	SOUND_ID GetSignSoundID(void) const override;
 	SOUND_ID GetAttackSoundID(void) const override;
+
+private:
+
+	// この攻撃で、もう火の玉を撃ったか
+	bool isShot_;
+
+	// アニメが撃つところまで進んでいたら撃つ
+	void TryShoot(Boss& owner);
 };

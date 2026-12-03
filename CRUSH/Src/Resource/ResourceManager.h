@@ -63,7 +63,8 @@ public:
 		// エフェクト系
 		EFFECT_HIT_SPARK,
 		EFFECT_RUSH_DUST,
-		EFFECT_WINDUP_GLOW,
+		EFFECT_FIREBALL,
+		EFFECT_EXPLOSION,
 	};
 
 	// シングルトン（生成・取得・削除）
