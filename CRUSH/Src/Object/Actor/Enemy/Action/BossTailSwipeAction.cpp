@@ -19,10 +19,10 @@ bool BossTailSwipeAction::UpdateActive(Boss& owner)
 
 SOUND_ID BossTailSwipeAction::GetSignSoundID(void) const
 {
-	return SOUND_ID::SE_BOSS_TAILSPIN_SIGN;
+	return SOUND_ID::SE_BOSS_TAILSWIPE_SIGN;
 }
 
 SOUND_ID BossTailSwipeAction::GetAttackSoundID(void) const
 {
-	return SOUND_ID::SE_BOSS_TAILSPIN;
+	return SOUND_ID::SE_BOSS_TAILSWIPE;
 }

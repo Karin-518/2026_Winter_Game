@@ -47,8 +47,8 @@ namespace SoundTable_Game
 		{ SOUND_ID::SE_BOSS_BITE, { "Data/Audio/SE/Boss/SE_BOSS_BITE.mp3", 200} },
 		{ SOUND_ID::SE_BOSS_RUSH_SIGN, { "Data/Audio/SE/Boss/SE_BOSS_RUSH_SIGN.mp3", 150} },
 		{ SOUND_ID::SE_BOSS_RUSH, { "Data/Audio/SE/Boss/SE_BOSS_RUSH.mp3", 150} },
-		{ SOUND_ID::SE_BOSS_TAILSPIN_SIGN, { "Data/Audio/SE/Boss/SE_BOSS_TAILSPIN_SIGN.mp3", 200} },
-		{ SOUND_ID::SE_BOSS_TAILSPIN, { "Data/Audio/SE/Boss/SE_BOSS_TAILSPIN.mp3", 150} },
+		{ SOUND_ID::SE_BOSS_TAILSWIPE_SIGN, { "Data/Audio/SE/Boss/SE_BOSS_TAILSWIPE_SIGN.mp3", 200} },
+		{ SOUND_ID::SE_BOSS_TAILSWIPE, { "Data/Audio/SE/Boss/SE_BOSS_TAILSWIPE.mp3", 150} },
 		{ SOUND_ID::SE_BOSS_DAMAGE, { "Data/Audio/SE/Boss/SE_BOSS_DAMAGE.mp3", 150} },
 		{ SOUND_ID::SE_BOSS_DEAD, { "Data/Audio/SE/Boss/SE_BOSS_DEAD.mp3", 100} },
 
