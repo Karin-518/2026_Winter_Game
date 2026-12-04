@@ -4,12 +4,13 @@
 // エフェクトの種類
 enum class EFFECT_ID
 {
-	HIT_SPARK,	// ヒット火花
-	RUSH_DUST,	// 突進の土煙
-	FIREBALL,	// ファイアーボール
-	EXPLOSION,	// ファイアーボールの爆発
-	MOUTH_FIRE_FLY,	// 火の玉を撃つ前の、口の炎(飛んでいるとき)
+	HIT_SPARK,			// プレイヤーの攻撃がボスに当たったときのヒット火花
+	RUSH_DUST,			// 突進の土煙
+	FIREBALL,			// ファイアーボール
+	EXPLOSION,			// ファイアーボールの爆発
+	MOUTH_FIRE_FLY,		// 火の玉を撃つ前の、口の炎(飛んでいるとき)
 	MOUTH_FIRE_GROUND,	// 火の玉を撃つ前の、口の炎(地上にいるとき)
+	PLAYER_HIT,			// ボスの攻撃がプレイヤーに当たったときのヒット火花
 };
 
 // エフェクト1種類分の情報

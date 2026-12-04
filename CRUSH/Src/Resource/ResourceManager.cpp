@@ -86,6 +86,7 @@ void ResourceManager::Init(void)
 	Register(SRC::EFFECT_EXPLOSION, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "Explosion.efkefc");
 	Register(SRC::EFFECT_MOUTH_FIRE_FLY, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "MouthFire_Fly.efkefc");
 	Register(SRC::EFFECT_MOUTH_FIRE_GROUND, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "MouthFire_Ground.efkefc");
+	Register(SRC::EFFECT_PLAYER_HIT, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "HitPlayer.efkefc");
 }
 
 void ResourceManager::Release(void)

@@ -1,6 +1,7 @@
 ﻿#include <memory>
 #include "../../../Audio/AudioManager.h"
 #include "../../../Input/InputManager.h"
+#include "../../../Effect/EffectManager.h"
 #include "../../../Common/Math/Math.h"
 #include "../../../Common/Math/MatrixUtility.h"
 #include "../../../Camera/Camera.h"
@@ -225,6 +226,9 @@ bool Player::OnHit(const HitInfo& hitInfo)
 {
 	// ダメージが通らなかったら何もしない
 	if (!health_.Damage(hitInfo.damage)) return false;
+
+	// 当たった位置に火花を出す
+	EffectManager::GetInstance()->Play(EFFECT_ID::PLAYER_HIT, hitInfo.hitPos);
 
 	SceneManager::GetInstance()->GetShader()->
 		SetVignettePower(Shader::DAMAGE_VIGNETTE_POWER);

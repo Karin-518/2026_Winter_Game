@@ -10,5 +10,6 @@ namespace EffectTable
 		{ EFFECT_ID::EXPLOSION,{ ResourceManager::SRC::EFFECT_EXPLOSION, 150.0f } },
 		{ EFFECT_ID::MOUTH_FIRE_FLY,{ ResourceManager::SRC::EFFECT_MOUTH_FIRE_FLY, 80.0f } },
 		{ EFFECT_ID::MOUTH_FIRE_GROUND,{ ResourceManager::SRC::EFFECT_MOUTH_FIRE_GROUND, 120.0f } },
+		{ EFFECT_ID::PLAYER_HIT,{ ResourceManager::SRC::EFFECT_PLAYER_HIT, 150.0f } },
 	};
 }

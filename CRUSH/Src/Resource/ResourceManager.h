@@ -67,6 +67,7 @@ public:
 		EFFECT_EXPLOSION,
 		EFFECT_MOUTH_FIRE_FLY,
 		EFFECT_MOUTH_FIRE_GROUND,
+		EFFECT_PLAYER_HIT,
 	};
 
 	// シングルトン（生成・取得・削除）
