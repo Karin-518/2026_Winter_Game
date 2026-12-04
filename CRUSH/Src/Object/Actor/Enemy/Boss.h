@@ -13,6 +13,7 @@
 #include "BossAttackSelector.h"
 #include "ColliderPart.h"
 #include "BossFireball.h"
+#include "../../../Effect/EffectInfo.h"
 
 class Player;
 class HitStop;
@@ -123,7 +124,7 @@ public:
 	void ShootFireball(void);
 
 	// 口の炎を出す（火の玉の予備動作）
-	void StartMouthFire(void);
+	void StartMouthFire(EFFECT_ID effectId);
 
 	// 口の炎を消す
 	void StopMouthFire(void);

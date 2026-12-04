@@ -6,7 +6,7 @@
 namespace
 {
 	// 移動速度
-	constexpr float SPEED = 45.0f;
+	constexpr float SPEED = 55.0f;
 
 	// 半径
 	constexpr float RADIUS = 90.0f;

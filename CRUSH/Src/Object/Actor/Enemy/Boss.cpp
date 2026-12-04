@@ -1163,7 +1163,6 @@ void Boss::ShootFireball(void)
 	forwardFlat = VNorm(forwardFlat);
 
 	// 左右はボスの正面に飛ばし、上下だけ狙う位置の高さに合わせる
-	// （長さはBossFireballの中でそろえる）
 	VECTOR shootDir = VScale(forwardFlat, flatDistance);
 	shootDir.y = toAim.y;
 
@@ -1173,7 +1172,7 @@ void Boss::ShootFireball(void)
 	fireballs_.push_back(std::make_unique<BossFireball>(mouthPos, shootDir, damage));
 }
 
-void Boss::StartMouthFire(void)
+void Boss::StartMouthFire(EFFECT_ID effectId)
 {
 	// 口のフレームが見つかっていなければ出さない
 	if (mouthFrameIndex_ == -1) return;
@@ -1184,7 +1183,7 @@ void Boss::StartMouthFire(void)
 	// 口の両端に1つずつ出す
 	for (int i = 0; i < MOUTH_FIRE_NUM; i++)
 	{
-		mouthFireHandles_[i] = EffectManager::GetInstance()->Play(EFFECT_ID::MOUTH_FIRE, CalcMouthFirePos(i));
+		mouthFireHandles_[i] = EffectManager::GetInstance()->Play(effectId, CalcMouthFirePos(i));
 	}
 }
 

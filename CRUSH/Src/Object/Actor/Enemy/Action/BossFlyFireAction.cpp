@@ -23,7 +23,7 @@ BossFlyFireAction::~BossFlyFireAction(void)
 void BossFlyFireAction::OnWindupStart(Boss& owner)
 {
 	// 予備動作の間、口に炎を出しておく（撃つ瞬間に消える）
-	owner.StartMouthFire();
+	owner.StartMouthFire(EFFECT_ID::MOUTH_FIRE_FLY);
 }
 
 void BossFlyFireAction::OnActiveStart(Boss& owner)

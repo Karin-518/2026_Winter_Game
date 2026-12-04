@@ -84,7 +84,8 @@ void ResourceManager::Init(void)
 	Register(SRC::EFFECT_RUSH_DUST, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "Dust.efkefc");
 	Register(SRC::EFFECT_FIREBALL, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "Fireball.efkefc");
 	Register(SRC::EFFECT_EXPLOSION, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "Explosion.efkefc");
-	Register(SRC::EFFECT_MOUTH_FIRE, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "MouthFire.efkefc");
+	Register(SRC::EFFECT_MOUTH_FIRE_FLY, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "MouthFire_Fly.efkefc");
+	Register(SRC::EFFECT_MOUTH_FIRE_GROUND, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "MouthFire_Ground.efkefc");
 }
 
 void ResourceManager::Release(void)
