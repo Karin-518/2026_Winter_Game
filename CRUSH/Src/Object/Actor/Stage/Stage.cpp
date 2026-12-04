@@ -136,11 +136,13 @@ float Stage::CalcMovableDistance(const VECTOR& pos, const VECTOR& dir, float bod
 	float b = ox * dirX + oz * dirZ;
 	float c = ox * ox + oz * oz - radius * radius;
 
-	// すでに範囲の外なら進めない
-	if (c > 0.0f) return 0.0f;
+	// 円と交わらない向きなら進めない
+	// （縁に引き戻した直後は誤差でわずかに外になるため、外にいるだけでは0にしない）
+	float disc = b * b - c;
+	if (disc < 0.0f) return 0.0f;
 
-	// 前方の交点までの距離
-	float t = -b + sqrtf(b * b - c);
+	// 前方の交点までの距離（外向きなら負になるので0）
+	float t = -b + sqrtf(disc);
 	return (std::max)(t, 0.0f);
 }
 

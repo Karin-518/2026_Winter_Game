@@ -187,8 +187,12 @@ HitInfo CollisionManager::MakeFireballHitInfo(const BossFireball& fireball, cons
 	HitInfo hitInfo;
 	hitInfo.damage = fireball.GetDamage();
 	hitInfo.attackerPos = fireballPos;
+	hitInfo.reaction = fireball.GetReaction();
+	hitInfo.knockbackSpeed = fireball.GetKnockbackSpeed();
 	hitInfo.attackerForward = fireball.GetMoveDir();
+	hitInfo.knockbackSideRate = fireball.GetKnockbackSideRate();
 	hitInfo.hitPos = CalcHitSurfacePos(hurtbox, fireballPos);
+	hitInfo.knockbackSide = fireball.GetKnockbackSide();
 
 	return hitInfo;
 }

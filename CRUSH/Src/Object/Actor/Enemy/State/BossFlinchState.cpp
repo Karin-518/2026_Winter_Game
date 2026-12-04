@@ -1,4 +1,5 @@
-﻿#include "../../../Common/AnimationController/AnimationController.h"
+﻿#include "../../../../Audio/AudioManager.h"
+#include "../../../Common/AnimationController/AnimationController.h"
 #include "../Boss.h"
 
 #include "BossFlinchState.h"
@@ -30,6 +31,8 @@ void BossFlinchState::Enter(Boss& owner)
 	playParam.blendFrame = FLINCH_BLEND_FRAME;
 	playParam.isForce = true;
 	owner.GetAnimationController()->Play(static_cast<int>(Boss::ANIM_TYPE::IMPACT_STRONG), playParam);
+
+	AudioManager::GetInstance()->PlaySE(SOUND_ID::SE_BOSS_DAMAGE);
 }
 
 BOSS_STATE BossFlinchState::Update(Boss& owner)

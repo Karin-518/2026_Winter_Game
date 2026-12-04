@@ -1,5 +1,7 @@
 ﻿#include "../../../Common/Math/Math.h"
 #include "../../../Effect/EffectManager.h"
+#include "../../../Audio/AudioManager.h"
+#include "../../Common/Attack/AttackParam.h"
 
 #include "BossFireball.h"
 
@@ -24,13 +26,17 @@ namespace
 	constexpr float GROUND_HEIGHT = 0.0f;
 }
 
-BossFireball::BossFireball(const VECTOR& startPos, const VECTOR& moveDir, int damage)
+BossFireball::BossFireball(const VECTOR& startPos, const VECTOR& moveDir, const AttackParam& param)
 	:
 	pos_(startPos),
 	moveDir_({}),
 	speed_(SPEED),
 	radius_(RADIUS),
-	damage_(damage),
+	damage_(param.damage),
+	reaction_(param.reaction),
+	knockbackSpeed_(param.knockbackSpeed),
+	knockbackSideRate_(param.knockbackSideRate),
+	knockbackSide_(param.knockbackSide),
 	lifeFrame_(LIFE_FRAME),
 	isAlive_(true),
 	fireEffectHandle_(-1)
@@ -116,4 +122,5 @@ void BossFireball::Die(bool isExplode)
 	// 爆発する
 	if (!isExplode) return;
 	effectManager->Play(EFFECT_ID::EXPLOSION, pos_);
+	AudioManager::GetInstance()->PlaySE(SOUND_ID::SE_BOSS_EXPLOSION);
 }

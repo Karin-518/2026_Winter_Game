@@ -889,7 +889,7 @@ void Boss::InitAttackParam(void)
 
 	// 被弾リアクションと吹き飛ばし量
 	tailRight.reaction = HIT_REACTION::KNOCKBACK;
-	tailRight.knockbackSpeed = 30.0f;
+	tailRight.knockbackSpeed = 50.0f;
 	tailRight.knockbackSideRate = 0.7f;
 
 	AttackParam& tailLeft = attackParams_[static_cast<int>(BOSS_ATTACK_ID::TAIL_LEFT)];
@@ -905,7 +905,7 @@ void Boss::InitAttackParam(void)
 
 	// 被弾リアクションと吹き飛ばし量
 	tailLeft.reaction = HIT_REACTION::KNOCKBACK;
-	tailLeft.knockbackSpeed = 30.0f;
+	tailLeft.knockbackSpeed = 50.0f;
 	tailLeft.knockbackSideRate = 0.7f;
 
 	// 単発ブレス
@@ -919,6 +919,11 @@ void Boss::InitAttackParam(void)
 	fireball.recoveryFrame = 100;
 	fireball.isManualActive = true;
 
+	// 被弾リアクションと吹き飛ばし量
+	fireball.reaction = HIT_REACTION::KNOCKBACK;
+	fireball.knockbackSpeed = 30.0f;
+	fireball.knockbackSideRate = 0.5f;
+
 	// 空中ブレス
 	// ---------------------------------------
 	AttackParam& flyFire = attackParams_[static_cast<int>(BOSS_ATTACK_ID::FLY_FIRE)];
@@ -931,6 +936,11 @@ void Boss::InitAttackParam(void)
 	flyFire.windupFrame = 70;
 	flyFire.recoveryFrame = 60;
 	flyFire.isManualActive = true;
+
+	// 被弾リアクションと吹き飛ばし量
+	flyFire.reaction = HIT_REACTION::KNOCKBACK;
+	flyFire.knockbackSpeed = 30.0f;
+	flyFire.knockbackSideRate = 0.5f;
 
 	// 飛びつき噛みつき
 	// ---------------------------------------
@@ -1166,10 +1176,8 @@ void Boss::ShootFireball(void)
 	VECTOR shootDir = VScale(forwardFlat, flatDistance);
 	shootDir.y = toAim.y;
 
-	// ダメージは攻撃データから取る
-	int damage = GetCurrentAttackParam().damage;
-
-	fireballs_.push_back(std::make_unique<BossFireball>(mouthPos, shootDir, damage));
+	// ダメージと吹き飛ばしは攻撃データから取る
+	fireballs_.push_back(std::make_unique<BossFireball>(mouthPos, shootDir, GetCurrentAttackParam()));
 }
 
 void Boss::StartMouthFire(EFFECT_ID effectId)

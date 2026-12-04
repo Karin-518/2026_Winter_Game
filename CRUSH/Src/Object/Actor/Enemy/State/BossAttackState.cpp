@@ -12,7 +12,7 @@ void BossAttackState::Enter(Boss& owner)
    owner.StartAttack();
    action_ = owner.GetCurrentAction();
 
-   // 溜めの間だけアニメの速さを変更（怒り中は速く、短くなる）
+   // 溜めの間だけアニメの速さを変更
    owner.GetAnimationController()->ChangeSpeedForFrame(owner.GetWindupAnimRate(), owner.GetWindupFrame());
 
    action_->OnWindupStart(owner);

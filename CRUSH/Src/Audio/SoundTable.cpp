@@ -42,15 +42,19 @@ namespace SoundTable_Game
 		{ SOUND_ID::SE_PLAYER_CAMERA_RESET, { "Data/Audio/SE/Player/SE_PLAYER_CAMERA_RESET.mp3", 100} },
 
 		// 敵音
-		{ SOUND_ID::SE_BOSS_MOVE, { "Data/Audio/SE/Boss/SE_BOSS_MOVE.mp3", 150} },
-		{ SOUND_ID::SE_BOSS_BITE_SIGN, { "Data/Audio/SE/Boss/SE_BOSS_BITE_SIGN.mp3", 150} },
+		{ SOUND_ID::SE_BOSS_ROAR, { "Data/Audio/SE/Boss/SE_BOSS_ROAR.mp3", 150} },
+		{ SOUND_ID::SE_BOSS_BITE_SIGN, { "Data/Audio/SE/Boss/SE_BOSS_BITE_SIGN.mp3", 200} },
 		{ SOUND_ID::SE_BOSS_BITE, { "Data/Audio/SE/Boss/SE_BOSS_BITE.mp3", 200} },
 		{ SOUND_ID::SE_BOSS_RUSH_SIGN, { "Data/Audio/SE/Boss/SE_BOSS_RUSH_SIGN.mp3", 150} },
 		{ SOUND_ID::SE_BOSS_RUSH, { "Data/Audio/SE/Boss/SE_BOSS_RUSH.mp3", 150} },
+		{ SOUND_ID::SE_BOSS_FIREBALL_SIGN, { "Data/Audio/SE/Boss/SE_BOSS_FIREBALL_SIGN.mp3", 120} },
+		{ SOUND_ID::SE_BOSS_FLYFIRE_SIGN, { "Data/Audio/SE/Boss/SE_BOSS_FLYFIRE_SIGN.mp3", 200} },
+		{ SOUND_ID::SE_BOSS_BREATH, { "Data/Audio/SE/Boss/SE_BOSS_BREATH.mp3", 200} },
 		{ SOUND_ID::SE_BOSS_TAILSWIPE_SIGN, { "Data/Audio/SE/Boss/SE_BOSS_TAILSWIPE_SIGN.mp3", 200} },
 		{ SOUND_ID::SE_BOSS_TAILSWIPE, { "Data/Audio/SE/Boss/SE_BOSS_TAILSWIPE.mp3", 150} },
+		{ SOUND_ID::SE_BOSS_EXPLOSION, { "Data/Audio/SE/Boss/SE_BOSS_EXPLOSION.mp3", 150} },
 		{ SOUND_ID::SE_BOSS_DAMAGE, { "Data/Audio/SE/Boss/SE_BOSS_DAMAGE.mp3", 150} },
-		{ SOUND_ID::SE_BOSS_DEAD, { "Data/Audio/SE/Boss/SE_BOSS_DEAD.mp3", 100} },
+		{ SOUND_ID::SE_BOSS_DEAD, { "Data/Audio/SE/Boss/SE_BOSS_DEAD.mp3", 200} },
 
 	};
 }
