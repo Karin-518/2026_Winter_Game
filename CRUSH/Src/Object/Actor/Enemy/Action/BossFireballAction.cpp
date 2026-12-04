@@ -1,4 +1,5 @@
-﻿#include "../../../Common/AnimationController/AnimationController.h"
+﻿#include "../../../../Audio/AudioManager.h"
+#include "../../../Common/AnimationController/AnimationController.h"
 #include "../Boss.h"
 
 #include "BossFireballAction.h"
@@ -53,6 +54,9 @@ void BossFireballAction::TryShoot(Boss& owner)
 
 	owner.ShootFireball();
 	isShot_ = true;
+
+	// 火の玉は当たり判定を使わないので、撃った瞬間に攻撃本体の音を鳴らす
+	AudioManager::GetInstance()->PlaySE(GetAttackSoundID());
 }
 
 SOUND_ID BossFireballAction::GetSignSoundID(void) const

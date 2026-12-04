@@ -46,6 +46,9 @@ public:
 	// 攻撃中か
 	bool IsAttacking(void) const { return param_ != nullptr; }
 
+	// このフレームで判定が出始めたか
+	bool IsActiveStarted(void) const { return isActive_ && !preActive_; }
+
 	// 今の攻撃データ
 	const AttackParam* GetParam(void) const { return param_; }
 
@@ -67,6 +70,9 @@ private:
 
 	// 判定区域内か
 	bool isActive_;
+
+	// 前のフレームで判定区域内だったか
+	bool preActive_;
 
 	// 1振りで当たったか
 	bool hasHit_;

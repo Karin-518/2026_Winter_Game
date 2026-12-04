@@ -19,6 +19,7 @@ AttackController::AttackController(void)
     :
     param_(nullptr),
     isActive_(false),
+    preActive_(false),
     hasHit_(false),
     manualActive_(false),
     capsules_()
@@ -33,6 +34,7 @@ void AttackController::Start(const AttackParam& param)
 {
     param_ = &param;
     isActive_ = false;
+    preActive_ = false;
     hasHit_ = false;
     manualActive_ = false;
 
@@ -44,6 +46,7 @@ void AttackController::Stop(void)
 {
     param_ = nullptr;
     isActive_ = false;
+    preActive_ = false;
     manualActive_ = false;
 
     // 前の攻撃のカプセルを残さない
@@ -52,6 +55,8 @@ void AttackController::Stop(void)
 
 void AttackController::Update(const AnimationController& anim)
 {
+    // 判定が出始めた瞬間を見分けるため、前のフレームの状態を残す
+    preActive_ = isActive_;
     isActive_ = false;
 
     // 攻撃中でなければ何もしない

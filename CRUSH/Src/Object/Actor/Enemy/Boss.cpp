@@ -207,6 +207,12 @@ void Boss::Update(void)
 
 	// 攻撃の更新
 	attackController_.Update(*animationController_);
+
+	// 判定が出始めた瞬間に、攻撃本体の音を鳴らす
+	if (attackController_.IsActiveStarted() && nextAttackId_ != BOSS_ATTACK_ID::NONE)
+	{
+		AudioManager::GetInstance()->PlaySE(GetCurrentAction()->GetAttackSoundID());
+	}
 }
 
 void Boss::Draw(void)
@@ -825,11 +831,11 @@ void Boss::InitAttackParam(void)
 
 	// 頭のカプセル
 	AttackHitVolume headVolume;
-	headVolume.startFrameName = "Jaw";
+	headVolume.startFrameName = "Tongue_2";
 	headVolume.endFrameName = "Tongue_3";
 	headVolume.radius = 80.0f;
 	headVolume.activeStart = 40.0f;
-	headVolume.activeEnd = 43.0f;
+	headVolume.activeEnd = 42.0f;
 	bite.hitVolumes.push_back(headVolume);
 
 	// 溜めと隙

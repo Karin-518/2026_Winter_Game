@@ -88,15 +88,10 @@ void BossAttackState::ChangePhase(ATTACK_PHASE nextPhase)
 	phase_ = nextPhase;
 	phaseFrame_ = 0;
 
+	// 攻撃本体の音は、判定が出た瞬間にBoss側で鳴らす（火の玉は撃った瞬間に鳴らす）
 	if (phase_ == ATTACK_PHASE::WINDUP)
 	{
 		AudioManager::GetInstance()->PlaySE(action_->GetSignSoundID());
-		return;
-	}
-
-	if (phase_ == ATTACK_PHASE::ACTIVE)
-	{
-		AudioManager::GetInstance()->PlaySE(action_->GetAttackSoundID());
 		return;
 	}
 }

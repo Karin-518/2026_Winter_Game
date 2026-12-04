@@ -44,7 +44,7 @@ namespace SoundTable_Game
 		// 敵音
 		{ SOUND_ID::SE_BOSS_ROAR, { "Data/Audio/SE/Boss/SE_BOSS_ROAR.mp3", 150} },
 		{ SOUND_ID::SE_BOSS_BITE_SIGN, { "Data/Audio/SE/Boss/SE_BOSS_BITE_SIGN.mp3", 200} },
-		{ SOUND_ID::SE_BOSS_BITE, { "Data/Audio/SE/Boss/SE_BOSS_BITE.mp3", 200} },
+		{ SOUND_ID::SE_BOSS_BITE, { "Data/Audio/SE/Boss/SE_BOSS_BITE.mp3", 220} },
 		{ SOUND_ID::SE_BOSS_RUSH_SIGN, { "Data/Audio/SE/Boss/SE_BOSS_RUSH_SIGN.mp3", 150} },
 		{ SOUND_ID::SE_BOSS_RUSH, { "Data/Audio/SE/Boss/SE_BOSS_RUSH.mp3", 150} },
 		{ SOUND_ID::SE_BOSS_FIREBALL_SIGN, { "Data/Audio/SE/Boss/SE_BOSS_FIREBALL_SIGN.mp3", 120} },
