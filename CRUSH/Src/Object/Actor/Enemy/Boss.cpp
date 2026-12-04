@@ -91,6 +91,17 @@ namespace
 	// 火の玉を出す口のフレーム名
 	constexpr const char* MOUTH_FRAME_NAME = "Jaw";
 
+	// 口の炎を出す、口の両端の位置（Jawボーンから見たずらし量。ボーンと一緒に回る）
+	// 左右で X の符号だけ逆にしている
+	const VECTOR MOUTH_FIRE_LOCAL_OFFSETS[] =
+	{
+		{ 25.0f, 0.0f, 10.0f },		// 片側の口の端
+		{ -25.0f, 0.0f, 10.0f },	// 反対側の口の端
+	};
+
+	// 口の炎の位置を確かめる球の半径
+	constexpr float MOUTH_FIRE_DEBUG_RADIUS = 8.0f;
+
 	// 火の玉が狙う高さ
 	constexpr float FIREBALL_AIM_HEIGHT = 100.0f;
 
@@ -148,7 +159,8 @@ Boss::Boss(Player* player, HitStop* hitStop)
 	rageTintRate_(0.0f),
 	fireballs_(),
 	targetSide_(TARGET_SIDE::NONE),
-	mouthFrameIndex_(-1)
+	mouthFrameIndex_(-1),
+	mouthFireHandles_{ -1, -1 }
 {
 }
 
@@ -189,6 +201,9 @@ void Boss::Update(void)
 
 	// 火の玉の更新
 	UpdateFireballs();
+
+	// 口の炎を口に合わせる
+	UpdateMouthFire();
 
 	// 攻撃の更新
 	attackController_.Update(*animationController_);
@@ -233,6 +248,15 @@ void Boss::Draw(void)
 
 	DrawSphere3D(pos_, NEAR_RADIUS, 8, 0xff0000, 0xff0000, false);
 	DrawSphere3D(pos_, FAR_RADIUS, 8, 0x00ff00, 0x00ff00, false);
+
+	// 口の炎を出す位置（口の両端）
+	if (mouthFrameIndex_ != -1)
+	{
+		for (int i = 0; i < MOUTH_FIRE_NUM; i++)
+		{
+			DrawSphere3D(CalcMouthFirePos(i), MOUTH_FIRE_DEBUG_RADIUS, 8, 0xffff00, 0xffff00, true);
+		}
+	}
 
 	// 弧を何本の線に分けて描くか
 	constexpr int FRONT_FAN_DIVISION = 16;
@@ -384,6 +408,9 @@ void Boss::StartAttack(void)
 void Boss::EndAttack(void)
 {
 	attackController_.Stop();
+
+	// 撃つ前にひるみ等で攻撃が終わったときも、口の炎を残さない
+	StopMouthFire();
 }
 
 void Boss::OnAttackHit(void)
@@ -1105,6 +1132,9 @@ bool Boss::IsPlayerKnockedDown(void) const
 
 void Boss::ShootFireball(void)
 {
+	// 撃つ瞬間に口の炎を消す
+	StopMouthFire();
+
 	// プレイヤーがいなければ撃たない
 	if (player_ == nullptr) return;
 
@@ -1133,7 +1163,6 @@ void Boss::ShootFireball(void)
 	forwardFlat = VNorm(forwardFlat);
 
 	// 左右はボスの正面に飛ばし、上下だけ狙う位置の高さに合わせる
-	// （長さはBossFireballの中でそろえる）
 	VECTOR shootDir = VScale(forwardFlat, flatDistance);
 	shootDir.y = toAim.y;
 
@@ -1141,4 +1170,52 @@ void Boss::ShootFireball(void)
 	int damage = GetCurrentAttackParam().damage;
 
 	fireballs_.push_back(std::make_unique<BossFireball>(mouthPos, shootDir, damage));
+}
+
+void Boss::StartMouthFire(EFFECT_ID effectId)
+{
+	// 口のフレームが見つかっていなければ出さない
+	if (mouthFrameIndex_ == -1) return;
+
+	// 前の炎が残っていたら消してから出し直す
+	StopMouthFire();
+
+	// 口の両端に1つずつ出す
+	for (int i = 0; i < MOUTH_FIRE_NUM; i++)
+	{
+		mouthFireHandles_[i] = EffectManager::GetInstance()->Play(effectId, CalcMouthFirePos(i));
+	}
+}
+
+void Boss::StopMouthFire(void)
+{
+	for (int& handle : mouthFireHandles_)
+	{
+		// 出していなければ何もしない
+		if (handle == -1) continue;
+
+		EffectManager::GetInstance()->Stop(handle);
+		handle = -1;
+	}
+}
+
+void Boss::UpdateMouthFire(void)
+{
+	for (int i = 0; i < MOUTH_FIRE_NUM; i++)
+	{
+		// 出していなければ何もしない
+		if (mouthFireHandles_[i] == -1) continue;
+
+		// アニメを更新した後の口の端の位置に合わせる
+		EffectManager::GetInstance()->SetPos(mouthFireHandles_[i], CalcMouthFirePos(i));
+	}
+}
+
+VECTOR Boss::CalcMouthFirePos(int index) const
+{
+	// Jawボーンの今の位置・向きを表す行列
+	MATRIX jawMat = MV1GetFrameLocalWorldMatrix(modelId_, mouthFrameIndex_);
+
+	// ボーンから見たずらし量を、ワールド座標に直す（口が開いたり首が動いても付いていく）
+	return VTransform(MOUTH_FIRE_LOCAL_OFFSETS[index], jawMat);
 }

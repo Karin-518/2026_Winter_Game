@@ -13,6 +13,7 @@
 #include "BossAttackSelector.h"
 #include "ColliderPart.h"
 #include "BossFireball.h"
+#include "../../../Effect/EffectInfo.h"
 
 class Player;
 class HitStop;
@@ -121,6 +122,12 @@ public:
 
 	// 火の玉を撃つ
 	void ShootFireball(void);
+
+	// 口の炎を出す（火の玉の予備動作）
+	void StartMouthFire(EFFECT_ID effectId);
+
+	// 口の炎を消す
+	void StopMouthFire(void);
 
 	// 火の玉を取得
 	std::vector<std::unique_ptr<BossFireball>>& GetFireballs(void) { return fireballs_; }
@@ -239,6 +246,12 @@ private:
 	// 火の玉を出す口のフレーム番号
 	int mouthFrameIndex_;
 
+	// 口の炎の数（口の両端）
+	static constexpr int MOUTH_FIRE_NUM = 2;
+
+	// 口の炎エフェクトの再生ハンドル（出していなければ -1）
+	int mouthFireHandles_[MOUTH_FIRE_NUM];
+
 	// 部位の初期化
 	void InitParts(void);
 
@@ -262,6 +275,12 @@ private:
 
 	// 火の玉の更新
 	void UpdateFireballs(void);
+
+	// 口の炎を口の位置に合わせる
+	void UpdateMouthFire(void);
+
+	// 口の炎を出す位置（index 番目の口の端）を計算する
+	VECTOR CalcMouthFirePos(int index) const;
 
 	// 攻撃を受けた部位を探す
 	ColliderPart* FindPart(const Hurtbox* hurtbox);

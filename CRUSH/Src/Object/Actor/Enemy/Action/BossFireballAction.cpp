@@ -20,6 +20,12 @@ BossFireballAction::~BossFireballAction(void)
 {
 }
 
+void BossFireballAction::OnWindupStart(Boss& owner)
+{
+	// 予備動作の間、口に炎を出しておく（撃つ瞬間に消える）
+	owner.StartMouthFire(EFFECT_ID::MOUTH_FIRE_GROUND);
+}
+
 void BossFireballAction::OnActiveStart(Boss& owner)
 {
 	// 攻撃のたびに撃ち直せるようにする
