@@ -57,6 +57,7 @@ void ResourceManager::Init(void)
 	Register(SRC::BOSS_ANIM_IMPACT_STRONG, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/ImpactStrong.mv1");
 	Register(SRC::BOSS_ANIM_IMPACT_WEAK, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/ImpactWeak.mv1");
 	Register(SRC::BOSS_ANIM_REPOSE, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/Repose.mv1");
+	Register(SRC::BOSS_ANIM_ROAR, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/Roar.mv1");
 	Register(SRC::BOSS_ANIM_RUN, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/Run.mv1");
 	Register(SRC::BOSS_ANIM_TAIL_1, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/Tail01.mv1");
 	Register(SRC::BOSS_ANIM_TAIL_2, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/Tail02.mv1");

@@ -36,6 +36,7 @@ public:
 		IMPACT_STRONG,
 		IMPACT_WEAK,
 		REPOSE,
+		ROAR,
 		RUN,
 		TAIL_1,
 		TAIL_2,
@@ -147,6 +148,15 @@ public:
 	// 怒っているか
 	bool IsRage(void) const { return isRage_; }
 
+	// 怒りゲージが満タンになり、次の待機で吠える予定か
+	bool IsRoarPending(void) const { return isRoarPending_; }
+
+	// 吠える予定を取り消す（吠え始めたときに呼ぶ）
+	void ClearRoarPending(void) { isRoarPending_ = false; }
+
+	// 怒り始める（吠えて口を開けたときに呼ぶ）
+	void StartRage(void);
+
 	// 今の攻撃の溜めのフレーム数（怒り中は短くなる）
 	int GetWindupFrame(void) const;
 
@@ -215,6 +225,9 @@ private:
 
 	// 怒っているか
 	bool isRage_;
+
+	// 怒りゲージが満タンになり、次の待機で吠える予定か
+	bool isRoarPending_;
 
 	// 怒りが終わるまでの残りフレーム
 	int rageFrame_;
@@ -293,9 +306,6 @@ private:
 
 	// 怒りの更新（時間で解除）
 	void UpdateRage(void);
-
-	// 怒り始める
-	void StartRage(void);
 
 	// 怒りを解除する
 	void EndRage(void);

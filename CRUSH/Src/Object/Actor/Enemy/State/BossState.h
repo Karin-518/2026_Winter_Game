@@ -8,5 +8,6 @@ enum class BOSS_STATE
 	ATTACK,
 	TURN,
 	FLINCH,
+	ROAR,
 	DEAD,
 };

@@ -18,6 +18,7 @@
 #include "State/BossDeadState.h"
 #include "State/BossTurnState.h"
 #include "State/BossFlinchState.h"
+#include "State/BossRoarState.h"
 #include "Action/BossBiteAction.h"
 #include "Action/BossRushAction.h"
 #include "Action/BossTailSwipeAction.h"
@@ -153,6 +154,7 @@ Boss::Boss(Player* player, HitStop* hitStop)
 	flinchGauge_(),
 	rageGauge_(),
 	isRage_(false),
+	isRoarPending_(false),
 	rageFrame_(0),
 	isChainAttack_(false),
 	isSkipIdleWait_(false),
@@ -611,8 +613,9 @@ bool Boss::ConsumeSkipIdleWait(void)
 
 void Boss::AddRageDamage(float damage)
 {
-	// 怒り中・怯み中は溜めない
+	// 怒り中・吠える予定のとき・怯み中は溜めない
 	if (isRage_) return;
+	if (isRoarPending_) return;
 	if (state_.GetStateId() == BOSS_STATE::FLINCH) return;
 
 	rageGauge_.Add(damage);
@@ -646,6 +649,9 @@ void Boss::StartRage(void)
 
 	// 次の怒りはまた0から溜める
 	rageGauge_.Sub(rageGauge_.GetMax());
+
+	// 怒ったことをプレイヤーに知らせる
+	AudioManager::GetInstance()->PlaySE(SOUND_ID::SE_BOSS_ROAR);
 }
 
 void Boss::EndRage(void)
@@ -724,6 +730,7 @@ void Boss::InitAnimation(void)
 	AddAnimation(ANIM_TYPE::IMPACT_STRONG, ResourceManager::SRC::BOSS_ANIM_IMPACT_STRONG, ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::IMPACT_WEAK, ResourceManager::SRC::BOSS_ANIM_IMPACT_WEAK, ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::REPOSE, ResourceManager::SRC::BOSS_ANIM_REPOSE, ANIMATION_SPEED);
+	AddAnimation(ANIM_TYPE::ROAR, ResourceManager::SRC::BOSS_ANIM_ROAR, ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::RUN, ResourceManager::SRC::BOSS_ANIM_RUN, ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::TAIL_1, ResourceManager::SRC::BOSS_ANIM_TAIL_1, ANIMATION_SPEED);
 	AddAnimation(ANIM_TYPE::TAIL_2, ResourceManager::SRC::BOSS_ANIM_TAIL_2, ANIMATION_SPEED);
@@ -753,6 +760,7 @@ void Boss::InitPost(void)
 	state_.Register(BOSS_STATE::DEAD, std::make_unique<BossDeadState>());
 	state_.Register(BOSS_STATE::TURN, std::make_unique<BossTurnState>());
 	state_.Register(BOSS_STATE::FLINCH, std::make_unique<BossFlinchState>());
+	state_.Register(BOSS_STATE::ROAR, std::make_unique<BossRoarState>());
 	state_.Start(BOSS_STATE::IDLE);
 
 	// HPを満タンにして、0になったときの通知先を登録する
@@ -775,6 +783,9 @@ void Boss::InitPost(void)
 		// 怒り中に怯ませたら、怒りも解除（プレイヤーへのごほうび）
 		if (isRage_) EndRage();
 
+		// 吠える前に怯ませたら、吠える予定も取り消す
+		isRoarPending_ = false;
+
 		state_.RequestState(BOSS_STATE::FLINCH);
 	});
 
@@ -782,7 +793,8 @@ void Boss::InitPost(void)
 	GaugeParam rageParam;
 	rageParam.max = RAGE_GAUGE_MAX;
 	rageGauge_.Init(rageParam);
-	rageGauge_.SetOnFull([this]() { StartRage(); });
+	// 満タンになっても、今の動きは止めず、次の待機で吠えてから怒る
+	rageGauge_.SetOnFull([this]() { isRoarPending_ = true; });
 
 	attackSelector_.AddCandidate(BOSS_ATTACK_ID::BITE, 0.0f, NEAR_RADIUS, 80.0f);
 	attackSelector_.AddCandidate(BOSS_ATTACK_ID::TAIL_RIGHT, 0.0f, 700.0f, 10.0f);

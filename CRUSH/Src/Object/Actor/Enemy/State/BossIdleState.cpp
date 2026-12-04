@@ -27,6 +27,9 @@ void BossIdleState::Enter(Boss& owner)
 
 BOSS_STATE BossIdleState::Update(Boss& owner)
 {
+    // 怒りゲージが満タンになっていたら、攻撃を選ぶ前に吠える
+    if (owner.IsRoarPending()) return BOSS_STATE::ROAR;
+
     // プレイヤーが倒れている間は、待ち時間を数え始めない
     if (owner.IsPlayerKnockedDown())
     {
