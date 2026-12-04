@@ -166,6 +166,8 @@ void GameScene::Update(void)
 		return;
 	}
 
+#ifdef _DEBUG
+
 	if (CheckHitKey(KEY_INPUT_C))
 	{
 		// ポーズシーンへ
@@ -179,6 +181,7 @@ void GameScene::Update(void)
 		SceneManager::GetInstance()->ChangeScene(std::make_shared<GameOver>());
 		return;
 	}
+#endif //_DEBUG
 
 	// ステージ更新
 	stage_->Update();
