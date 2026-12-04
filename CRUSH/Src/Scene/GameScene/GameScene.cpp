@@ -292,6 +292,10 @@ void GameScene::RegisterStageCollider(void)
 
 	// カメラに登録(カメラは地面だけ)
 	camera_->AddHitStage(stageCollider);
+
+	// 移動範囲を登録
+	player_->SetStageArea(stage_);
+	boss_->SetStageArea(stage_);
 }
 
 bool GameScene::CheckBattleEnd(void)

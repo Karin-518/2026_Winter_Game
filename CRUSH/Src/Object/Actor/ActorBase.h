@@ -8,6 +8,7 @@ class ColliderLine;
 class ColliderCapsule;
 class ColliderModel;
 class Pushbox;
+class Stage;
 struct HitInfo;
 
 class ActorBase
@@ -50,6 +51,12 @@ public:
 	// 押し出し判定の相手を登録
 	void AddPushTarget(const Pushbox* pushbox);
 
+	// 移動範囲を持つステージを登録
+	void SetStageArea(const Stage* stage) { stageArea_ = stage; }
+
+	// 今の位置からdirの方向へ、移動範囲の端まで進める距離
+	float CalcMovableDistance(const VECTOR& dir) const;
+
 	// 攻撃が当たりそうなときに呼ばれる
 	virtual bool OnHit(const HitInfo& hitInfo) { return false; }
 
@@ -64,6 +71,9 @@ public:
 
 	// 移動方向へ進む
 	void MoveByDir(float speed);
+
+	// 移動方向
+	const VECTOR& GetMoveDir(void) const { return moveDir_; }
 
 protected:
 
@@ -103,6 +113,9 @@ protected:
 
 	// 押し出し判定の相手
 	std::vector<const Pushbox*> pushTargets_;
+
+	// 移動範囲を持つステージ
+	const Stage* stageArea_;
 
 	// パッド入力値の補間
 	VECTOR preInputDir_;
@@ -157,6 +170,9 @@ private:
 
 	// 壁から押し出す
 	void CollisionWall(void);
+
+	// 移動範囲の中に収める
+	void ClampToStageArea(void);
 
 	// 地面に合わせる
 	void CollisionGround(void);

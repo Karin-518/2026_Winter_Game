@@ -1,4 +1,5 @@
-﻿#include "../../../Common/AnimationController/AnimationController.h"
+﻿#include <algorithm>
+#include "../../../Common/AnimationController/AnimationController.h"
 #include "../Boss.h"
 
 #include "BossLeapBiteAction.h"
@@ -52,6 +53,9 @@ void BossLeapBiteAction::OnActiveStart(Boss& owner)
     {
         leapDistance_ = MAX_LEAP_DISTANCE;
     }
+
+    // 移動範囲の外に着地しないように、飛ぶ距離を縮める
+    leapDistance_ = (std::min)(leapDistance_, owner.CalcMovableDistance(owner.GetMoveDir()));
 
     movedDistance_ = 0.0f;
 }

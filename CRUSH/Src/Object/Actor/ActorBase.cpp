@@ -1,4 +1,5 @@
 ﻿#include <cmath>
+#include <limits>
 #include "../../Application.h"
 #include "../../Common/Math/Math.h"
 #include "../../Common/Math/MatrixUtility.h"
@@ -7,6 +8,7 @@
 #include "../Collider/Capsule/ColliderCapsule.h"
 #include "../Collider/Model/ColliderModel.h"
 #include "../Collider/Pushbox.h"
+#include "Stage/Stage.h"
 
 #include "ActorBase.h"
 
@@ -30,6 +32,7 @@ ActorBase::ActorBase(void)
 	scale_({}),
 	groundLine_(nullptr),
 	bodyCapsule_(nullptr),
+	stageArea_(nullptr),
 	preInputDir_({}),
 	moveDir_({}),
 	jumpPow_(0.0f)
@@ -89,6 +92,10 @@ void ActorBase::Update(void)
 	// ステージとの当たり判定(壁 → 地面の順)
 	// モデルに座標を渡す前に行うので、押し戻した位置がそのフレームで反映される
 	CollisionWall();
+
+	// 壁をすり抜けても、移動範囲の外には出さない
+	ClampToStageArea();
+
 	CollisionGround();
 
 	// アニメーションの更新
@@ -154,6 +161,14 @@ void ActorBase::AddPushTarget(const Pushbox* pushbox)
 	if (pushbox == nullptr) return;
 
 	pushTargets_.push_back(pushbox);
+}
+
+float ActorBase::CalcMovableDistance(const VECTOR& dir) const
+{
+	// 移動範囲がなければ、どこまでも進める
+	if (stageArea_ == nullptr) return (std::numeric_limits<float>::max)();
+
+	return stageArea_->CalcMovableDistance(pos_, dir, GetBodyRadius());
 }
 
 float ActorBase::GetBodyRadius(void) const
@@ -255,6 +270,13 @@ void ActorBase::CollisionWall(void)
 	}
 }
 
+void ActorBase::ClampToStageArea(void)
+{
+	if (stageArea_ == nullptr) return;
+
+	pos_ = stageArea_->ClampToArea(pos_, GetBodyRadius());
+}
+
 void ActorBase::CollisionGround(void)
 {
 	if (groundLine_ == nullptr) return;
@@ -280,6 +302,7 @@ void ActorBase::ReleaseCollider(void)
 	groundModels_.clear();
 	wallModels_.clear();
 	pushTargets_.clear();
+	stageArea_ = nullptr;
 }
 
 void ActorBase::ApplyModelRot(void)

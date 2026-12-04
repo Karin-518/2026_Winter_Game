@@ -1,4 +1,5 @@
-﻿#include "../../../../Effect/EffectManager.h"
+﻿#include <algorithm>
+#include "../../../../Effect/EffectManager.h"
 #include "../../../Common/AnimationController/AnimationController.h"
 #include "../Boss.h"
 
@@ -47,6 +48,10 @@ void BossRushAction::OnActiveStart(Boss& owner)
 	// ここで方向と距離を決めて、以降は追いかけない
 	owner.FacePlayer();
 	chargeDistance_ = owner.CalcDistanceToPlayer() + OVERSHOOT_DISTANCE;
+
+	// 移動範囲の端で止まるように、走る距離を縮める
+	chargeDistance_ = (std::min)(chargeDistance_, owner.CalcMovableDistance(owner.GetMoveDir()));
+
 	movedDistance_ = 0.0f;
 	chargeFrame_ = 0;
 

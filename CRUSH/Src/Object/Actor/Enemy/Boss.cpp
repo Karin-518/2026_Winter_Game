@@ -80,7 +80,7 @@ namespace
 	constexpr float NEAR_RADIUS = 500.0f;
 
 	// 長距離とみなす半径
-	constexpr float FAR_RADIUS = 2000.0f;
+	constexpr float FAR_RADIUS = 3000.0f;
 
 	// 正面とみなす角度
 	constexpr float FRONT_ANGLE_DEG = 35.0f;
@@ -349,7 +349,7 @@ bool Boss::OnHit(const HitInfo& hitInfo)
 	// 死んでいなければ、ゲージ処理
 	if (!health_.IsDead())
 	{
-		// 怒りゲージは、受けたダメージ（傷口で上がった分も含む）で溜める
+		// 怒りゲージは、受けたダメージで溜める
 		// 怯みより先に溜める（同じ一撃で怯んだら、怯みの方で怒りを解除するため）
 		AddRageDamage(static_cast<float>(damage));
 

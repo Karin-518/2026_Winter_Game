@@ -34,7 +34,19 @@ public:
 	// ステージの当たり判定
 	const ColliderModel* GetCollider(void) const { return collider_; }
 
+	// 移動範囲の中に収めた座標を返す(XZ平面の円、高さはそのまま)
+	VECTOR ClampToArea(const VECTOR& pos, float bodyRadius) const;
+
+	// posからdirの方向へ、移動範囲の端まで進める距離
+	float CalcMovableDistance(const VECTOR& pos, const VECTOR& dir, float bodyRadius) const;
+
 private:
+
+	// 地面モデルの大きさから移動範囲を決める
+	void InitArea(void);
+
+	// 体の大きさを引いた、体の中心が動ける半径
+	float CalcInnerRadius(float bodyRadius) const;
 
 	// ステージモデルのハンドルID
 	int modelId_;
@@ -44,5 +56,11 @@ private:
 
 	// ステージの当たり判定
 	ColliderModel* collider_;
+
+	// 移動範囲の中心(yは使わない)
+	VECTOR areaCenter_;
+
+	// 移動範囲の半径
+	float areaRadius_;
 };
 
