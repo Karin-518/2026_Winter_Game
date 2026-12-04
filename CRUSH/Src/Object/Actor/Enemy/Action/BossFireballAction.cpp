@@ -27,8 +27,16 @@ void BossFireballAction::OnWindupStart(Boss& owner)
 	owner.StartMouthFire(EFFECT_ID::MOUTH_FIRE_GROUND);
 }
 
+void BossFireballAction::UpdateWindup(Boss& owner)
+{
+	// 溜めの間はプレイヤーを向き続ける
+	owner.FacePlayer();
+}
+
 void BossFireballAction::OnActiveStart(Boss& owner)
 {
+	owner.FacePlayer();
+
 	// 攻撃のたびに撃ち直せるようにする
 	isShot_ = false;
 

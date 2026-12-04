@@ -11,6 +11,9 @@ public:
 	// デストラクタ
 	~BossTailSwipeAction(void) override;
 
+	// 溜め中
+	void UpdateWindup(Boss& owner) override;
+
 	// 攻撃本体の間
 	bool UpdateActive(Boss& owner) override;
 

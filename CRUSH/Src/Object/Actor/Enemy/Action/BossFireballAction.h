@@ -14,6 +14,9 @@ public:
 	// 溜めに入ったとき
 	void OnWindupStart(Boss& owner) override;
 
+	// 溜め中
+	void UpdateWindup(Boss& owner) override;
+
 	// 攻撃本体に入ったとき
 	void OnActiveStart(Boss& owner) override;
 

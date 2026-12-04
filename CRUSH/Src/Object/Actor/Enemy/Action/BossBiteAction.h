@@ -11,6 +11,9 @@ public:
 	// デストラクタ
 	~BossBiteAction(void) override;
 
+	// 溜め中
+	void UpdateWindup(Boss& owner) override;
+
 	// 攻撃本体の間、舞フレーム呼ばれる
 	bool UpdateActive(Boss& owner) override;
 

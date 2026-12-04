@@ -23,12 +23,20 @@ BossFlyFireAction::~BossFlyFireAction(void)
 
 void BossFlyFireAction::OnWindupStart(Boss& owner)
 {
-	// 予備動作の間、口に炎を出しておく（撃つ瞬間に消える）
+	// 予備動作の間、口に炎を出しておく
 	owner.StartMouthFire(EFFECT_ID::MOUTH_FIRE_FLY);
+}
+
+void BossFlyFireAction::UpdateWindup(Boss& owner)
+{
+	// 溜めの間はプレイヤーを向き続ける
+	owner.FacePlayer();
 }
 
 void BossFlyFireAction::OnActiveStart(Boss& owner)
 {
+	owner.FacePlayer();
+
 	// 攻撃のたびに撃ち直せるようにする
 	isShot_ = false;
 

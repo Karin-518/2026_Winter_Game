@@ -11,6 +11,12 @@ BossBiteAction::~BossBiteAction(void)
 {
 }
 
+void BossBiteAction::UpdateWindup(Boss& owner)
+{
+    // 溜めの間はプレイヤーを向き続ける
+    owner.FacePlayer();
+}
+
 bool BossBiteAction::UpdateActive(Boss& owner)
 {
     // アニメが最後まで再生されたら、攻撃本体を終える
