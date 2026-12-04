@@ -18,3 +18,13 @@ namespace SoundTable_Game
 {
 	extern const std::unordered_map<SOUND_ID, SoundData> Table;
 }
+
+namespace SoundTable_GameOver
+{
+	extern const std::unordered_map<SOUND_ID, SoundData> Table;
+}
+
+namespace SoundTable_GameClear
+{
+	extern const std::unordered_map<SOUND_ID, SoundData> Table;
+}

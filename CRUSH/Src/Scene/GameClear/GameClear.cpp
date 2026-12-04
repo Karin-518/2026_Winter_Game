@@ -26,11 +26,13 @@ void GameClear::Init(void)
 
 void GameClear::Load(void)
 {
+	AudioManager::GetInstance()->LoadSceneSound(LoadScene::GAMECLEAR);
 }
 
 void GameClear::LoadEnd(void)
 {
 	Init();
+	AudioManager::GetInstance()->PlayBGM(SOUND_ID::BGM_GAMECLEAR);
 }
 
 void GameClear::Update(void)
@@ -79,4 +81,5 @@ void GameClear::Draw(void)
 
 void GameClear::Release(void)
 {
+	AudioManager::GetInstance()->DeleteSceneSound(LoadScene::GAMECLEAR);
 }

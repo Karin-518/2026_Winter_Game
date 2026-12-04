@@ -149,7 +149,7 @@ void GameScene::LoadEnd(void)
 	// 体同士の押し出しの相手を登録
 	RegisterPushTargets();
 
-	AudioManager::GetInstance()->PlayBGM(SOUND_ID::BGM_BATTLE_1);
+	AudioManager::GetInstance()->PlayBGM(SOUND_ID::BGM_BATTLE);
 
 	// エフェクトの読み込み
 	EffectManager::GetInstance()->Load();
@@ -163,6 +163,20 @@ void GameScene::Update(void)
 
 		// ポーズシーンへ
 		SceneManager::GetInstance()->PushScene(std::make_shared<PauseScene>());
+		return;
+	}
+
+	if (CheckHitKey(KEY_INPUT_C))
+	{
+		// ポーズシーンへ
+		SceneManager::GetInstance()->ChangeScene(std::make_shared<GameClear>());
+		return;
+	}
+
+	if (CheckHitKey(KEY_INPUT_O))
+	{
+		// ポーズシーンへ
+		SceneManager::GetInstance()->ChangeScene(std::make_shared<GameOver>());
 		return;
 	}
 

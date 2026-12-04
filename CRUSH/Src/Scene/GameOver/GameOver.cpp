@@ -26,11 +26,13 @@ void GameOver::Init(void)
 
 void GameOver::Load(void)
 {
+	AudioManager::GetInstance()->LoadSceneSound(LoadScene::GAMEOVER);
 }
 
 void GameOver::LoadEnd(void)
 {
 	Init();
+	AudioManager::GetInstance()->PlayBGM(SOUND_ID::BGM_GAMEOVER);
 }
 
 void GameOver::Update(void)
@@ -79,4 +81,5 @@ void GameOver::Draw(void)
 
 void GameOver::Release(void)
 {
+	AudioManager::GetInstance()->DeleteSceneSound(LoadScene::GAMEOVER);
 }

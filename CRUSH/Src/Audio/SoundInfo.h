@@ -18,8 +18,7 @@ enum class SOUND_ID
 
 	// BGM系
 	BGM_TITLE,
-	BGM_BATTLE_1,
-	BGM_BATTLE_2,
+	BGM_BATTLE,
 	BGM_GAMEOVER,
 	BGM_GAMECLEAR,
 
@@ -54,6 +53,8 @@ enum class LoadScene
 	SYSTEM,		// システム
 	TITLE,		// タイトル
 	GAME,		// ゲーム
+	GAMEOVER,	// ゲームオーバー
+	GAMECLEAR,	// ゲームクリア
 };
 
 // サウンド属性
