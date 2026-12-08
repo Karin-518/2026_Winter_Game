@@ -23,13 +23,9 @@ ResourceManager::~ResourceManager(void)
 
 void ResourceManager::Init(void)
 {
-	// プレイヤーモデル
+	// プレイヤー系
 	Register(SRC::PLAYER, Resource::TYPE::MODEL, Application::PATH_MODEL + "Player/Warrior.mv1");
-
-	// プレイヤーの剣モデル
 	Register(SRC::PLAYER_SWORD, Resource::TYPE::MODEL, Application::PATH_MODEL + "Player/sword.mv1");
-
-	// プレイヤーのアニメーション
 	Register(SRC::PLAYER_ANIM_IDLE, Resource::TYPE::MODEL, Application::PATH_MODEL + "Player/Animations/Idle.mv1");
 	Register(SRC::PLAYER_ANIM_WALK, Resource::TYPE::MODEL, Application::PATH_MODEL + "Player/Animations/Walk.mv1");
 	Register(SRC::PLAYER_ANIM_RUN, Resource::TYPE::MODEL, Application::PATH_MODEL + "Player/Animations/Run.mv1");
@@ -42,10 +38,8 @@ void ResourceManager::Init(void)
 	Register(SRC::PLAYER_ANIM_KNOCKBACK, Resource::TYPE::MODEL, Application::PATH_MODEL + "Player/Animations/Knockback.mv1");
 	Register(SRC::PLAYER_ANIM_STANDING, Resource::TYPE::MODEL, Application::PATH_MODEL + "Player/Animations/Standing.mv1");
 
-	// ボスモデル
+	// ボス系
 	Register(SRC::BOSS, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Wyvern.mv1");
-
-	// ボスのアニメーション
 	Register(SRC::BOSS_ANIM_BITE_1, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/Bite01.mv1");
 	Register(SRC::BOSS_ANIM_BITE_2, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/Bite02.mv1");
 	Register(SRC::BOSS_ANIM_DEATH, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/Death.mv1");
@@ -67,8 +61,11 @@ void ResourceManager::Init(void)
 	Register(SRC::BOSS_ANIM_TURNRIGHT, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/TurnRight.mv1");
 	Register(SRC::BOSS_ANIM_WALK, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/Walk.mv1");
 
-	// ステージモデル
+	// ステージ系
 	Register(SRC::STAGE, Resource::TYPE::MODEL, Application::PATH_MODEL + "Stage/StageGround.mv1");
+	Register(SRC::STAGE_PINE_GREEN, Resource::TYPE::MODEL, Application::PATH_MODEL + "Stage/Pine_Green.mv1");
+	Register(SRC::STAGE_PINE_DEAD, Resource::TYPE::MODEL, Application::PATH_MODEL + "Stage/Pine_Dead.mv1");
+	Register(SRC::STAGE_GRASS, Resource::TYPE::MODEL, Application::PATH_MODEL + "Stage/Grass.mv1");
 	Register(SRC::SKYDOME, Resource::TYPE::MODEL, Application::PATH_MODEL + "Skydome/Skydome.mv1");
 
 	// タイトルロゴ
@@ -80,7 +77,7 @@ void ResourceManager::Init(void)
 	Register(SRC::GAUGE_BAR_GREEN, Resource::TYPE::IMG, Application::PATH_IMAGE + "GameScene/Gauge/greenBar.png");
 	Register(SRC::GAUGE_BAR_YELLOW, Resource::TYPE::IMG, Application::PATH_IMAGE + "GameScene/Gauge/yellowBar.png");
 
-	// エフェクト
+	// エフェクト系
 	Register(SRC::EFFECT_HIT_SPARK, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "HitSpark.efkefc");
 	Register(SRC::EFFECT_RUSH_DUST, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "Dust.efkefc");
 	Register(SRC::EFFECT_FIREBALL, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "Fireball.efkefc");

@@ -88,6 +88,7 @@
     <ClCompile Include="Src\Object\Actor\Stage\Stage.cpp" />
     <ClCompile Include="Src\Scene\SceneBase.cpp" />
     <ClCompile Include="Src\Scene\TitleScene\TitleScene.cpp" />
+    <ClCompile Include="Src\Object\Actor\Stage\StageDecoration.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Src\UI\GaugeBar\GaugeBar.h" />
@@ -175,6 +176,7 @@
     <ClInclude Include="Src\Scene\TitleScene\TitleScene.h" />
     <ClInclude Include="Src\Object\Common\State\StateBase.h" />
     <ClInclude Include="Src\Object\Common\State\StateContext.h" />
+    <ClInclude Include="Src\Object\Actor\Stage\StageDecoration.h" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="Src\Shader\HLSL\vignette.hlsl">
@@ -271,7 +273,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>$(DXLIB_324F)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(DXLIB_324F);$(NLOHMANN_JSON_DIR)</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
     </ClCompile>
     <Link>
@@ -286,7 +288,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>$(DXLIB_324F)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(DXLIB_324F);$(NLOHMANN_JSON_DIR)</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
       <LanguageStandard>stdcpplatest</LanguageStandard>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
@@ -305,7 +307,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>$(DXLIB_324F)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(DXLIB_324F);$(NLOHMANN_JSON_DIR)</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
     </ClCompile>
     <Link>
@@ -324,7 +326,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>$(DXLIB_324F)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(DXLIB_324F);$(NLOHMANN_JSON_DIR)</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
       <LanguageStandard>stdcpplatest</LanguageStandard>
     </ClCompile>

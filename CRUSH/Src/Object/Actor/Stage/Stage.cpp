@@ -29,7 +29,8 @@ Stage::Stage(void)
 	pos_({}),
 	collider_(nullptr),
 	areaCenter_({}),
-	areaRadius_(0.0f)
+	areaRadius_(0.0f),
+	decoration_()
 {
 }
 
@@ -109,7 +110,7 @@ VECTOR Stage::ClampToArea(const VECTOR& pos, float bodyRadius) const
 	// 中心に重なっているときは向きが決まらないので、中心に置く
 	if (dist < AREA_EPSILON) return { areaCenter_.x, pos.y, areaCenter_.z };
 
-	// 円の縁まで引き戻す(高さは変えない)
+	// 円の縁まで引き戻す
 	float scale = radius / dist;
 	return { areaCenter_.x + dx * scale, pos.y, areaCenter_.z + dz * scale };
 }
@@ -137,11 +138,10 @@ float Stage::CalcMovableDistance(const VECTOR& pos, const VECTOR& dir, float bod
 	float c = ox * ox + oz * oz - radius * radius;
 
 	// 円と交わらない向きなら進めない
-	// （縁に引き戻した直後は誤差でわずかに外になるため、外にいるだけでは0にしない）
 	float disc = b * b - c;
 	if (disc < 0.0f) return 0.0f;
 
-	// 前方の交点までの距離（外向きなら負になるので0）
+	// 前方の交点までの距離
 	float t = -b + sqrtf(disc);
 	return (std::max)(t, 0.0f);
 }
@@ -150,11 +150,16 @@ void Stage::Load(void)
 {
 	// ステージモデルの読み込み
 	modelId_ = ResourceManager::GetInstance()->Load(ResourceManager::SRC::STAGE).GetHandleId();
+
+	// ステージの装飾を読み込み
+	decoration_.Load("Data/Json/StagePlacement.json");
 }
 
 void Stage::LoadEnd(void)
 {
 	Init();
+
+	decoration_.LoadEnd();
 }
 
 void Stage::Update(void)
@@ -165,6 +170,9 @@ void Stage::Draw(void)
 {
 	// ステージモデル描画
 	MV1DrawModel(modelId_);
+
+	// 装飾の描画
+	decoration_.Draw();
 
 	// 移動範囲のデバッグ表示
 	const float step = DX_PI_F * 2.0f / AREA_DEBUG_DIV_NUM;
@@ -184,4 +192,6 @@ void Stage::Release(void)
 	collider_ = nullptr;
 
 	modelId_ = -1;
+
+	decoration_.Release();
 }

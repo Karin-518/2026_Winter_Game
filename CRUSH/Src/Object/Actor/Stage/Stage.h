@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include <DxLib.h>
+#include "StageDecoration.h"
 
 class ColliderModel;
 
@@ -62,5 +63,8 @@ private:
 
 	// 移動範囲の半径
 	float areaRadius_;
+
+	// ステージの装飾
+	StageDecoration decoration_;
 };
 

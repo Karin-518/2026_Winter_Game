@@ -50,6 +50,9 @@ public:
 
 		// ステージ
 		STAGE,
+		STAGE_PINE_GREEN,
+		STAGE_PINE_DEAD,
+		STAGE_GRASS,
 
 		// スカイドーム
 		SKYDOME,

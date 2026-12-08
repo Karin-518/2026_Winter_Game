@@ -800,8 +800,8 @@ void Boss::InitPost(void)
 	attackSelector_.AddCandidate(BOSS_ATTACK_ID::TAIL_RIGHT, 0.0f, 700.0f, 10.0f);
 	attackSelector_.AddCandidate(BOSS_ATTACK_ID::TAIL_LEFT, 0.0f, 700.0f, 10.0f);
 	attackSelector_.AddCandidate(BOSS_ATTACK_ID::RUSH, 700.0f, FAR_RADIUS, 30.0f);
-	attackSelector_.AddCandidate(BOSS_ATTACK_ID::FIRE_BALL, 700.0f, FAR_RADIUS, 10.0f);
-	attackSelector_.AddCandidate(BOSS_ATTACK_ID::FLY_FIRE, 700.0f, FAR_RADIUS, 20.0f);
+	attackSelector_.AddCandidate(BOSS_ATTACK_ID::FIRE_BALL, 800.0f, FAR_RADIUS, 10.0f);
+	attackSelector_.AddCandidate(BOSS_ATTACK_ID::FLY_FIRE, 800.0f, FAR_RADIUS, 20.0f);
 	attackSelector_.AddCandidate(BOSS_ATTACK_ID::LEAP_BITE, 700.0f, FAR_RADIUS, 40.0f);
 
 	mouthFrameIndex_ = MV1SearchFrame(modelId_, MOUTH_FRAME_NAME);

@@ -26,7 +26,6 @@ GameScene::GameScene(void)
 	boss_(nullptr),
 	hitStop_(nullptr),
 	skyDome_(nullptr)
-
 {
 }
 
@@ -219,6 +218,11 @@ void GameScene::Draw(void)
 {
 	// カメラの描画更新
 	camera_->SetBeforeDraw();
+
+	// フォグ(シェーダーを作るまでの仮)
+	SetFogEnable(TRUE);
+	SetFogColor(170, 190, 210);          // 空の地平線あたりの色に合わせる
+	SetFogStartEnd(3500.0f, 7000.0f);    // 開始距離、完全に霧になる距離
 
 	// ステージ描画
 	stage_->Draw();
