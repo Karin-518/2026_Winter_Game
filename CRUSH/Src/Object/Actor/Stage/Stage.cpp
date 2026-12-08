@@ -41,7 +41,7 @@ Stage::~Stage(void)
 void Stage::Init(void)
 {
 	// モデルの位置
-	pos_ = { 0.0f, 80.0f, 0.0f };
+	pos_ = { 0.0f, 0.0f, 0.0f };
 
 	// モデルの位置を設定
 	MV1SetPosition(modelId_, pos_);
