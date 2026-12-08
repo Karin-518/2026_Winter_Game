@@ -8,7 +8,7 @@
 namespace
 {
 	// 移動範囲の半径
-	constexpr float AREA_RADIUS = 2500.0f;
+	constexpr float AREA_RADIUS = 2000.0f;
 
 	// 範囲の端とみなす、これ以下の距離
 	constexpr float AREA_EPSILON = 0.001f;
