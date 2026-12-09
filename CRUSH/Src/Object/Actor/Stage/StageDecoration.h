@@ -16,9 +16,6 @@ public:
 	// JSONを読んで全部並べる
 	void Load(const std::string& jsonPath);
 
-
-	void LoadEnd(void);
-
 	// 描画
 	void Draw(void);
 
@@ -31,9 +28,7 @@ private:
 	struct Instance
 	{
 		int modelId;
-		VECTOR pos;
-		float rotationY;
-		float scale;
+		MATRIX matrix;
 	};
 
 	// 複製したモデルハンドルの一覧

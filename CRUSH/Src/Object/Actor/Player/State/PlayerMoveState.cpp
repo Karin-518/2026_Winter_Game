@@ -1,4 +1,5 @@
 ﻿#include "../../../../Input/InputManager.h"
+#include "../../../../Effect/EffectManager.h"
 #include "../../../Common/AnimationController/AnimationController.h"
 #include "../Player.h"
 #include "PlayerMoveState.h"
@@ -56,6 +57,7 @@ PLAYER_STATE PlayerMoveState::Update(Player& owner)
 		anim = Player::ANIM_TYPE::SPRINT;
 		pow = SPRINT_POW;
 		owner.ConsumeSprintStamina();
+		EffectManager::GetInstance()->Play(EFFECT_ID::PLAYER_DASH_DUST, owner.GetPos());
 	}
 
 	// アニメーションの再生と移動

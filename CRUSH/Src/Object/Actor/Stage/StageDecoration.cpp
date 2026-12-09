@@ -8,9 +8,21 @@
 
 static const std::map<std::string, ResourceManager::SRC> MODEL_NAME_TO_SRC =
 {
-	{ "Pine_Green", ResourceManager::SRC::STAGE_PINE_GREEN },
-	{ "Pine_Dead", ResourceManager::SRC::STAGE_PINE_DEAD },
-	{ "Grass", ResourceManager::SRC::STAGE_GRASS },
+	{ "Fern_A", ResourceManager::SRC::STAGE_FERN_A },
+	{ "Fern_B", ResourceManager::SRC::STAGE_FERN_B },
+	{ "Fern_C", ResourceManager::SRC::STAGE_FERN_C },
+	{ "Flower_White_B", ResourceManager::SRC::STAGE_FLOWER_B },
+	{ "Flower_White_C", ResourceManager::SRC::STAGE_FLOWER_C },
+	{ "Flower_Yellow_G", ResourceManager::SRC::STAGE_FLOWER_G },
+	{ "Grass_B", ResourceManager::SRC::STAGE_GRASS_B },
+	{ "Grass_C", ResourceManager::SRC::STAGE_GRASS_C },
+	{ "Grass_Tall", ResourceManager::SRC::STAGE_GRASS_TALL },
+	{ "Ledge", ResourceManager::SRC::STAGE_LEDGE },
+	{ "Log", ResourceManager::SRC::STAGE_LOG },
+	{ "Rock_Small", ResourceManager::SRC::STAGE_ROCK_SMALL },
+	{ "Rock_Large", ResourceManager::SRC::STAGE_ROCK_LARGE },
+	{ "Tree_A", ResourceManager::SRC::STAGE_TREE_A },
+	{ "Tree_B", ResourceManager::SRC::STAGE_TREE_B },
 };
 
 StageDecoration::StageDecoration(void)
@@ -52,25 +64,12 @@ void StageDecoration::Load(const std::string& jsonPath)
 	}
 }
 
-void StageDecoration::LoadEnd(void)
-{
-	for (const auto& instance : instances_)
-	{
-		// 位置、回転、大きさを設定
-		MV1SetPosition(instance.modelId, instance.pos);
-
-		MV1SetRotationXYZ(instance.modelId, {
-			0.0f,
-			static_cast<float>(Math::Deg2Rad(instance.rotationY)),
-			0.0f });
-		MV1SetScale(instance.modelId, { instance.scale, instance.scale, instance.scale });
-	}
-}
-
 void StageDecoration::Draw(void)
 {
 	for (const auto& instance : instances_)
 	{
+		// 元のモデルを、この配置の位置に動かしてから描く
+		MV1SetMatrix(instance.modelId, instance.matrix);
 		MV1DrawModel(instance.modelId);
 	}
 }
@@ -89,19 +88,18 @@ void StageDecoration::CreateInstance(const std::string& name, const VECTOR& pos,
 	if (srcEntry == MODEL_NAME_TO_SRC.end()) return;
 
 	// モデルを取得
-	int modelId = ResourceManager::GetInstance()->LoadModelDuplicate(srcEntry->second);
+	int modelId = ResourceManager::GetInstance()->Load(srcEntry->second).GetHandleId();
 
 	// ハンドルがないなら、終了
 	if (modelId == -1) return;
 
-	// 位置、回転、大きさを設定
-	MV1SetPosition(modelId, pos);
+	// 大きさ・回転・位置の行列
+	MATRIX scaleMatrix = MGetScale(VGet(scale, scale, scale));
+	MATRIX rotMatrix = MGetRotY(static_cast<float>(Math::Deg2Rad(rotationY)));
+	MATRIX translateMatrix = MGetTranslate(pos);
 
-	MV1SetRotationXYZ(modelId, {
-		0.0f,
-		static_cast<float>(Math::Deg2Rad(rotationY)),
-		0.0f });
-	MV1SetScale(modelId, { scale, scale, scale });
+	// 大きさ → 回転 → 位置 の順にかける
+	MATRIX placeMatrix = MMult(MMult(scaleMatrix, rotMatrix), translateMatrix);
 
-	instances_.push_back({ modelId, pos, rotationY, scale});
+	instances_.push_back({ modelId, placeMatrix});
 }

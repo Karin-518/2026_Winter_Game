@@ -149,7 +149,7 @@ float Stage::CalcMovableDistance(const VECTOR& pos, const VECTOR& dir, float bod
 void Stage::Load(void)
 {
 	// ステージモデルの読み込み
-	modelId_ = ResourceManager::GetInstance()->Load(ResourceManager::SRC::STAGE).GetHandleId();
+	modelId_ = ResourceManager::GetInstance()->Load(ResourceManager::SRC::STAGE_GROUND).GetHandleId();
 
 	// ステージの装飾を読み込み
 	decoration_.Load("Data/Json/StagePlacement.json");
@@ -158,8 +158,6 @@ void Stage::Load(void)
 void Stage::LoadEnd(void)
 {
 	Init();
-
-	decoration_.LoadEnd();
 }
 
 void Stage::Update(void)

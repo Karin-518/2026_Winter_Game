@@ -62,10 +62,23 @@ void ResourceManager::Init(void)
 	Register(SRC::BOSS_ANIM_WALK, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/Walk.mv1");
 
 	// ステージ系
-	Register(SRC::STAGE, Resource::TYPE::MODEL, Application::PATH_MODEL + "Stage/StageGround.mv1");
-	Register(SRC::STAGE_PINE_GREEN, Resource::TYPE::MODEL, Application::PATH_MODEL + "Stage/Pine_Green.mv1");
-	Register(SRC::STAGE_PINE_DEAD, Resource::TYPE::MODEL, Application::PATH_MODEL + "Stage/Pine_Dead.mv1");
-	Register(SRC::STAGE_GRASS, Resource::TYPE::MODEL, Application::PATH_MODEL + "Stage/Grass.mv1");
+	Register(SRC::STAGE_GROUND, Resource::TYPE::MODEL, Application::PATH_MODEL + "Stage/StageGround.mv1");
+	Register(SRC::STAGE_FERN_A, Resource::TYPE::MODEL, Application::PATH_MODEL + "Stage/Fern_A.mv1");
+	Register(SRC::STAGE_FERN_B, Resource::TYPE::MODEL, Application::PATH_MODEL + "Stage/Fern_B.mv1");
+	Register(SRC::STAGE_FERN_C, Resource::TYPE::MODEL, Application::PATH_MODEL + "Stage/Fern_C.mv1");
+	Register(SRC::STAGE_FLOWER_B, Resource::TYPE::MODEL, Application::PATH_MODEL + "Stage/Flower_White_B.mv1");
+	Register(SRC::STAGE_FLOWER_C, Resource::TYPE::MODEL, Application::PATH_MODEL + "Stage/Flower_White_C.mv1");
+	Register(SRC::STAGE_FLOWER_G, Resource::TYPE::MODEL, Application::PATH_MODEL + "Stage/Flower_Yellow_G.mv1");
+	Register(SRC::STAGE_GRASS_B, Resource::TYPE::MODEL, Application::PATH_MODEL + "Stage/Grass_B.mv1");
+	Register(SRC::STAGE_GRASS_C, Resource::TYPE::MODEL, Application::PATH_MODEL + "Stage/Grass_C.mv1");
+	Register(SRC::STAGE_GRASS_TALL, Resource::TYPE::MODEL, Application::PATH_MODEL + "Stage/Grass_Tall.mv1");
+	Register(SRC::STAGE_LEDGE, Resource::TYPE::MODEL, Application::PATH_MODEL + "Stage/Ledge.mv1");
+	Register(SRC::STAGE_LOG, Resource::TYPE::MODEL, Application::PATH_MODEL + "Stage/Log.mv1");
+	Register(SRC::STAGE_ROCK_LARGE, Resource::TYPE::MODEL, Application::PATH_MODEL + "Stage/Rock_Large.mv1");
+	Register(SRC::STAGE_ROCK_SMALL, Resource::TYPE::MODEL, Application::PATH_MODEL + "Stage/Rock_Small.mv1");
+	Register(SRC::STAGE_TREE_A, Resource::TYPE::MODEL, Application::PATH_MODEL + "Stage/Tree_A.mv1");
+	Register(SRC::STAGE_TREE_B, Resource::TYPE::MODEL, Application::PATH_MODEL + "Stage/Tree_B.mv1");
+
 	Register(SRC::SKYDOME, Resource::TYPE::MODEL, Application::PATH_MODEL + "Skydome/Skydome.mv1");
 
 	// タイトルロゴ
@@ -85,6 +98,7 @@ void ResourceManager::Init(void)
 	Register(SRC::EFFECT_MOUTH_FIRE_FLY, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "MouthFire_Fly.efkefc");
 	Register(SRC::EFFECT_MOUTH_FIRE_GROUND, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "MouthFire_Ground.efkefc");
 	Register(SRC::EFFECT_PLAYER_HIT, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "HitPlayer.efkefc");
+	Register(SRC::EFFECT_PLAYER_DASH_DUST, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "PlayerDashDust.efkefc");
 }
 
 void ResourceManager::Release(void)
