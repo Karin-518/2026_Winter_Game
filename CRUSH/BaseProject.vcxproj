@@ -19,6 +19,10 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Src\Renderer\ModelMaterial.cpp" />
+    <ClCompile Include="Src\Renderer\ModelRenderer.cpp" />
+    <ClCompile Include="Src\Renderer\PixelMaterial.cpp" />
+    <ClCompile Include="Src\Renderer\PixelRenderer.cpp" />
     <ClCompile Include="Src\UI\GaugeBar\GaugeBar.cpp" />
     <ClCompile Include="Src\Object\Actor\SkyDome\SkyDome.cpp" />
     <ClCompile Include="Src\Object\Common\Gauge\Gauge.cpp" />
@@ -91,6 +95,10 @@
     <ClCompile Include="Src\Object\Actor\Stage\StageDecoration.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Src\Renderer\ModelMaterial.h" />
+    <ClInclude Include="Src\Renderer\ModelRenderer.h" />
+    <ClInclude Include="Src\Renderer\PixelMaterial.h" />
+    <ClInclude Include="Src\Renderer\PixelRenderer.h" />
     <ClInclude Include="Src\UI\GaugeBar\GaugeBar.h" />
     <ClInclude Include="Src\Object\Actor\SkyDome\SkyDome.h" />
     <ClInclude Include="Src\Object\Common\Gauge\Gauge.h" />
@@ -179,7 +187,7 @@
     <ClInclude Include="Src\Object\Actor\Stage\StageDecoration.h" />
   </ItemGroup>
   <ItemGroup>
-    <FxCompile Include="Src\Shader\HLSL\vignette.hlsl">
+    <FxCompile Include="Src\Shader\PostEffect\vignette.hlsl">
       <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">4.0</ShaderModel>
       <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">4.0</ShaderModel>
       <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">4.0</ShaderModel>
