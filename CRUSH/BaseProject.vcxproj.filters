@@ -563,8 +563,6 @@
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="Src\Shader\PostEffect\vignette.hlsl" />
-    <FxCompile Include="Src\Shader\Model\stdModelPS.hlsl" />
-    <FxCompile Include="Src\Shader\Model\stdModelVS.hlsl" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Data\Shader\vignette.pso" />

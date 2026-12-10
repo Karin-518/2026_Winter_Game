@@ -194,8 +194,6 @@
     <ClInclude Include="Src\Object\Actor\Stage\StageDecoration.h" />
   </ItemGroup>
   <ItemGroup>
-    <FxCompile Include="Src\Shader\Model\stdModelPS.hlsl" />
-    <FxCompile Include="Src\Shader\Model\stdModelVS.hlsl" />
     <FxCompile Include="Src\Shader\PostEffect\vignette.hlsl">
       <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">4.0</ShaderModel>
       <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">4.0</ShaderModel>
