@@ -43,10 +43,13 @@ void BossFlyFireAction::UpdateWindup(Boss& owner)
 	// 溜めの間はプレイヤーを向き続ける
 	owner.FacePlayer();
 
+	if (isTakeoff_) return;
+
 	// TAKEOFF_DUST_ANIM_RATEより小さいならreturn
 	if (owner.GetAnimationController()->GetRate() < TAKEOFF_DUST_ANIM_RATE) return;
 
 	EffectManager::GetInstance()->Play(EFFECT_ID::BOSS_TAKEOFF_DUST, owner.GetPos());
+	isTakeoff_ = true;
 }
 
 void BossFlyFireAction::OnActiveStart(Boss& owner)
