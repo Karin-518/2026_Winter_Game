@@ -13,12 +13,16 @@ namespace
 
 	// 着地アニメで脚が地面につくところ
 	constexpr float LAND_ANIM_RATE = 0.3f;
+
+	// 飛び立ちアニメで地面に土煙が出そうなところ
+	constexpr float TAKEOFF_DUST_ANIM_RATE = 0.5f;
 }
 
 BossFlyFireAction::BossFlyFireAction(void)
 	:
 	isShot_(false),
-	isLanded_(false)
+	isLanded_(false),
+	isTakeoff_(false)
 {
 }
 
@@ -30,12 +34,19 @@ void BossFlyFireAction::OnWindupStart(Boss& owner)
 {
 	// 予備動作の間、口に炎を出しておく
 	owner.StartMouthFire(EFFECT_ID::MOUTH_FIRE_FLY);
+
+	isTakeoff_ = false;
 }
 
 void BossFlyFireAction::UpdateWindup(Boss& owner)
 {
 	// 溜めの間はプレイヤーを向き続ける
 	owner.FacePlayer();
+
+	// TAKEOFF_DUST_ANIM_RATEより小さいならreturn
+	if (owner.GetAnimationController()->GetRate() < TAKEOFF_DUST_ANIM_RATE) return;
+
+	EffectManager::GetInstance()->Play(EFFECT_ID::BOSS_TAKEOFF_DUST, owner.GetPos());
 }
 
 void BossFlyFireAction::OnActiveStart(Boss& owner)

@@ -13,6 +13,7 @@ enum class EFFECT_ID
 	PLAYER_HIT,			// ボスの攻撃がプレイヤーに当たったときのヒット火花
 	PLAYER_DASH_DUST,	// プレイヤーの足煙
 	BOSS_LAND_DUST,		// ボスの着地の土煙
+	BOSS_TAKEOFF_DUST,	// ボスの飛び立ちの土煙
 };
 
 // エフェクト1種類分の情報

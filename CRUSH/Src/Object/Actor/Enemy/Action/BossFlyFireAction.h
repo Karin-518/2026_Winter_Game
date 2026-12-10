@@ -41,6 +41,9 @@ private:
 	// 着地の土煙を出したか
 	bool isLanded_;
 
+	// 飛び立ちの土煙を出したか
+	bool isTakeoff_;
+
 	// アニメが撃つところまで進んでいたら撃つ
 	void TryShoot(Boss& owner);
 };

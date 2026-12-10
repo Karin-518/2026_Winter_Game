@@ -14,5 +14,6 @@ namespace EffectTable
 		{ EFFECT_ID::PLAYER_DASH_DUST,{ ResourceManager::SRC::EFFECT_PLAYER_DASH_DUST, 50.0f } },
 		{ EFFECT_ID::PLAYER_DASH_DUST,{ ResourceManager::SRC::EFFECT_PLAYER_DASH_DUST, 50.0f } },
 		{ EFFECT_ID::BOSS_LAND_DUST,{ ResourceManager::SRC::EFFECT_BOSS_LAND_DUST, 150.0f } },
+		{ EFFECT_ID::BOSS_TAKEOFF_DUST,{ ResourceManager::SRC::EFFECT_BOSS_TAKEOFF_DUST, 100.0f } },
 	};
 }
