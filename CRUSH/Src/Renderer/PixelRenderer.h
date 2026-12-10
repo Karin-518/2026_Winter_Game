@@ -1,60 +1,66 @@
-#pragma once
+ï»¿#pragma once
 #include <DxLib.h>
-#include "../Common/Vector2.h"
-#include "../Renderer/PixelMaterial.h"
+#include "../Common/Math/Vector2.h"
+#include "RendererBase.h"
+#include "PixelMaterial.h"
 
-class PixelRenderer
+class PixelRenderer : public RendererBase
 {
-
 public:
 
-	// ƒsƒNƒZƒ‹ƒVƒF[ƒ_—pƒIƒŠƒWƒiƒ‹’è”ƒoƒbƒtƒ@‚Ìg—pŠJnƒXƒƒbƒg
-	static constexpr int CONSTANT_BUF_SLOT_BEGIN_PS = 4;
-
-	// ’¸“_”
+	// é ‚ç‚¹æ•°
 	static constexpr int NUM_VERTEX = 4;
 
-	// ’¸“_ƒCƒ“ƒfƒbƒNƒX”
+	// é ‚ç‚¹ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹æ•°
 	static constexpr int NUM_VERTEX_IDX = 6;
 
-	// ƒ|ƒŠƒSƒ“”
+	// ãƒãƒªã‚´ãƒ³æ•°
 	static constexpr int NUM_POLYGON = 2;
 
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	PixelRenderer(PixelMaterial& pixelMaterial);
 
-	// ƒfƒXƒgƒ‰ƒNƒ^
-	~PixelRenderer(void);
+	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	~PixelRenderer(void) override;
 
-	// •`‰æ‹éŒ`‚Ì¶¬
+	// æç”»çŸ©å½¢ã®ç”Ÿæˆ
 	void MakeSquereVertex(Vector2 pos, Vector2 size);
 	void MakeSquereVertex(void);
 
-	// À•Wİ’è
+	// åº§æ¨™è¨­å®š
 	void SetPos(Vector2 pos);
 
-	// ‰æ‘œƒTƒCƒYİ’è
+	// ç”»åƒã‚µã‚¤ã‚ºè¨­å®š
 	void SetSize(Vector2 size);
 
-	// •`‰æ
-	void Draw(void);
+	// æç”»
+	using RendererBase::Draw;
 	void Draw(int x, int y);
+
+protected:
+
+	void SetUpShader(void) override;
+
+	void DrawMain(void) override;
+
+	void CleanUpShader(void) override;
+
+	TEXADDRESS GetTextureAddress(void) const override;
 
 private:
 
-	// À•W
+	// åº§æ¨™
 	Vector2 pos_;
 
-	// •`‰æƒTƒCƒY
+	// æç”»ã‚µã‚¤ã‚º
 	Vector2 size_;
 
-	// ’¸“_
+	// é ‚ç‚¹
 	VERTEX2DSHADER vertexs_[NUM_VERTEX];
 
-	// ’¸“_ƒCƒ“ƒfƒbƒNƒX
+	// é ‚ç‚¹ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
 	WORD indexes_[NUM_VERTEX_IDX];
 
-	// ƒsƒNƒZƒ‹ƒ}ƒeƒŠƒAƒ‹
+	// ãƒ”ã‚¯ã‚»ãƒ«ãƒãƒ†ãƒªã‚¢ãƒ«
 	PixelMaterial& pixelMaterial_;
-
 };

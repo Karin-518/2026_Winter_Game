@@ -1,38 +1,38 @@
-#pragma once
+ï»¿#pragma once
 #include <DxLib.h>
-#include "../Common/Vector2.h"
-#include "../Renderer/ModelMaterial.h"
+#include "RendererBase.h"
+#include "ModelMaterial.h"
 
-class ModelRenderer
+// ModelMaterialã‚’ä½¿ã£ã¦ã€3Dãƒ¢ãƒ‡ãƒ«ã‚’æç”»ã™ã‚‹
+class ModelRenderer : public RendererBase
 {
 public:
 
-	// ƒsƒNƒZƒ‹ƒVƒF[ƒ_—pƒIƒŠƒWƒiƒ‹’è”ƒoƒbƒtƒ@‚Ìg—pŠJnƒXƒƒbƒg
-	static constexpr int CONSTANT_BUF_SLOT_BEGIN_PS = 4;
-	static constexpr int CONSTANT_BUF_SLOT_BEGIN_VS = 7;
-
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	// modelIdï¼šæç”»ã™ã‚‹ãƒ¢ãƒ‡ãƒ«ã®ãƒãƒ³ãƒ‰ãƒ«(æŒã¡ä¸»ã®ãƒ¡ãƒ³ãƒå¤‰æ•°ã‚’å‚ç…§ã™ã‚‹)
 	ModelRenderer(int& modelId, ModelMaterial& modelMaterial);
 
-	// ƒfƒXƒgƒ‰ƒNƒ^
-	~ModelRenderer(void);
+	~ModelRenderer(void) override;
 
-	// •`‰æ
-	void Draw(void);
+protected:
+
+	void SetUpShader(void) override;
+
+	void DrawMain(void) override;
+
+	void CleanUpShader(void) override;
+
+	TEXADDRESS GetTextureAddress(void) const override;
 
 private:
 
+	// ãƒ¢ãƒ‡ãƒ«ã®ãƒãƒ³ãƒ‰ãƒ«
 	int& modelId_;
 
-	// ƒsƒNƒZƒ‹ƒ}ƒeƒŠƒAƒ‹
+	// ãƒ¢ãƒ‡ãƒ«ãƒãƒ†ãƒªã‚¢ãƒ«
 	ModelMaterial& modelMaterial_;
 
-	// ƒVƒF[ƒ_İ’è(’¸“_)
-	void SetReserveVS(void);
+	// ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’ã‚»ãƒƒãƒˆ / è§£é™¤
+	void BindTextures(void);
 
-	// ƒVƒF[ƒ_İ’è(ƒsƒNƒZƒ‹)
-	void SetReservePS(void);
-
+	void UnbindTextures(void);
 };
-
-

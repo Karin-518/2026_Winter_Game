@@ -1,146 +1,63 @@
-#include "../Application.h"
+Ôªø#include "ShaderUtility.h"
 #include "ModelMaterial.h"
 
 ModelMaterial::ModelMaterial(
-	std::string shaderFileNameVS, int constBufFloat4SizeVS,
-	std::string shaderFileNamePS, int constBufFloat4SizePS)
+	const std::string& shaderFileNameVS, int constBufFloat4SizeVS,
+	const std::string& shaderFileNamePS, int constBufFloat4SizePS)
+	:
+	shaderFileNamePS_(shaderFileNamePS),
+	shaderVS_(ShaderUtility::LoadVertex(shaderFileNameVS)),
+	shaderPS_(ShaderUtility::LoadPixel(shaderFileNamePS)),
+	constBufVS_(constBufFloat4SizeVS, shaderFileNameVS),
+	constBufPS_(constBufFloat4SizePS, shaderFileNamePS),
+	texAddress_(TEXADDRESS::CLAMP),
+	textures_()
 {
-
-	// í∏ì_ÉVÉFÅ[É_ÇÃÉçÅ[Éh
-	shaderVS_ = LoadVertexShader(
-		(Application::PATH_SHADER + shaderFileNameVS).c_str());
-
-	// í∏ì_íËêîÉoÉbÉtÉ@ÇÃämï€ÉTÉCÉY(FLOAT4ÇÇ¢Ç≠Ç¬çÏÇÈÇ©)
-	constBufFloat4SizeVS_ = constBufFloat4SizeVS;
-
-	// í∏ì_ÉVÉFÅ[É_Å[ópÇÃíËêîÉoÉbÉtÉ@ÇçÏê¨
-	constBufVS_ = CreateShaderConstantBuffer(sizeof(FLOAT4) * constBufFloat4SizeVS);
-
-
-	// ÉsÉNÉZÉãÉVÉFÅ[É_ÇÃÉçÅ[Éh
-	shaderPS_ = LoadPixelShader(
-		(Application::PATH_SHADER + shaderFileNamePS).c_str());
-
-	// ÉsÉNÉZÉãíËêîÉoÉbÉtÉ@ÇÃämï€ÉTÉCÉY(FLOAT4ÇÇ¢Ç≠Ç¬çÏÇÈÇ©)
-	constBufFloat4SizePS_ = constBufFloat4SizePS;
-
-	// ÉsÉNÉZÉãÉVÉFÅ[É_Å[ópÇÃíËêîÉoÉbÉtÉ@ÇçÏê¨
-	constBufPS_ = CreateShaderConstantBuffer(sizeof(FLOAT4) * constBufFloat4SizePS);
-
-
-
-	// ÉeÉNÉXÉ`ÉÉÉAÉhÉåÉX
-	texAddress_ = TEXADDRESS::CLAMP;
-
-}
-
-void ModelMaterial::AddConstBufVS(const FLOAT4& contBuf)
-{
-
-	if (constBufFloat4SizeVS_ > constBufsVS_.size())
-	{
-		constBufsVS_.emplace_back(contBuf);
-	}
-
-}
-
-void ModelMaterial::AddConstBufPS(const FLOAT4& contBuf)
-{
-
-	if (constBufFloat4SizePS_ > constBufsPS_.size())
-	{
-		constBufsPS_.emplace_back(contBuf);
-	}
-
-}
-
-void ModelMaterial::SetConstBufVS(int idx, const FLOAT4& contBuf)
-{
-
-	if (idx >= constBufsVS_.size())
-	{
-		return;
-	}
-
-	constBufsVS_[idx] = contBuf;
-
-}
-
-void ModelMaterial::SetConstBufPS(int idx, const FLOAT4& contBuf)
-{
-
-	if (idx >= constBufsPS_.size())
-	{
-		return;
-	}
-
-	constBufsPS_[idx] = contBuf;
-
-}
-
-void ModelMaterial::SetTextureBuf(int slot, int texDiffuse)
-{
-
-	if (textures_.count(slot) == 0)
-	{
-		textures_.emplace(slot, texDiffuse);
-	}
-	else
-	{
-		textures_[slot] = texDiffuse;
-	}
-
-}
-
-const std::vector<FLOAT4>& ModelMaterial::GetConstBufsVS(void) const
-{
-	return constBufsVS_;
-}
-
-const std::vector<FLOAT4>& ModelMaterial::GetConstBufsPS(void) const
-{
-	return constBufsPS_;
-}
-
-const std::map<int, int>& ModelMaterial::GetTextures(void) const
-{
-	return textures_;
-}
-
-ModelMaterial::TEXADDRESS ModelMaterial::GetTextureAddress(void) const
-{
-	return texAddress_;
-}
-
-void ModelMaterial::SetTextureAddress(TEXADDRESS texA)
-{
-	texAddress_ = texA;
-}
-
-int ModelMaterial::GetShaderVS(void) const
-{
-	return shaderVS_;
-}
-
-int ModelMaterial::GetShaderPS(void) const
-{
-	return shaderPS_;
-}
-
-int ModelMaterial::GetConstBufVS(void) const
-{
-	return constBufVS_;
-}
-
-int ModelMaterial::GetConstBufPS(void) const
-{
-	return constBufPS_;
 }
 
 ModelMaterial::~ModelMaterial(void)
 {
-	DeleteShader(shaderVS_);
-	DeleteShaderConstantBuffer(constBufVS_);
-	DeleteShader(shaderPS_);
-	DeleteShaderConstantBuffer(constBufPS_);
+	if (shaderVS_ != -1)
+	{
+		DeleteShader(shaderVS_);
+	}
+
+	if (shaderPS_ != -1)
+	{
+		DeleteShader(shaderPS_);
+	}
+}
+
+void ModelMaterial::AddConstBufVS(const FLOAT4& constBuf)
+{
+	constBufVS_.Add(constBuf);
+}
+
+void ModelMaterial::AddConstBufPS(const FLOAT4& constBuf)
+{
+	constBufPS_.Add(constBuf);
+}
+
+void ModelMaterial::SetConstBufVS(int idx, const FLOAT4& constBuf)
+{
+	constBufVS_.Set(idx, constBuf);
+}
+
+void ModelMaterial::SetConstBufPS(int idx, const FLOAT4& constBuf)
+{
+	constBufPS_.Set(idx, constBuf);
+}
+
+void ModelMaterial::SetTextureBuf(int slot, int texture)
+{
+	// Êñ∞„Åó„ÅÑ„Çπ„É≠„ÉÉ„Éà„Åß„ÄÅ„ÇÇ„ÅÜ‰∏äÈôê„Åæ„Åß‰Ωø„Å£„Å¶„ÅÑ„Çã
+	bool isNewSlot = (textures_.count(slot) == 0);
+	if (isNewSlot && static_cast<int>(textures_.size()) >= MAX_TEXTURES)
+	{
+		ShaderUtility::Warning("„ÉÜ„ÇØ„Çπ„ÉÅ„É£„Åå„ÅÑ„Å£„Å±„ÅÑ„ÅßËøΩÂä†„Åß„Åç„Åæ„Åõ„ÇìÔºö" + shaderFileNamePS_);
+		return;
+	}
+
+	// ËøΩÂä†„Éª‰∏äÊõ∏„Åç„Å©„Å°„Çâ„ÇÇ„Åì„Çå„ÅßOK
+	textures_[slot] = texture;
 }

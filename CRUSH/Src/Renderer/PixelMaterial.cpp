@@ -1,102 +1,54 @@
-#include "../Application.h"
+ï»¿#include "ShaderUtility.h"
 #include "PixelMaterial.h"
 
-PixelMaterial::PixelMaterial(std::string shaderFileName, int constBufFloat4Size)
+PixelMaterial::PixelMaterial(const std::string& shaderFileName, int constBufFloat4Size)
+	:
+	shaderFileName_(shaderFileName),
+	shader_(ShaderUtility::LoadPixel(shaderFileName)),
+	constBuf_(constBufFloat4Size, shaderFileName),
+	texAddress_(TEXADDRESS::CLAMP),
+	textures_()
 {
-
-	// ƒsƒNƒZƒ‹ƒVƒF[ƒ_‚Ìƒ[ƒh
-	shader_ = LoadPixelShader(
-		(Application::PATH_SHADER + shaderFileName).c_str());
-
-	// ’è”ƒoƒbƒtƒ@‚ÌŠm•ÛƒTƒCƒY(FLOAT4‚ğ‚¢‚­‚Âì‚é‚©)
-	constBufFloat4Size_ = constBufFloat4Size;
-
-	// ƒsƒNƒZƒ‹ƒVƒF[ƒ_[—p‚Ì’è”ƒoƒbƒtƒ@‚ğì¬
-	constBuf_ = CreateShaderConstantBuffer(sizeof(FLOAT4) * constBufFloat4Size);
-
-	// ƒeƒNƒXƒ`ƒƒƒAƒhƒŒƒX
-	texAddress_ = TEXADDRESS::CLAMP;
-
-}
-
-
-
-void PixelMaterial::AddConstBuf(const FLOAT4& contBuf)
-{
-
-	if (constBufFloat4Size_ > constBufs_.size())
-	{
-		constBufs_.emplace_back(contBuf);
-	}
-
-}
-
-void PixelMaterial::SetConstBuf(int idx, const FLOAT4& contBuf)
-{
-
-	if (idx >= constBufs_.size())
-	{
-		return;
-	}
-
-	constBufs_[idx] = contBuf;
-
-}
-
-void PixelMaterial::AddTextureBuf(int texDiffuse)
-{
-
-	if (MAX_TEXTURES > textures_.size())
-	{
-		textures_.emplace_back(texDiffuse);
-	}
-
-}
-
-void PixelMaterial::SetTextureBuf(int idx, int texDiffuse)
-{
-
-	if (idx >= textures_.size())
-	{
-		return;
-	}
-
-	textures_[idx] = texDiffuse;
-
-}
-
-const std::vector<FLOAT4>& PixelMaterial::GetConstBufs(void) const
-{
-	return constBufs_;
-}
-
-const std::vector<int>& PixelMaterial::GetTextures(void) const
-{
-	return textures_;
-}
-
-PixelMaterial::TEXADDRESS PixelMaterial::GetTextureAddress(void) const
-{
-	return texAddress_;
-}
-
-void PixelMaterial::SetTextureAddress(TEXADDRESS texA)
-{
-	texAddress_ = texA;
-}
-
-int PixelMaterial::GetShader(void) const
-{
-	return shader_;
-}
-
-int PixelMaterial::GetConstBuf(void) const
-{
-	return constBuf_;
 }
 
 PixelMaterial::~PixelMaterial(void)
 {
-	DeleteShader(shader_);
-	DeleteShaderConstantBuffer(constBuf_);
+	if (shader_ != -1)
+	{
+		DeleteShader(shader_);
+	}
+}
+
+void PixelMaterial::AddConstBuf(const FLOAT4& constBuf)
+{
+	constBuf_.Add(constBuf);
+}
+
+void PixelMaterial::SetConstBuf(int idx, const FLOAT4& constBuf)
+{
+	constBuf_.Set(idx, constBuf);
+}
+
+void PixelMaterial::AddTextureBuf(int texture)
+{
+	if (static_cast<int>(textures_.size()) >= MAX_TEXTURES)
+	{
+		ShaderUtility::Warning("ãƒ†ã‚¯ã‚¹ãƒãƒ£ãŒã„ã£ã±ã„ã§è¿½åŠ ã§ãã¾ã›ã‚“ï¼š" + shaderFileName_);
+		return;
+	}
+
+	textures_.emplace_back(texture);
+}
+
+void PixelMaterial::SetTextureBuf(int idx, int texture)
+{
+	if (idx < 0 || idx >= static_cast<int>(textures_.size()))
+	{
+		ShaderUtility::Warning(
+			"ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®ç¯„å›²å¤–ã«Setã—ã¾ã—ãŸï¼š" + shaderFileName_ +
+			" ç•ªå·=" + std::to_string(idx));
+		return;
+	}
+
+	textures_[idx] = texture;
 }

@@ -1,6 +1,12 @@
-#include "PixelRenderer.h"
+ï»¿#include "PixelRenderer.h"
 
-PixelRenderer::PixelRenderer(PixelMaterial& pixelMaterial) : pixelMaterial_(pixelMaterial)
+PixelRenderer::PixelRenderer(PixelMaterial& pixelMaterial)
+	:
+	pos_(),
+	size_(),
+	vertexs_(),
+	indexes_(),
+	pixelMaterial_(pixelMaterial)
 {
 }
 
@@ -10,18 +16,17 @@ PixelRenderer::~PixelRenderer(void)
 
 void PixelRenderer::MakeSquereVertex(Vector2 pos, Vector2 size)
 {
-
 	pos_ = pos;
 	size_ = size;
 
-	int cnt = 0;
-	float sX = static_cast<float>(pos.x);
-	float sY = static_cast<float>(pos.y);
-	float eX = static_cast<float>(pos.x + size.x);
-	float eY = static_cast<float>(pos.y + size.y);
+	// å››è§’å½¢ã®å·¦ä¸Šã¨å³ä¸‹
+	float left = pos.x;
+	float top = pos.y;
+	float right = pos.x + size.x;
+	float bottom = pos.y + size.y;
 
-	// ‚S’¸“_‚Ì‰Šú‰»
-	for (int i = 0; i < 4; i++)
+	// ï¼”é ‚ç‚¹ã®åˆæœŸåŒ–
+	for (int i = 0; i < NUM_VERTEX; i++)
 	{
 		vertexs_[i].rhw = 1.0f;
 		vertexs_[i].dif = GetColorU8(255, 255, 255, 255);
@@ -30,59 +35,41 @@ void PixelRenderer::MakeSquereVertex(Vector2 pos, Vector2 size)
 		vertexs_[i].sv = 0.0f;
 	}
 
-	// ¶ã
-	vertexs_[cnt].pos = VGet(sX, sY, 0.0f);
-	vertexs_[cnt].u = 0.0f;
-	vertexs_[cnt].v = 0.0f;
-	cnt++;
+	// å·¦ä¸Š
+	vertexs_[0].pos = VGet(left, top, 0.0f);
+	vertexs_[0].u = 0.0f;
+	vertexs_[0].v = 0.0f;
 
-	// ‰Eã
-	vertexs_[cnt].pos = VGet(eX, sY, 0.0f);
-	vertexs_[cnt].u = 1.0f;
-	vertexs_[cnt].v = 0.0f;
-	cnt++;
+	// å³ä¸Š
+	vertexs_[1].pos = VGet(right, top, 0.0f);
+	vertexs_[1].u = 1.0f;
+	vertexs_[1].v = 0.0f;
 
-	// ‰E‰º
-	vertexs_[cnt].pos = VGet(eX, eY, 0.0f);
-	vertexs_[cnt].u = 1.0f;
-	vertexs_[cnt].v = 1.0f;
-	cnt++;
+	// å³ä¸‹
+	vertexs_[2].pos = VGet(right, bottom, 0.0f);
+	vertexs_[2].u = 1.0f;
+	vertexs_[2].v = 1.0f;
 
-	// ¶‰º
-	vertexs_[cnt].pos = VGet(sX, eY, 0.0f);
-	vertexs_[cnt].u = 0.0f;
-	vertexs_[cnt].v = 1.0f;
+	// å·¦ä¸‹
+	vertexs_[3].pos = VGet(left, bottom, 0.0f);
+	vertexs_[3].u = 0.0f;
+	vertexs_[3].v = 1.0f;
 
 	/*
-	@``````
 		0-----1
-		|     |
-		|     |
+		|  ï¼ |
+		|ï¼   |
 		3-----2
-	@``````
-		0-----1
-		|  ^
-		|^
-		3
-	@``````
-			  1
-		   ^ |
-		 ^   |
-		3-----2
-	@``````
 	*/
 
+	// é ‚ç‚¹ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹(0-1-3 ã¨ 1-2-3 ã®ä¸‰è§’å½¢2æš)
+	indexes_[0] = 0;
+	indexes_[1] = 1;
+	indexes_[2] = 3;
 
-	// ’¸“_ƒCƒ“ƒfƒbƒNƒX
-	cnt = 0;
-	indexes_[cnt++] = 0;
-	indexes_[cnt++] = 1;
-	indexes_[cnt++] = 3;
-
-	indexes_[cnt++] = 1;
-	indexes_[cnt++] = 2;
-	indexes_[cnt++] = 3;
-
+	indexes_[3] = 1;
+	indexes_[4] = 2;
+	indexes_[5] = 3;
 }
 
 void PixelRenderer::MakeSquereVertex(void)
@@ -100,84 +87,50 @@ void PixelRenderer::SetSize(Vector2 size)
 	size_ = size;
 }
 
-void PixelRenderer::Draw(void)
-{
-
-	// ƒsƒNƒZƒ‹ƒVƒF[ƒ_İ’è
-	SetUsePixelShader(pixelMaterial_.GetShader());
-
-	size_t size;
-
-	// ƒsƒNƒZƒ‹ƒVƒF[ƒ_‚ÉƒeƒNƒXƒ`ƒƒ‚ğ“]‘—
-	const auto& textures = pixelMaterial_.GetTextures();
-	size = textures.size();
-	for (int i = 0; i < size; i++)
-	{
-		SetUseTextureToShader(i, textures[i]);
-	}
-
-	// ’è”ƒoƒbƒtƒ@ƒnƒ“ƒhƒ‹
-	int constBuf = pixelMaterial_.GetConstBuf();
-
-	FLOAT4* constBufsPtr = (FLOAT4*)GetBufferShaderConstantBuffer(constBuf);
-	const auto& constBufs = pixelMaterial_.GetConstBufs();
-
-	size = constBufs.size();
-	for (int i = 0; i < size; i++)
-	{
-		if (i != 0)
-		{
-			constBufsPtr++;
-		}
-		constBufsPtr->x = constBufs[i].x;
-		constBufsPtr->y = constBufs[i].y;
-		constBufsPtr->z = constBufs[i].z;
-		constBufsPtr->w = constBufs[i].w;
-	}
-
-	// ’è”ƒoƒbƒtƒ@‚ğXV‚µ‚Ä‘‚«‚ñ‚¾“à—e‚ğ”½‰f‚·‚é
-	UpdateShaderConstantBuffer(constBuf);
-
-	// ’è”ƒoƒbƒtƒ@‚ğƒsƒNƒZƒ‹ƒVƒF[ƒ_[—p’è”ƒoƒbƒtƒ@ƒŒƒWƒXƒ^‚ÉƒZƒbƒg
-	SetShaderConstantBuffer(
-		constBuf, DX_SHADERTYPE_PIXEL, CONSTANT_BUF_SLOT_BEGIN_PS);
-
-	// ƒeƒNƒXƒ`ƒƒƒAƒhƒŒƒXƒ^ƒCƒv‚Ìæ“¾
-	auto texA = pixelMaterial_.GetTextureAddress();
-	int texAType = static_cast<int>(texA);
-
-	// ƒeƒNƒXƒ`ƒƒƒAƒhƒŒƒXƒ^ƒCƒv‚ğ•ÏX
-	SetTextureAddressModeUV(texAType, texAType);
-
-	// •`‰æ
-	DrawPolygonIndexed2DToShader(vertexs_, NUM_VERTEX, indexes_, NUM_POLYGON);
-
-	// ƒeƒNƒXƒ`ƒƒƒAƒhƒŒƒXƒ^ƒCƒv‚ğŒ³‚É–ß‚·
-	SetTextureAddressModeUV(DX_TEXADDRESS_CLAMP, DX_TEXADDRESS_CLAMP);
-	
-	// Œãn––
-	//-----------------------------------------
-
-	// ƒeƒNƒXƒ`ƒƒ‰ğœ
-	size = textures.size();
-	for (int i = 0; i < size; i++)
-	{
-		SetUseTextureToShader(i, -1);
-	}
-
-	// ƒsƒNƒZƒ‹ƒVƒF[ƒ_‰ğœ
-	SetUsePixelShader(-1);
-
-	// ƒIƒŠƒWƒiƒ‹ƒVƒF[ƒ_İ’è(OFF)
-	MV1SetUseOrigShader(false);
-	//-----------------------------------------
-
-}
-
 void PixelRenderer::Draw(int x, int y)
 {
-	pos_.x = x;
-	pos_.y = y;
+	pos_.x = static_cast<float>(x);
+	pos_.y = static_cast<float>(y);
 	MakeSquereVertex();
 	Draw();
+}
+
+void PixelRenderer::SetUpShader(void)
+{
+	// ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼è¨­å®š
+	SetUsePixelShader(pixelMaterial_.GetShader());
+
+	// ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’ã‚¹ãƒ­ãƒƒãƒˆ0ç•ªã‹ã‚‰é †ã«ã‚»ãƒƒãƒˆ
+	const auto& textures = pixelMaterial_.GetTextures();
+	int textureCount = static_cast<int>(textures.size());
+	for (int slot = 0; slot < textureCount; slot++)
+	{
+		SetUseTextureToShader(slot, textures[slot]);
+	}
+
+	// å®šæ•°ãƒãƒƒãƒ•ã‚¡
+	pixelMaterial_.GetConstantBuffer().Apply(DX_SHADERTYPE_PIXEL, CONST_BUF_SLOT::PS_USER);
+}
+
+void PixelRenderer::DrawMain(void)
+{
+	DrawPolygonIndexed2DToShader(vertexs_, NUM_VERTEX, indexes_, NUM_POLYGON);
+}
+
+void PixelRenderer::CleanUpShader(void)
+{
+	// ãƒ†ã‚¯ã‚¹ãƒãƒ£è§£é™¤
+	int textureCount = static_cast<int>(pixelMaterial_.GetTextures().size());
+	for (int slot = 0; slot < textureCount; slot++)
+	{
+		SetUseTextureToShader(slot, -1);
+	}
+
+	// ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼è§£é™¤
+	SetUsePixelShader(-1);
+}
+
+TEXADDRESS PixelRenderer::GetTextureAddress(void) const
+{
+	return pixelMaterial_.GetTextureAddress();
 }

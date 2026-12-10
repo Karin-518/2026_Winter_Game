@@ -19,6 +19,9 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Src\Renderer\RendererBase.cpp" />
+    <ClCompile Include="Src\Renderer\ShaderConstantBuffer.cpp" />
+    <ClCompile Include="Src\Renderer\ShaderUtility.cpp" />
     <ClCompile Include="Src\Renderer\ModelMaterial.cpp" />
     <ClCompile Include="Src\Renderer\ModelRenderer.cpp" />
     <ClCompile Include="Src\Renderer\PixelMaterial.cpp" />
@@ -95,6 +98,10 @@
     <ClCompile Include="Src\Object\Actor\Stage\StageDecoration.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Src\Renderer\RendererBase.h" />
+    <ClInclude Include="Src\Renderer\RendererTypes.h" />
+    <ClInclude Include="Src\Renderer\ShaderConstantBuffer.h" />
+    <ClInclude Include="Src\Renderer\ShaderUtility.h" />
     <ClInclude Include="Src\Renderer\ModelMaterial.h" />
     <ClInclude Include="Src\Renderer\ModelRenderer.h" />
     <ClInclude Include="Src\Renderer\PixelMaterial.h" />
@@ -187,6 +194,8 @@
     <ClInclude Include="Src\Object\Actor\Stage\StageDecoration.h" />
   </ItemGroup>
   <ItemGroup>
+    <FxCompile Include="Src\Shader\Model\stdModelPS.hlsl" />
+    <FxCompile Include="Src\Shader\Model\stdModelVS.hlsl" />
     <FxCompile Include="Src\Shader\PostEffect\vignette.hlsl">
       <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">4.0</ShaderModel>
       <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">4.0</ShaderModel>
@@ -204,6 +213,13 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Data\Shader\vignette.pso" />
+    <None Include="Src\Shader\Common\Pixel\PixelShader2DHeader.hlsli" />
+    <None Include="Src\Shader\Common\Pixel\PixelShader3DHeader.hlsli" />
+    <None Include="Src\Shader\Common\VertexToPixelHeader.hlsli" />
+    <None Include="Src\Shader\Common\Vertex\CommonShader3DHeader.hlsli" />
+    <None Include="Src\Shader\Common\Vertex\VertexInput.hlsli" />
+    <None Include="Src\Shader\Common\Vertex\VertexInputType.hlsli" />
+    <None Include="Src\Shader\Common\Vertex\VertexShader3DHeader.hlsli" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>16.0</VCProjectVersion>

@@ -1,101 +1,75 @@
-#pragma once
+ï»¿#pragma once
 #include <string>
-#include <vector>
 #include <map>
 #include <DxLib.h>
+#include "RendererTypes.h"
+#include "ShaderConstantBuffer.h"
 
 class ModelMaterial
 {
-
 public:
 
-	// İ’è‚Å‚«‚éÅ‘å‚ÌƒeƒNƒXƒ`ƒƒ‚Ì”
+	// è¨­å®šã§ãã‚‹æœ€å¤§ã®ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®æ•°
 	static constexpr int MAX_TEXTURES = 4;
 
-	// ƒeƒNƒXƒ`ƒƒƒAƒhƒŒƒXƒ^ƒCƒv
-	enum class TEXADDRESS
-	{
-		NONE = 0,
-		WRAP,
-		MIRROR,
-		CLAMP,
-		BORDER,
-		MAX
-	};
-
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	// shaderFileNameVS / PS      ï¼šã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ãƒ•ã‚¡ã‚¤ãƒ«å(Data/Shader/ ã‹ã‚‰ä¸‹)
+	// constBufFloat4SizeVS / PS  ï¼šå®šæ•°ãƒãƒƒãƒ•ã‚¡ã®ç¢ºä¿ã‚µã‚¤ã‚º(FLOAT4ã‚’ã„ãã¤ä½œã‚‹ã‹)
 	ModelMaterial(
-		std::string shaderFileNameVS, int constBufFloat4SizeVS,
-		std::string shaderFileNamePS, int constBufFloat4SizePS
-	);
+		const std::string& shaderFileNameVS, int constBufFloat4SizeVS,
+		const std::string& shaderFileNamePS, int constBufFloat4SizePS);
 
-	// ƒfƒXƒgƒ‰ƒNƒ^
 	~ModelMaterial(void);
 
-	// ’è”ƒoƒbƒtƒ@‚ğ’Ç‰Á
-	void AddConstBufVS(const FLOAT4& contBuf);
-	void AddConstBufPS(const FLOAT4& contBuf);
+	// ãƒãƒ³ãƒ‰ãƒ«ã‚’æŒã£ã¦ã„ã‚‹ã®ã§ã‚³ãƒ”ãƒ¼ç¦æ­¢
+	ModelMaterial(const ModelMaterial&) = delete;
+	ModelMaterial& operator=(const ModelMaterial&) = delete;
 
-	// ’è”ƒoƒbƒtƒ@‚ğXV
-	void SetConstBufVS(int idx, const FLOAT4& contBuf);
-	void SetConstBufPS(int idx, const FLOAT4& contBuf);
+	// å®šæ•°ãƒãƒƒãƒ•ã‚¡ã‚’è¿½åŠ 
+	void AddConstBufVS(const FLOAT4& constBuf);
+	void AddConstBufPS(const FLOAT4& constBuf);
 
-	// ƒeƒNƒXƒ`ƒƒ‚ğXV
-	void SetTextureBuf(int slot, int texDiffuse);
+	// å®šæ•°ãƒãƒƒãƒ•ã‚¡ã‚’æ›´æ–°
+	void SetConstBufVS(int idx, const FLOAT4& constBuf);
+	void SetConstBufPS(int idx, const FLOAT4& constBuf);
 
-	// ƒVƒF[ƒ_
-	int GetShaderVS(void) const;
-	int GetShaderPS(void) const;
+	// ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’è¨­å®š(slotï¼šHLSLã® register(tã€‡) ã®ç•ªå·)
+	void SetTextureBuf(int slot, int texture);
 
-	// ’è”ƒoƒbƒtƒ@ƒnƒ“ƒhƒ‹
-	int GetConstBufVS(void) const;
-	int GetConstBufPS(void) const;
+	// ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼
+	int GetShaderVS(void) const { return shaderVS_; }
+	int GetShaderPS(void) const { return shaderPS_; }
 
-	// ’è”ƒoƒbƒtƒ@
-	const std::vector<FLOAT4>& GetConstBufsVS(void) const;
-	const std::vector<FLOAT4>& GetConstBufsPS(void) const;
+	// å®šæ•°ãƒãƒƒãƒ•ã‚¡
+	const ShaderConstantBuffer& GetConstantBufferVS(void) const { return constBufVS_; }
+	const ShaderConstantBuffer& GetConstantBufferPS(void) const { return constBufPS_; }
 
-	// ‰æ‘œ
-	const std::map<int, int>& GetTextures(void) const;
+	// ãƒ†ã‚¯ã‚¹ãƒãƒ£(ã‚­ãƒ¼ï¼šã‚¹ãƒ­ãƒƒãƒˆç•ªå·ã€å€¤ï¼šç”»åƒãƒãƒ³ãƒ‰ãƒ«)
+	const std::map<int, int>& GetTextures(void) const { return textures_; }
 
-	// ƒeƒNƒXƒ`ƒƒƒAƒhƒŒƒX‚ğæ“¾
-	TEXADDRESS GetTextureAddress(void) const;
-
-	// ƒeƒNƒXƒ`ƒƒƒAƒhƒŒƒX‚ğİ’è
-	void SetTextureAddress(TEXADDRESS texA);
+	// ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚¢ãƒ‰ãƒ¬ã‚¹
+	TEXADDRESS GetTextureAddress(void) const { return texAddress_; }
+	void SetTextureAddress(TEXADDRESS texAddress) { texAddress_ = texAddress; }
 
 private:
 
-	// ’¸“_ƒVƒF[ƒ_
+	// ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®ãƒ•ã‚¡ã‚¤ãƒ«å(è­¦å‘Šç”¨)
+	std::string shaderFileNamePS_;
+
+	// é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼
 	int shaderVS_;
 
-	// ƒsƒNƒZƒ‹ƒVƒF[ƒ_
+	// ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼
 	int shaderPS_;
 
+	// é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ç”¨ã®å®šæ•°ãƒãƒƒãƒ•ã‚¡
+	ShaderConstantBuffer constBufVS_;
 
-	// ’¸“_’è”ƒoƒbƒtƒ@‚ÌŠm•ÛƒTƒCƒY(FLOAT4‚ğ‚¢‚­‚Âì‚é‚©)
-	int constBufFloat4SizeVS_;
+	// ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ç”¨ã®å®šæ•°ãƒãƒƒãƒ•ã‚¡
+	ShaderConstantBuffer constBufPS_;
 
-	// ’¸“_’è”ƒoƒbƒtƒ@ƒnƒ“ƒhƒ‹
-	int constBufVS_;
-
-	// ƒsƒNƒZƒ‹’è”ƒoƒbƒtƒ@‚ÌŠm•ÛƒTƒCƒY(FLOAT4‚ğ‚¢‚­‚Âì‚é‚©)
-	int constBufFloat4SizePS_;
-
-	// ƒsƒNƒZƒ‹’è”ƒoƒbƒtƒ@ƒnƒ“ƒhƒ‹
-	int constBufPS_;
-
-
-	// ƒeƒNƒXƒ`ƒƒƒAƒhƒŒƒX
+	// ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚¢ãƒ‰ãƒ¬ã‚¹
 	TEXADDRESS texAddress_;
 
-	// ’è”’è”ƒoƒbƒtƒ@
-	std::vector<FLOAT4> constBufsVS_;
-
-	// ƒsƒNƒZƒ‹’è”ƒoƒbƒtƒ@
-	std::vector<FLOAT4> constBufsPS_;
-
-	// ‰æ‘œ
+	// ãƒ†ã‚¯ã‚¹ãƒãƒ£
 	std::map<int, int> textures_;
-
 };
