@@ -24,6 +24,12 @@ public:
 	// 攻撃本体の間
 	bool UpdateActive(Boss& owner) override;
 
+	// 隙に入った時
+	void OnRecoveryStart(Boss& owner) override;
+
+	// 隙の間
+	void UpdateRecovery(Boss& owner) override;
+
 	SOUND_ID GetSignSoundID(void) const override;
 	SOUND_ID GetAttackSoundID(void) const override;
 
@@ -31,6 +37,9 @@ private:
 
 	// この攻撃で、もう火の玉を撃ったか
 	bool isShot_;
+
+	// 着地の土煙を出したか
+	bool isLanded_;
 
 	// アニメが撃つところまで進んでいたら撃つ
 	void TryShoot(Boss& owner);

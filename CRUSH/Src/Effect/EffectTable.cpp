@@ -12,5 +12,7 @@ namespace EffectTable
 		{ EFFECT_ID::MOUTH_FIRE_GROUND,{ ResourceManager::SRC::EFFECT_MOUTH_FIRE_GROUND, 120.0f } },
 		{ EFFECT_ID::PLAYER_HIT,{ ResourceManager::SRC::EFFECT_PLAYER_HIT, 250.0f } },
 		{ EFFECT_ID::PLAYER_DASH_DUST,{ ResourceManager::SRC::EFFECT_PLAYER_DASH_DUST, 50.0f } },
+		{ EFFECT_ID::PLAYER_DASH_DUST,{ ResourceManager::SRC::EFFECT_PLAYER_DASH_DUST, 50.0f } },
+		{ EFFECT_ID::BOSS_LAND_DUST,{ ResourceManager::SRC::EFFECT_BOSS_LAND_DUST, 150.0f } },
 	};
 }

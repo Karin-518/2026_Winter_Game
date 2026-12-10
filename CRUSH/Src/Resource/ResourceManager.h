@@ -85,6 +85,7 @@ public:
 		EFFECT_MOUTH_FIRE_GROUND,
 		EFFECT_PLAYER_HIT,
 		EFFECT_PLAYER_DASH_DUST,
+		EFFECT_BOSS_LAND_DUST,
 	};
 
 	// シングルトン（生成・取得・削除）

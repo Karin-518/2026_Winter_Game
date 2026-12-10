@@ -895,10 +895,10 @@ void Boss::InitAttackParam(void)
 	// 尻尾全体のカプセル
 	AttackHitVolume tailVolume;
 	tailVolume.startFrameName = "Tail_01";
-	tailVolume.endFrameName = "Tail_09";
-	tailVolume.radius = 80.0f;
+	tailVolume.endFrameName = "Tail_05";
+	tailVolume.radius = 60.0f;
 	tailVolume.activeStart = 24.0f;
-	tailVolume.activeEnd = 31.0f;
+	tailVolume.activeEnd = 30.0f;
 	tailRight.hitVolumes.push_back(tailVolume);
 
 	// 溜めと隙
@@ -915,6 +915,11 @@ void Boss::InitAttackParam(void)
 	tailLeft.damage = 10;
 	tailLeft.knockbackSide = KNOCKBACK_SIDE::RIGHT;
 
+	tailLeft.hitVolumes.push_back(tailVolume);
+
+	tailVolume.startFrameName = "Tail_05";
+	tailVolume.endFrameName = "Tail_09";
+	tailRight.hitVolumes.push_back(tailVolume);
 	tailLeft.hitVolumes.push_back(tailVolume);
 
 	// 溜めと隙

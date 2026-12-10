@@ -99,6 +99,7 @@ void ResourceManager::Init(void)
 	Register(SRC::EFFECT_MOUTH_FIRE_GROUND, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "MouthFire_Ground.efkefc");
 	Register(SRC::EFFECT_PLAYER_HIT, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "HitPlayer.efkefc");
 	Register(SRC::EFFECT_PLAYER_DASH_DUST, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "PlayerDashDust.efkefc");
+	Register(SRC::EFFECT_BOSS_LAND_DUST, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "BossLandDust.efkefc");
 }
 
 void ResourceManager::Release(void)

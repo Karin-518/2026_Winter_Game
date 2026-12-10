@@ -42,6 +42,7 @@ enum class SOUND_ID
 	SE_BOSS_EXPLOSION,
 	SE_BOSS_DAMAGE,
 	SE_BOSS_DEAD,
+	SE_BOSS_LAND,
 };
 
 // 読み込むシーン

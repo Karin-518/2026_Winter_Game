@@ -12,6 +12,7 @@ enum class EFFECT_ID
 	MOUTH_FIRE_GROUND,	// 火の玉を撃つ前の、口の炎(地上にいるとき)
 	PLAYER_HIT,			// ボスの攻撃がプレイヤーに当たったときのヒット火花
 	PLAYER_DASH_DUST,	// プレイヤーの足煙
+	BOSS_LAND_DUST,		// ボスの着地の土煙
 };
 
 // エフェクト1種類分の情報

@@ -55,6 +55,7 @@ namespace SoundTable_Game
 		{ SOUND_ID::SE_BOSS_EXPLOSION, { "Data/Audio/SE/Boss/SE_BOSS_EXPLOSION.mp3", 150} },
 		{ SOUND_ID::SE_BOSS_DAMAGE, { "Data/Audio/SE/Boss/SE_BOSS_DAMAGE.mp3", 250} },
 		{ SOUND_ID::SE_BOSS_DEAD, { "Data/Audio/SE/Boss/SE_BOSS_DEAD.mp3", 200} },
+		{ SOUND_ID::SE_BOSS_LAND, { "Data/Audio/SE/Boss/SE_BOSS_LAND.mp3", 200} },
 
 	};
 }

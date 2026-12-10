@@ -26,6 +26,12 @@ public:
 	// 攻撃本体の間
 	virtual bool UpdateActive(Boss& owner) = 0;
 
+	// 隙に入った時
+	virtual void OnRecoveryStart(Boss& owner) {}
+
+	// 隙の間
+	virtual void UpdateRecovery(Boss& owner) {}
+
 	// 予備動作の音
 	virtual SOUND_ID GetSignSoundID(void) const = 0;
 	

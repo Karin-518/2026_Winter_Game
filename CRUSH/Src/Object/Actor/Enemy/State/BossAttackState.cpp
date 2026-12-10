@@ -69,11 +69,15 @@ void BossAttackState::UpdateActive(Boss& owner)
 	// 隙のアニメを再生する
 	PlayRecoveryAnim(owner);
 
+	action_->OnRecoveryStart(owner);
+
 	ChangePhase(ATTACK_PHASE::RECOVERY);
 }
 
 BOSS_STATE BossAttackState::UpdateRecovery(Boss& owner)
 {
+	action_->UpdateRecovery(owner);
+
 	// 隙が終わっていなければ待つ
 	if (phaseFrame_ < owner.GetRecoveryFrame()) return BOSS_STATE::NONE;
 
