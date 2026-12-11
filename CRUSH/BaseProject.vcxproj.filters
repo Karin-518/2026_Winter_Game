@@ -219,9 +219,6 @@
     <ClCompile Include="Src\Effect\EffectManager.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Src\Shader\Shader.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
     <ClCompile Include="Src\Object\Common\HitStop\HitStop.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
@@ -274,6 +271,9 @@
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="Src\Renderer\RendererBase.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Renderer\PostProcess.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
   </ItemGroup>
@@ -500,9 +500,6 @@
     <ClInclude Include="Src\Effect\EffectManager.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Shader\Shader.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
     <ClInclude Include="Src\Object\Common\HitStop\HitStop.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
@@ -560,9 +557,12 @@
     <ClInclude Include="Src\Renderer\RendererBase.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
+    <ClInclude Include="Src\Renderer\PostProcess.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <FxCompile Include="Src\Shader\PostEffect\vignette.hlsl" />
+    <FxCompile Include="Src\Shader\PostEffect\PostProcess.hlsl" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Data\Shader\vignette.pso" />

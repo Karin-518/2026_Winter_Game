@@ -19,6 +19,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Src\Renderer\PostProcess.cpp" />
     <ClCompile Include="Src\Renderer\RendererBase.cpp" />
     <ClCompile Include="Src\Renderer\ShaderConstantBuffer.cpp" />
     <ClCompile Include="Src\Renderer\ShaderUtility.cpp" />
@@ -53,7 +54,6 @@
     <ClCompile Include="Src\Object\Collider\CollisionManager.cpp" />
     <ClCompile Include="Src\Object\Actor\Enemy\ColliderPart.cpp" />
     <ClCompile Include="Src\Object\Collider\Hurtbox.cpp" />
-    <ClCompile Include="Src\Shader\Shader.cpp" />
     <ClCompile Include="Src\Scene\Confirm\ConfirmScene.cpp" />
     <ClCompile Include="Src\Object\Actor\Enemy\State\BossAttackState.cpp" />
     <ClCompile Include="Src\Object\Actor\Enemy\State\BossIdleState.cpp" />
@@ -98,6 +98,7 @@
     <ClCompile Include="Src\Object\Actor\Stage\StageDecoration.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Src\Renderer\PostProcess.h" />
     <ClInclude Include="Src\Renderer\RendererBase.h" />
     <ClInclude Include="Src\Renderer\RendererTypes.h" />
     <ClInclude Include="Src\Renderer\ShaderConstantBuffer.h" />
@@ -141,7 +142,6 @@
     <ClInclude Include="Src\Object\Actor\Enemy\ColliderPart.h" />
     <ClInclude Include="Src\Object\Actor\Enemy\BossPart.h" />
     <ClInclude Include="Src\Object\Collider\Hurtbox.h" />
-    <ClInclude Include="Src\Shader\Shader.h" />
     <ClInclude Include="Src\Scene\Confirm\ConfirmScene.h" />
     <ClInclude Include="Src\Object\Actor\Enemy\State\BossAttackState.h" />
     <ClInclude Include="Src\Object\Actor\Enemy\State\BossIdleState.h" />
@@ -194,7 +194,7 @@
     <ClInclude Include="Src\Object\Actor\Stage\StageDecoration.h" />
   </ItemGroup>
   <ItemGroup>
-    <FxCompile Include="Src\Shader\PostEffect\vignette.hlsl">
+    <FxCompile Include="Src\Shader\PostEffect\PostProcess.hlsl">
       <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">4.0</ShaderModel>
       <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">4.0</ShaderModel>
       <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">4.0</ShaderModel>

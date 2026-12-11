@@ -9,6 +9,7 @@ class Player;
 class Boss;
 class HitStop;
 class SkyDome;
+class PostProcess;
 
 class GameScene : public SceneBase
 {
@@ -69,6 +70,21 @@ private:
 
 	// 攻撃と食らい判定の当たり
 	CollisionManager collisionManager_;
+
+	// 3D用の画面
+	int screen3D_;
+
+	// ポストエフェクト
+	PostProcess* postProcess_;
+
+	// 3Dを描く
+	void Draw3D(void);
+
+	// UIを描く
+	void DrawUI(void);
+
+	// 被弾中はビネットを強くする
+	void UpdateDamageVignette(void);
 
 	// ステージの当たり判定を、アクターとカメラに登録する
 	void RegisterStageCollider(void);

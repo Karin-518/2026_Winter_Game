@@ -7,7 +7,6 @@
 #include "../../../Camera/Camera.h"
 #include "../../../Resource/ResourceManager.h"
 #include "../../../Scene/SceneManager.h"
-#include "../../../Shader/Shader.h"
 #include "../../Common/AnimationController/AnimationController.h"
 #include "../../Common/Attack/HitInfo.h"
 #include "../../Common/HitStop/HitStop.h"
@@ -230,9 +229,6 @@ bool Player::OnHit(const HitInfo& hitInfo)
 	// 当たった位置に火花を出す
 	EffectManager::GetInstance()->Play(EFFECT_ID::PLAYER_HIT, hitInfo.hitPos);
 
-	SceneManager::GetInstance()->GetShader()->
-		SetVignettePower(Shader::DAMAGE_VIGNETTE_POWER);
-
 	// 倒れたら、のけぞらない
 	if (health_.IsDead()) return true;
 
@@ -272,10 +268,13 @@ void Player::StartStanding(void)
 	animationController_->Play(static_cast<int>(ANIM_TYPE::STANDING), playParam);
 }
 
-void Player::EndDamageVignette(void)
+bool Player::IsDamaged(void) const
 {
-	SceneManager::GetInstance()->GetShader()->
-		SetVignettePower(Shader::DEFAULT_VIGNETTE_POWER);
+	PLAYER_STATE stateId = state_.GetStateId();
+
+	if (stateId == PLAYER_STATE::HIT) return true;
+	if (stateId == PLAYER_STATE::KNOCKBACK) return true;
+	return stateId == PLAYER_STATE::DEAD;
 }
 
 void Player::ConsumeSprintStamina(void)

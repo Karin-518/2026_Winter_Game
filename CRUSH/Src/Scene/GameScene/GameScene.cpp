@@ -9,14 +9,21 @@
 #include "../../Object/Actor/Stage/Stage.h"
 #include "../../Object/Common/HitStop/HitStop.h"
 #include "../../Object/Actor/SkyDome/SkyDome.h"
+#include "../../Renderer/PostProcess.h"
 #include "../SceneManager.h"
 #include "../PauseScene/PauseScene.h"
 #include "../TitleScene/TitleScene.h"
 #include "../GameOver/GameOver.h"
 #include "../GameClear/GameClear.h"
-#include "../../Shader/Shader.h"
 
 #include "GameScene.h"
+
+namespace
+{
+	// 部ネットの強さ
+	constexpr float NORMAL_VIGNETTE_POWER = 0.0f;
+	constexpr float DAMAGE_VIGNETTE_POWER = 0.3f;
+}
 
 GameScene::GameScene(void)
 	:
@@ -25,7 +32,9 @@ GameScene::GameScene(void)
 	player_(nullptr),
 	boss_(nullptr),
 	hitStop_(nullptr),
-	skyDome_(nullptr)
+	skyDome_(nullptr),
+	screen3D_(-1),
+	postProcess_(nullptr)
 {
 }
 
@@ -47,6 +56,7 @@ void GameScene::Init(void)
 	// ボス初期化
 	boss_->Init();
 
+	// スカイドームの初期化
 	skyDome_->Init();
 }
 
@@ -56,12 +66,12 @@ void GameScene::Load(void)
 	AudioManager::GetInstance()->LoadSceneSound(LoadScene::GAME);
 
 	// 生成処理
-	camera_ = new Camera();				// カメラの生成
-	hitStop_ = new HitStop();
-	stage_ = new Stage();				// ステージの生成
-	player_ = new Player(camera_, hitStop_);		// プレイヤーの生成
-	boss_ = new Boss(player_, hitStop_);			// 敵の生成
-	skyDome_ = new SkyDome();
+	camera_ = new Camera();						// カメラの生成
+	hitStop_ = new HitStop();					// ヒットストップの生成
+	stage_ = new Stage();						// ステージの生成
+	player_ = new Player(camera_, hitStop_);	// プレイヤーの生成
+	boss_ = new Boss(player_, hitStop_);		// 敵の生成
+	skyDome_ = new SkyDome();					// スカイドームの生成
 
 	// カメラモード変更
 	camera_->SetFollow(player_);
@@ -77,6 +87,7 @@ void GameScene::Load(void)
 	// ボスの読み込み
 	boss_->Load();
 
+	// スカイドームの読み込み
 	skyDome_->Load();
 }
 
@@ -137,6 +148,7 @@ void GameScene::LoadEnd(void)
 	staminaBarParam.useTrail = false;	// スタミナは減った分を残さない
 	playerStaminaBar_.Init(staminaBarParam);
 
+	// スカイドームの初期化
 	skyDome_->LoadEnd();
 
 	// ステージの当たり判定ができた後に登録する
@@ -152,6 +164,10 @@ void GameScene::LoadEnd(void)
 
 	// エフェクトの読み込み
 	EffectManager::GetInstance()->Load();
+
+	// 3D用の画面とポストエフェクト
+	screen3D_ = MakeScreen(Application::SCREEN_SIZE_X, Application::SCREEN_SIZE_Y, false);
+	postProcess_ = new PostProcess();
 }
 
 void GameScene::Update(void)
@@ -193,18 +209,22 @@ void GameScene::Update(void)
 	// プレイヤー更新
 	player_->Update();
 
+	// ビネット
+	UpdateDamageVignette();
+	postProcess_->Update();
+
 	// ボス更新
 	boss_->Update();
 
+	// スカイドームの更新
 	skyDome_->Update();
 
 	// 攻撃の命中
 	collisionManager_.Update();
 
+	// UIの更新
 	playerHpBar_.Update(player_->GetHealth().GetHpGauge().GetRate());
-
 	bossHpBar_.Update(boss_->GetHealth().GetHpGauge().GetRate());
-
 	playerStaminaBar_.Update(player_->GetStaminaGauge().GetRate());
 
 	// カメラの更新
@@ -216,36 +236,19 @@ void GameScene::Update(void)
 
 void GameScene::Draw(void)
 {
-	// カメラの描画更新
-	camera_->SetBeforeDraw();
+	// 3D用の画面に描く
+	Draw3D();
 
-	// ステージ描画
-	stage_->Draw();
+	// 裏画面にエフェクトをかけて描く
+	SetDrawScreen(DX_SCREEN_BACK);
+	postProcess_->Draw(screen3D_);
 
-	// プレイヤー描画
-	player_->Draw();
-
-	// ボス描画
-	boss_->Draw();
-
-	skyDome_->Draw();
-
-	// エフェクトの描画
-	EffectManager::GetInstance()->Draw();
-
-	// デバッグ描画
-	camera_->DrawDebug();
-
-	playerHpBar_.Draw();
-	playerStaminaBar_.Draw();
-	bossHpBar_.Draw();
-	DrawString(250, 570, "BOSS", 0xffffff);
+	// UIを描く（UIにエフェクトはかけない）
+	DrawUI();
 }
 
 void GameScene::Release(void)
 {
-	SceneManager::GetInstance()->GetShader()->SetVignettePower(Shader::DEFAULT_VIGNETTE_POWER);
-
 	// 再生中のエフェクトを止める
 	EffectManager::GetInstance()->StopAll();
 
@@ -272,12 +275,65 @@ void GameScene::Release(void)
 	delete camera_;
 	camera_ = nullptr;
 
+	// スカイドームの解放
 	skyDome_->Release();
 	delete skyDome_;
 	skyDome_ = nullptr;
 
+	// ポストエフェクトと3D用の画面の解放
+	delete postProcess_;
+	postProcess_ = nullptr;
+	DeleteGraph(screen3D_);
+	screen3D_ = -1;
+
 	// 音の解放
 	AudioManager::GetInstance()->DeleteSceneSound(LoadScene::GAME);
+}
+
+void GameScene::Draw3D(void)
+{
+	SetDrawScreen(screen3D_);
+	ClearDrawScreen();
+
+	// カメラの描画更新
+	camera_->SetBeforeDraw();
+
+	// ステージ描画
+	stage_->Draw();
+
+	// プレイヤー描画
+	player_->Draw();
+
+	// ボス描画
+	boss_->Draw();
+
+	// スカイドーム描画
+	skyDome_->Draw();
+
+	// エフェクトの描画
+	EffectManager::GetInstance()->Draw();
+
+	// デバッグ描画
+	camera_->DrawDebug();
+}
+
+void GameScene::DrawUI(void)
+{
+	playerHpBar_.Draw();
+	playerStaminaBar_.Draw();
+	bossHpBar_.Draw();
+	DrawString(250, 570, "BOSS", 0xffffff);
+}
+
+void GameScene::UpdateDamageVignette(void)
+{
+	if (player_->IsDamaged())
+	{
+		postProcess_->SetVignettePower(DAMAGE_VIGNETTE_POWER);
+		return;
+	}
+
+	postProcess_->SetVignettePower(NORMAL_VIGNETTE_POWER);
 }
 
 void GameScene::RegisterStageCollider(void)

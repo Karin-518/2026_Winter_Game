@@ -106,8 +106,8 @@ public:
 	// 吹き飛ばされて倒れているか
 	bool IsPlayerKnockedDown(void) const { return state_.GetStateId() == PLAYER_STATE::KNOCKBACK; }
 
-	// 被弾のビネットを通常に戻す
-	void EndDamageVignette(void);
+	// 被弾演出中か
+	bool IsDamaged(void) const;
 
 	// スタミナの取得
 	const Gauge& GetStaminaGauge(void) const { return staminaGauge_; }
