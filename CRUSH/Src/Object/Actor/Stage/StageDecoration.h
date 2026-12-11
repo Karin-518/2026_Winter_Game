@@ -2,6 +2,8 @@
 #include <string>
 #include <vector>
 #include <DxLib.h>
+#include "../../../Renderer/ModelMaterial.h"
+#include "../../../Renderer/ModelRenderer.h"
 
 class StageDecoration
 {
@@ -33,6 +35,12 @@ private:
 
 	// 複製したモデルハンドルの一覧
 	std::vector<Instance> instances_;
+
+	// マテリアル
+	ModelMaterial plantMaterial_;
+
+	// レンダラー
+	ModelRenderer plantRenderer_;
 
 	// 取得したモデルを複製して置く
 	void CreateInstance(const std::string& name, const VECTOR& pos, float rotationY, float scale);

@@ -298,6 +298,9 @@ void GameScene::Draw3D(void)
 	// カメラの描画更新
 	camera_->SetBeforeDraw();
 
+	// スカイドーム描画
+	skyDome_->Draw();
+
 	// ステージ描画
 	stage_->Draw();
 
@@ -306,9 +309,6 @@ void GameScene::Draw3D(void)
 
 	// ボス描画
 	boss_->Draw();
-
-	// スカイドーム描画
-	skyDome_->Draw();
 
 	// エフェクトの描画
 	EffectManager::GetInstance()->Draw();

@@ -25,7 +25,17 @@ static const std::map<std::string, ResourceManager::SRC> MODEL_NAME_TO_SRC =
 	{ "Tree_B", ResourceManager::SRC::STAGE_TREE_B },
 };
 
+namespace
+{
+	// シェーダーファイル名
+	const std::string PLANT_VS = "PlantVS.vso";
+	const std::string PLANT_PS = "PlantPS.pso";
+}
+
 StageDecoration::StageDecoration(void)
+	:
+	plantMaterial_(PLANT_VS, 0, PLANT_PS, 0),
+	plantRenderer_(plantMaterial_)
 {
 }
 
@@ -70,7 +80,7 @@ void StageDecoration::Draw(void)
 	{
 		// 元のモデルを、この配置の位置に動かしてから描く
 		MV1SetMatrix(instance.modelId, instance.matrix);
-		MV1DrawModel(instance.modelId);
+		plantRenderer_.Draw(instance.modelId);
 	}
 }
 

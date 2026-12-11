@@ -1,14 +1,21 @@
 ﻿#include "ModelRenderer.h"
 
-ModelRenderer::ModelRenderer(int& modelId, ModelMaterial& modelMaterial)
+ModelRenderer::ModelRenderer(ModelMaterial& modelMaterial)
 	:
-	modelId_(modelId),
+	drawModelId_(-1),
 	modelMaterial_(modelMaterial)
 {
 }
 
 ModelRenderer::~ModelRenderer(void)
 {
+}
+
+void ModelRenderer::Draw(int modelId)
+{
+	drawModelId_ = modelId;
+
+	RendererBase::Draw();
 }
 
 void ModelRenderer::SetUpShader(void)
@@ -28,7 +35,7 @@ void ModelRenderer::SetUpShader(void)
 
 void ModelRenderer::DrawMain(void)
 {
-	MV1DrawModel(modelId_);
+	MV1DrawModel(drawModelId_);
 }
 
 void ModelRenderer::CleanUpShader(void)

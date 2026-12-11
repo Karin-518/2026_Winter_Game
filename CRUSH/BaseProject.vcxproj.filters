@@ -563,6 +563,8 @@
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="Src\Shader\PostEffect\PostProcess.hlsl" />
+    <FxCompile Include="Src\Shader\Model\PlantVS.hlsl" />
+    <FxCompile Include="Src\Shader\Model\PlantPS.hlsl" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Data\Shader\vignette.pso" />
