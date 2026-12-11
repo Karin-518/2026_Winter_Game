@@ -86,6 +86,9 @@ private:
 	// 被弾中はビネットを強くする
 	void UpdateDamageVignette(void);
 
+	// 3D用の画面を小数形式で作る
+	void CreateScreen3D(void);
+
 	// ステージの当たり判定を、アクターとカメラに登録する
 	void RegisterStageCollider(void);
 

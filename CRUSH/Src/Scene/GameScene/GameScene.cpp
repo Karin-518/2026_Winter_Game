@@ -20,7 +20,7 @@
 
 namespace
 {
-	// 部ネットの強さ
+	// ビネットの強さ
 	constexpr float NORMAL_VIGNETTE_POWER = 0.0f;
 	constexpr float DAMAGE_VIGNETTE_POWER = 0.3f;
 }
@@ -166,7 +166,7 @@ void GameScene::LoadEnd(void)
 	EffectManager::GetInstance()->Load();
 
 	// 3D用の画面とポストエフェクト
-	screen3D_ = MakeScreen(Application::SCREEN_SIZE_X, Application::SCREEN_SIZE_Y, false);
+	CreateScreen3D();
 	postProcess_ = new PostProcess();
 }
 
@@ -334,6 +334,24 @@ void GameScene::UpdateDamageVignette(void)
 	}
 
 	postProcess_->SetVignettePower(NORMAL_VIGNETTE_POWER);
+}
+
+void GameScene::CreateScreen3D(void)
+{
+	// 今の設定を覚えておく
+	int prevFloatFlag = GetDrawValidFloatTypeGraphCreateFlag();
+	int prevChannelNum = GetCreateDrawValidGraphChannelNum();
+	int prevBitDepth = GetCreateGraphChannelBitDepth();
+
+	SetDrawValidFloatTypeGraphCreateFlag(TRUE);
+	SetCreateDrawValidGraphChannelNum(4);
+	SetCreateGraphChannelBitDepth(16);
+
+	screen3D_ = MakeScreen(Application::SCREEN_SIZE_X, Application::SCREEN_SIZE_Y, false);
+
+	SetDrawValidFloatTypeGraphCreateFlag(prevFloatFlag);
+	SetCreateDrawValidGraphChannelNum(prevChannelNum);
+	SetCreateGraphChannelBitDepth(prevBitDepth);
 }
 
 void GameScene::RegisterStageCollider(void)

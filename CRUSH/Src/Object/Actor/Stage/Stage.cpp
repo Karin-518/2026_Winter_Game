@@ -170,8 +170,9 @@ void Stage::Draw(void)
 	MV1DrawModel(modelId_);
 
 	// 装飾の描画
-	//decoration_.Draw();
+	decoration_.Draw();
 
+#ifdef _DEBUG
 	// 移動範囲のデバッグ表示
 	const float step = DX_PI_F * 2.0f / AREA_DEBUG_DIV_NUM;
 	for (int i = 0; i < AREA_DEBUG_DIV_NUM; i++)
@@ -182,6 +183,7 @@ void Stage::Draw(void)
 		VECTOR p1 = { areaCenter_.x + sinf(a1) * areaRadius_, pos_.y + AREA_DEBUG_HEIGHT, areaCenter_.z + cosf(a1) * areaRadius_ };
 		DrawLine3D(p0, p1, AREA_DEBUG_COLOR);
 	}
+#endif //_DEBUG
 }
 
 void Stage::Release(void)
