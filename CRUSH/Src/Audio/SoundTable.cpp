@@ -40,6 +40,7 @@ namespace SoundTable_Game
 		{ SOUND_ID::SE_PLAYER_DODGE, { "Data/Audio/SE/Player/SE_PLAYER_DODGE.mp3", 100} },
 		{ SOUND_ID::SE_PLAYER_LOCK_ON, { "Data/Audio/SE/Player/SE_PLAYER_LOCK_ON.mp3", 150} },
 		{ SOUND_ID::SE_PLAYER_CAMERA_RESET, { "Data/Audio/SE/Player/SE_PLAYER_CAMERA_RESET.mp3", 100} },
+		{ SOUND_ID::SE_PLAYER_GROUND_IMPACT, { "Data/Audio/SE/Player/SE_PLAYER_GROUND_IMPACT.mp3", 100} },
 
 		// 敵音
 		{ SOUND_ID::SE_BOSS_ROAR, { "Data/Audio/SE/Boss/SE_BOSS_ROAR.mp3", 150} },

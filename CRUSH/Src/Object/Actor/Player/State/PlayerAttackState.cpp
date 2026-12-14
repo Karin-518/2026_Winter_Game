@@ -1,5 +1,6 @@
 ﻿#include "../../../../Input/InputManager.h"
 #include "../../../../Effect/EffectManager.h"
+#include "../../../../Audio/AudioManager.h"
 #include "../../../Common/AnimationController/AnimationController.h"
 #include "../../../Common/Attack/AttackParam.h"
 #include "../Player.h"
@@ -54,6 +55,7 @@ PLAYER_STATE PlayerAttackState::Update(Player& owner)
 
 	// 剣の刃先が当たる地面にエフェクトを出す
 	EffectManager::GetInstance()->Play(EFFECT_ID::GROUND_IMPACT, owner.GetWeapon().GetBladeTipPos());
+	AudioManager::GetInstance()->PlaySE(SOUND_ID::SE_PLAYER_GROUND_IMPACT);
 	isGroundImpact_ = true;
 
 	// 何もなければ、切り替えない
