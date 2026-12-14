@@ -92,7 +92,7 @@ namespace
 	// 火の玉を出す口のフレーム名
 	constexpr const char* MOUTH_FRAME_NAME = "Jaw";
 
-	// 口の炎を出す、口の両端の位置（Jawボーンから見たずらし量。ボーンと一緒に回る）
+	// 口の炎を出す、口の両端の位置
 	// 左右で X の符号だけ逆にしている
 	const VECTOR MOUTH_FIRE_LOCAL_OFFSETS[] =
 	{
@@ -109,35 +109,37 @@ namespace
 	// ヒットストップのフレーム数
 	constexpr int HIT_STOP_FRAME = 5;
 
+	// 怯みゲージの最大値
 	constexpr float FLINCH_GAUGE_MAX = 100.0f;
-	// 怯みゲージが自然に減る量（1秒で3。満タンから空まで約33秒）
+
+	// 怯みゲージが自然に減る量
 	constexpr float FLINCH_DECAY_PER_FRAME = -0.05f;
 
 	// 最後に当ててから、怯みゲージが減り始めるまでのフレーム数（3秒）
-	constexpr int   FLINCH_DECAY_WAIT = 180;
+	constexpr int FLINCH_DECAY_WAIT = 180;
 
 	// 傷口に当てたときのダメージ倍率
 	constexpr float WOUND_DAMAGE_RATE = 1.5f;
 
-	// 怒りゲージの最大値（受けたダメージの合計がこれに達すると怒る）
+	// 怒りゲージの最大値
 	constexpr float RAGE_GAUGE_MAX = 300.0f;
 
-	// 怒りが続くフレーム数（60fpsで30秒）
+	// 怒りが続くフレーム数
 	constexpr int RAGE_DURATION_FRAME = 60 * 30;
 
-	// 怒り中の溜めの速さの倍率（溜めのアニメを速くして、溜めを短くする）
+	// 怒り中の溜めの速さの倍率
 	constexpr float RAGE_WINDUP_SPEED_RATE = 1.5f;
 
-	// 怒り中の怯みゲージの溜まりやすさ（1.0で怒っていないときと同じ）
+	// 怒り中の怯みゲージの溜まりやすさ
 	constexpr float RAGE_FLINCH_RATE = 1.0f;
 
-	// 怒り中の体の色（白いほど元の色。赤以外を下げて赤っぽくする）
+	// 怒り中の体の色
 	constexpr COLOR_F RAGE_BODY_COLOR = { 1.0f, 0.6f, 0.6f, 1.0f };
 
 	// 体の色が変わりきるまでのフレーム数
 	constexpr float RAGE_TINT_FRAME = 30.0f;
 
-	// 怒り中の1回目の攻撃の隙の長さの倍率（2回目は元の隙のまま）
+	// 怒り中の1回目の攻撃の隙の長さの倍率
 	constexpr float RAGE_CHAIN_RECOVERY_RATE = 0.25f;
 }
 
@@ -358,7 +360,7 @@ bool Boss::OnHit(const HitInfo& hitInfo)
 	if (!health_.IsDead())
 	{
 		// 怒りゲージは、受けたダメージで溜める
-		// 怯みより先に溜める（同じ一撃で怯んだら、怯みの方で怒りを解除するため）
+		// 怯みより先に溜める
 		AddRageDamage(static_cast<float>(damage));
 
 		// 部位のゲージは今までどおり、上げる前のダメージで調整する

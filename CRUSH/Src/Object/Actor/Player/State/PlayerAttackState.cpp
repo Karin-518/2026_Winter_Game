@@ -1,4 +1,5 @@
 ﻿#include "../../../../Input/InputManager.h"
+#include "../../../../Effect/EffectManager.h"
 #include "../../../Common/AnimationController/AnimationController.h"
 #include "../../../Common/Attack/AttackParam.h"
 #include "../Player.h"
@@ -9,11 +10,16 @@ namespace
 {
 	// 先行入力を受け付け始める、アニメの進み具合（0.0〜1.0）
 	constexpr float BUFFER_START_RATE = 0.0f;
+
+	// 三段目の攻撃が地面に触れるところ
+	constexpr float ATTACK_3_DUST_ANIM_RATE = 0.6f;
 }
 
 void PlayerAttackState::Enter(Player& owner)
 {
 	Start(owner, PLAYER_ATTACK_ID::SLASH_1);
+
+	isGroundImpact_ = false;
 }
 
 PLAYER_STATE PlayerAttackState::Update(Player& owner)
@@ -40,6 +46,15 @@ PLAYER_STATE PlayerAttackState::Update(Player& owner)
 	{
 		return PLAYER_STATE::IDLE;
 	}
+
+	// ATTACK_3_DUST_ANIM_RATEより小さいならreturn
+	if (attackId_ != PLAYER_ATTACK_ID::SLASH_3) return PLAYER_STATE::NONE;
+	if (isGroundImpact_) return PLAYER_STATE::NONE;
+	if (owner.GetAnimationController()->GetRate() < ATTACK_3_DUST_ANIM_RATE) return PLAYER_STATE::NONE;
+
+	// 剣の刃先が当たる地面にエフェクトを出す
+	EffectManager::GetInstance()->Play(EFFECT_ID::GROUND_IMPACT, owner.GetWeapon().GetBladeTipPos());
+	isGroundImpact_ = true;
 
 	// 何もなければ、切り替えない
 	return PLAYER_STATE::NONE;

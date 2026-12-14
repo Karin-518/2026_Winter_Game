@@ -23,6 +23,9 @@ private:
 	// 次の攻撃の入力を受け付けたか（先行入力）
 	bool isBuffered_ = false;
 
+	// 地面のエフェクトを出したか
+	bool isGroundImpact_ = false;
+
 	// 攻撃を始める
 	void Start(Player& owner, PLAYER_ATTACK_ID id);
 

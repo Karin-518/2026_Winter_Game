@@ -118,6 +118,9 @@ public:
 	// ダッシュ中のスタミナを減らす
 	void ConsumeSprintStamina(void);
 
+	// プレイヤーの武器の取得
+	const PlayerWeapon& GetWeapon(void) const { return weapon_; }
+
 protected:
 
 	// リソースロード

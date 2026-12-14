@@ -101,6 +101,7 @@ void ResourceManager::Init(void)
 	Register(SRC::EFFECT_PLAYER_DASH_DUST, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "PlayerDashDust.efkefc");
 	Register(SRC::EFFECT_BOSS_LAND_DUST, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "BossLandDust.efkefc");
 	Register(SRC::EFFECT_BOSS_TAKEOFF_DUST, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "BossTakeoffDust.efkefc");
+	Register(SRC::EFFECT_GROUND_IMPACT, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "GroundImpact.efkefc");
 }
 
 void ResourceManager::Release(void)

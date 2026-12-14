@@ -14,6 +14,7 @@ enum class EFFECT_ID
 	PLAYER_DASH_DUST,	// プレイヤーの足煙
 	BOSS_LAND_DUST,		// ボスの着地の土煙
 	BOSS_TAKEOFF_DUST,	// ボスの飛び立ちの土煙
+	GROUND_IMPACT,		// プレイヤーの3段目の攻撃が地面についたとき
 };
 
 // エフェクト1種類分の情報
