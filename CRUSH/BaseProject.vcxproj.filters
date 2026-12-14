@@ -565,6 +565,10 @@
     <FxCompile Include="Src\Shader\PostEffect\PostProcess.hlsl" />
     <FxCompile Include="Src\Shader\Model\PlantVS.hlsl" />
     <FxCompile Include="Src\Shader\Model\PlantPS.hlsl" />
+    <FxCompile Include="Src\Shader\Model\SkinMesh4FrameVS.hlsl" />
+    <FxCompile Include="Src\Shader\Model\SkinMesh8FrameVS.hlsl" />
+    <FxCompile Include="Src\Shader\Model\SkinMeshNmap4FrameVS.hlsl" />
+    <FxCompile Include="Src\Shader\Model\SkinMeshNmap8FrameVS.hlsl" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Data\Shader\vignette.pso" />
@@ -575,5 +579,6 @@
     <None Include="Src\Shader\Common\Vertex\VertexInputType.hlsli" />
     <None Include="Src\Shader\Common\Vertex\VertexShader3DHeader.hlsli" />
     <None Include="Src\Shader\Common\VertexToPixelHeader.hlsli" />
+    <None Include="Src\Shader\Model\SkinMeshVS.hlsli" />
   </ItemGroup>
 </Project>

@@ -382,6 +382,9 @@ void Player::InitAnimation(void)
 
 void Player::InitPost(void)
 {
+	// スキンメッシュ用のシェーダーを準備
+	InitSkinMeshShader();
+
 	// ステートの追加
 	state_.Register(PLAYER_STATE::IDLE, std::make_unique<PlayerIdleState>());
 	state_.Register(PLAYER_STATE::MOVE, std::make_unique<PlayerMoveState>());
@@ -440,7 +443,7 @@ void Player::UpdateStamina(void)
 void Player::InitAttackParam(void)
 {
 	AttackParam& slash1 = attackParams_[static_cast<int>(PLAYER_ATTACK_ID::SLASH_1)];
-	slash1.damage = 20;
+	slash1.damage = 30;
 	slash1.animType = static_cast<int>(ANIM_TYPE::ATTACK_1);
 
 	// 剣のカプセル
@@ -451,7 +454,7 @@ void Player::InitAttackParam(void)
 	slash1.hitVolumes.push_back(swordVolume);
 
 	AttackParam& slash2 = attackParams_[static_cast<int>(PLAYER_ATTACK_ID::SLASH_2)];
-	slash2.damage = 25;
+	slash2.damage = 35;
 	slash2.animType = static_cast<int>(ANIM_TYPE::ATTACK_2);
 
 	// 剣のカプセル（判定の区間は、Attack2 のアニメに合わせて調整する）
@@ -462,7 +465,7 @@ void Player::InitAttackParam(void)
 	slash2.hitVolumes.push_back(swordVolume2);
 
 	AttackParam& slash3 = attackParams_[static_cast<int>(PLAYER_ATTACK_ID::SLASH_3)];
-	slash3.damage = 35;
+	slash3.damage = 45;
 	slash3.animType = static_cast<int>(ANIM_TYPE::ATTACK_3);
 
 	// 剣のカプセル（判定の区間は、Attack3 のアニメに合わせて調整する）
@@ -498,7 +501,7 @@ void Player::FaceInputDir(void)
 {
 	VECTOR dir = CalcInputDir();
 
-	// ??がなければ、今の向きのまま
+	// 向きがなければ、今の向きのまま
 	if (Math::EqualsVZero(dir)) return;
 
 	// 移動の補間の基準もそろえておく

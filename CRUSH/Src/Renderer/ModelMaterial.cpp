@@ -11,12 +11,24 @@ ModelMaterial::ModelMaterial(
 	constBufVS_(constBufFloat4SizeVS, shaderFileNameVS),
 	constBufPS_(constBufFloat4SizePS, shaderFileNamePS),
 	texAddress_(TEXADDRESS::CLAMP),
-	textures_()
+	textures_(),
+	shaderVSByType_()
 {
 }
 
 ModelMaterial::~ModelMaterial(void)
 {
+	// 型ごとの頂点シェーダーを解放
+	for (const auto& pair : shaderVSByType_)
+	{
+		// pair.first：頂点の型、pair.second：頂点シェーダーのハンドル
+		if (pair.second != -1)
+		{
+			DeleteShader(pair.second);
+		}
+	}
+	shaderVSByType_.clear();
+
 	if (shaderVS_ != -1)
 	{
 		DeleteShader(shaderVS_);
@@ -60,4 +72,36 @@ void ModelMaterial::SetTextureBuf(int slot, int texture)
 
 	// 追加・上書きどちらもこれでOK
 	textures_[slot] = texture;
+}
+
+void ModelMaterial::AddShaderVS(int vertexType, const std::string& shaderFileName)
+{
+	// 読み込み
+	int shaderHandle = ShaderUtility::LoadVertex(shaderFileName);
+	if (shaderHandle == -1)
+	{
+		return;
+	}
+
+	// 同じ型がもう登録されていたら、古い方を解放してから上書きする
+	auto registered = shaderVSByType_.find(vertexType);
+	if (registered != shaderVSByType_.end())
+	{
+		DeleteShader(registered->second);
+	}
+
+	shaderVSByType_[vertexType] = shaderHandle;
+}
+
+int ModelMaterial::GetShaderVS(int vertexType) const
+{
+	auto registered = shaderVSByType_.find(vertexType);
+
+	// 登録されていない型なら、型の指定なしの頂点シェーダーを使う
+	if (registered == shaderVSByType_.end())
+	{
+		return shaderVS_;
+	}
+
+	return registered->second;
 }

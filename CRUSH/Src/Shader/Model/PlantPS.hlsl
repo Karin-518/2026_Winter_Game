@@ -3,7 +3,7 @@
 #include "../Common/Pixel/PixelShader3DHeader.hlsli"
 
 // ‚±‚ê‚æ‚è“§–¾‚ÈƒsƒNƒZƒ‹‚Í•`‚©‚È‚¢
-static const float ALPHA_CLIP_THRESHOLD = 0.5f;
+static const float ALPHA_CLIP_THRESHOLD = 0.3f;
 
 PS_OUTPUT main(PS_INPUT input) : SV_TARGET
 {

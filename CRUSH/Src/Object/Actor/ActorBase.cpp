@@ -3,6 +3,8 @@
 #include "../../Application.h"
 #include "../../Common/Math/Math.h"
 #include "../../Common/Math/MatrixUtility.h"
+#include "../../Renderer/ModelMaterial.h"
+#include "../../Renderer/ModelRenderer.h"
 #include "../Common/AnimationController/AnimationController.h"
 #include "../Collider/Line/ColliderLine.h"
 #include "../Collider/Capsule/ColliderCapsule.h"
@@ -19,6 +21,18 @@ namespace
 
 	// これより横のずれが小さいときは、押し出す向きが決められないとみなす
 	constexpr float PUSH_DIR_MIN_DIST = 0.001f;
+
+	// スキンメッシュ用のシェーダーファイル名(頂点の型ごと)
+	const std::string SKIN_MESH_VS_4FRAME = "SkinMesh4FrameVS.vso";
+	const std::string SKIN_MESH_VS_8FRAME = "SkinMesh8FrameVS.vso";
+	const std::string SKIN_MESH_VS_NMAP_4FRAME = "SkinMeshNmap4FrameVS.vso";
+	const std::string SKIN_MESH_VS_NMAP_8FRAME = "SkinMeshNmap8FrameVS.vso";
+
+	// スキンメッシュ用のピクセルシェーダー
+	const std::string SKIN_MESH_PS = "PlantPS.pso";
+
+	// 定数バッファを使わない
+	constexpr int NO_CONST_BUF = 0;
 }
 
 ActorBase::ActorBase(void)
@@ -35,7 +49,9 @@ ActorBase::ActorBase(void)
 	stageArea_(nullptr),
 	preInputDir_({}),
 	moveDir_({}),
-	jumpPow_(0.0f)
+	jumpPow_(0.0f),
+	modelMaterial_(nullptr),
+	modelRenderer_(nullptr)
 { 
 }
 
@@ -110,7 +126,16 @@ void ActorBase::Update(void)
 
 void ActorBase::Draw(void)
 {
-	MV1DrawModel(modelId_);
+	// シェーダーが準備されていればシェーダー付きで
+	// なければDxLib標準で描画
+	if (modelRenderer_ != nullptr)
+	{
+		modelRenderer_->Draw(modelId_);
+	}
+	else
+	{
+		MV1DrawModel(modelId_);
+	}
 
 #ifdef _DEBUG
 
@@ -347,4 +372,26 @@ MATRIX ActorBase::CalcRootParentMatrix(void) const
 	if (parentFrameIndex < 0) return MV1GetLocalWorldMatrix(modelId_);
 
 	return MV1GetFrameLocalWorldMatrix(modelId_, parentFrameIndex);
+}
+
+void ActorBase::InitSkinMeshShader(void)
+{
+	// もう準備してあれば作り直さない
+	if (modelRenderer_ != nullptr)
+	{
+		return;
+	}
+
+	// 型の指定がないときは4FRAME用を使う
+	modelMaterial_ = std::make_unique<ModelMaterial>(
+		SKIN_MESH_VS_4FRAME, NO_CONST_BUF,
+		SKIN_MESH_PS, NO_CONST_BUF);
+
+	// 頂点の型ごとの頂点シェーダーを登録
+	modelMaterial_->AddShaderVS(DX_MV1_VERTEX_TYPE_4FRAME, SKIN_MESH_VS_4FRAME);
+	modelMaterial_->AddShaderVS(DX_MV1_VERTEX_TYPE_8FRAME, SKIN_MESH_VS_8FRAME);
+	modelMaterial_->AddShaderVS(DX_MV1_VERTEX_TYPE_NMAP_4FRAME, SKIN_MESH_VS_NMAP_4FRAME);
+	modelMaterial_->AddShaderVS(DX_MV1_VERTEX_TYPE_NMAP_8FRAME, SKIN_MESH_VS_NMAP_8FRAME);
+
+	modelRenderer_ = std::make_unique<ModelRenderer>(*modelMaterial_);
 }

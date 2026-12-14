@@ -25,7 +25,6 @@ void ModelRenderer::SetUpShader(void)
 
 	// 頂点シェーダー
 	modelMaterial_.GetConstantBufferVS().Apply(DX_SHADERTYPE_VERTEX, CONST_BUF_SLOT::VS_USER);
-	SetUseVertexShader(modelMaterial_.GetShaderVS());
 
 	// ピクセルシェーダー
 	BindTextures();
@@ -35,7 +34,18 @@ void ModelRenderer::SetUpShader(void)
 
 void ModelRenderer::DrawMain(void)
 {
-	MV1DrawModel(drawModelId_);
+	// トライアングルリストの数
+	int triangleListNum = MV1GetTriangleListNum(drawModelId_);
+
+	for (int listIndex = 0; listIndex < triangleListNum; listIndex++)
+	{
+		// このトライアングルリストの頂点の型に合った頂点シェーダーをセット
+		int vertexType = MV1GetTriangleListVertexType(drawModelId_, listIndex);
+		SetUseVertexShader(modelMaterial_.GetShaderVS(vertexType));
+
+		// このトライアングルリストだけ描画
+		MV1DrawTriangleList(drawModelId_, listIndex);
+	}
 }
 
 void ModelRenderer::CleanUpShader(void)

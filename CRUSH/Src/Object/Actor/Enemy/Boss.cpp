@@ -756,6 +756,9 @@ void Boss::InitAnimation(void)
 
 void Boss::InitPost(void)
 {
+	// スキンメッシュ用のシェーダーを準備
+	InitSkinMeshShader();
+
 	// ステートの追加
 	state_.Register(BOSS_STATE::IDLE, std::make_unique<BossIdleState>());
 	state_.Register(BOSS_STATE::ATTACK, std::make_unique<BossAttackState>());

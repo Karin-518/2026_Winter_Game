@@ -50,6 +50,12 @@ public:
 	TEXADDRESS GetTextureAddress(void) const { return texAddress_; }
 	void SetTextureAddress(TEXADDRESS texAddress) { texAddress_ = texAddress; }
 
+	// 型ごとの頂点シェーダーを追加
+	void AddShaderVS(int vertexType, const std::string& shaderFileName);
+
+	// 頂点の型に合った頂点シェーダー
+	int GetShaderVS(int vertexType) const;
+
 private:
 
 	// ピクセルシェーダーのファイル名(警告用)
@@ -72,4 +78,7 @@ private:
 
 	// テクスチャ
 	std::map<int, int> textures_;
+
+	// 型ごとの頂点シェーダー
+	std::map<int, int> shaderVSByType_;
 };

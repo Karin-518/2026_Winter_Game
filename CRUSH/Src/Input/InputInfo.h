@@ -19,7 +19,6 @@ namespace INPUT_INFO
 		SPRINT,			// ダッシュ
 		LOCK_ON,		// ロックオン	
 		CAMERA_RESET,	// カメラリセット
-		ITEM,			// アイテム使用
 		CAMERA_UP,		// カメラ上
 		CAMERA_DOWN,	// カメラ下
 		CAMERA_LEFT,	// カメラ左
@@ -62,7 +61,6 @@ namespace INPUT_INFO
 		case INPUT_INFO::ACTION::SPRINT:
 		case INPUT_INFO::ACTION::LOCK_ON:
 		case INPUT_INFO::ACTION::CAMERA_RESET:
-		case INPUT_INFO::ACTION::ITEM:
 		case INPUT_INFO::ACTION::CAMERA_UP:
 		case INPUT_INFO::ACTION::CAMERA_DOWN:
 		case INPUT_INFO::ACTION::CAMERA_LEFT:
@@ -136,7 +134,6 @@ namespace INPUT_INFO
 		{ACTION::SPRINT,		"ダッシュ"},
 		{ACTION::LOCK_ON,		"ロックオン"},
 		{ACTION::CAMERA_RESET,	"カメラリセット"},
-		{ACTION::ITEM,			"アイテム使用"},
 		{ACTION::CAMERA_UP,		"カメラ上"},
 		{ACTION::CAMERA_DOWN,	"カメラ下"},
 		{ACTION::CAMERA_LEFT,	"カメラ左"},

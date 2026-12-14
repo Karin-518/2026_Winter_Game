@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include <vector>
+#include <memory>
 #include <DxLib.h>
 #include "../../Resource/ResourceManager.h"
 
@@ -9,6 +10,8 @@ class ColliderCapsule;
 class ColliderModel;
 class Pushbox;
 class Stage;
+class ModelMaterial;
+class ModelRenderer;
 struct HitInfo;
 
 class ActorBase
@@ -126,6 +129,12 @@ protected:
 	// ジャンプ力
 	float jumpPow_;
 
+	// モデル用のシェーダー
+	std::unique_ptr<ModelMaterial> modelMaterial_;
+
+	// シェーダー付きでモデルを描画する
+	std::unique_ptr<ModelRenderer> modelRenderer_;
+
 	// リソースロード
 	virtual void InitLoad(void) = 0;
 
@@ -156,6 +165,9 @@ protected:
 
 	// 腰の親フレームの行列
 	MATRIX CalcRootParentMatrix(void) const;
+
+	// スキンメッシュ
+	void InitSkinMeshShader(void);
 
 private:
 	
