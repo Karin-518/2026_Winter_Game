@@ -1,5 +1,6 @@
 ﻿#include "../../../../Audio/AudioManager.h"
 #include "../../../../Effect/EffectManager.h"
+#include "../../../../Input/InputManager.h"
 #include "../../../Common/AnimationController/AnimationController.h"
 #include "../../../Common/CameraShake/CameraShake.h"
 #include "../Boss.h"
@@ -92,6 +93,7 @@ void BossFlyFireAction::UpdateRecovery(Boss& owner)
 
 	EffectManager::GetInstance()->Play(EFFECT_ID::BOSS_LAND_DUST, owner.GetPos());
 	AudioManager::GetInstance()->PlaySE(SOUND_ID::SE_BOSS_LAND);
+	InputManager::GetInstance()->StartPadVibration(400, 300);
 	owner.GetCameraShake()->Start(SHAKE_POWER, SHAKE_FRAME);
 
 	isLanded_ = true;

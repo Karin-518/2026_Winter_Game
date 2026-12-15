@@ -64,6 +64,8 @@ PLAYER_STATE PlayerAttackState::Update(Player& owner)
 	EffectManager::GetInstance()->Play(EFFECT_ID::GROUND_IMPACT, owner.GetWeapon().GetBladeTipPos());
 	AudioManager::GetInstance()->PlaySE(SOUND_ID::SE_PLAYER_GROUND_IMPACT);
 	owner.GetCameraShake()->Start(SHAKE_POWER, SHAKE_FRAME);
+	InputManager::GetInstance()->StartPadVibration(200, 200);
+
 	isGroundImpact_ = true;
 
 	// 何もなければ、切り替えない

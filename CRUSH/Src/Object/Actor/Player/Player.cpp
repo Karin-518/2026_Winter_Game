@@ -243,11 +243,15 @@ bool Player::OnHit(const HitInfo& hitInfo)
 		// ノックバック処理
 		PrepareKnockback(hitInfo);
 		state_.RequestState(PLAYER_STATE::KNOCKBACK);
+		InputManager::GetInstance()->StartPadVibration(350, 250);
+
 		return true;
 	}
 
 	// 怯み
 	state_.RequestState(PLAYER_STATE::HIT);
+	InputManager::GetInstance()->StartPadVibration(200, 150);
+
 	return true;
 }
 

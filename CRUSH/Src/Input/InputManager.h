@@ -177,6 +177,12 @@ public:
 	
 	void SetActionBinds(const std::map<INPUT_INFO::ACTION, ActionBind>& binds);
 
+	// 震わせ始める
+	void StartPadVibration(int power, int timeMs);
+
+	// バイブレーションを止める
+	void StopPadVibration(void);
+
 private:
 	ActiveDevice activeDevice_ = ActiveDevice::KEY_MOUSE;
 

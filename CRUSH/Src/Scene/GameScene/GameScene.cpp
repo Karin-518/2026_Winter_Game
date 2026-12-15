@@ -181,6 +181,7 @@ void GameScene::Update(void)
 
 		// ポーズシーンへ
 		SceneManager::GetInstance()->PushScene(std::make_shared<PauseScene>());
+		InputManager::GetInstance()->StopPadVibration();
 		return;
 	}
 
@@ -257,6 +258,8 @@ void GameScene::Release(void)
 {
 	// 再生中のエフェクトを止める
 	EffectManager::GetInstance()->StopAll();
+
+	InputManager::GetInstance()->StopPadVibration();
 
 	// 登録を外してから、アクターを消す
 	collisionManager_.Clear();

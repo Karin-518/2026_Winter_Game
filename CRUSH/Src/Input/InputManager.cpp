@@ -1046,3 +1046,16 @@ void InputManager::SetActionBinds(const std::map<INPUT_INFO::ACTION, ActionBind>
 {
 	actionBinds_ = binds;
 }
+
+void InputManager::StartPadVibration(int power, int timeMs)
+{
+	// キーボード・マウスだったら何もしないで終わる
+	if (activeDevice_ == ActiveDevice::KEY_MOUSE) return;
+
+	StartJoypadVibration(ToDxPad(INPUT_INFO::JOYPAD_NO::PAD1), power, timeMs);
+}
+
+void InputManager::StopPadVibration(void)
+{
+	StopJoypadVibration(ToDxPad(INPUT_INFO::JOYPAD_NO::PAD1));
+}
