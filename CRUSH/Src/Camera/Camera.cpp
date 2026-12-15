@@ -4,6 +4,7 @@
 #include "../Input/InputManager.h"
 #include "../Object/Actor/ActorBase.h"
 #include "../Object/Collider/Model/ColliderModel.h"
+#include "../Object/Common/CameraShake/CameraShake.h"
 
 #include "Camera.h"
 
@@ -56,10 +57,11 @@ namespace
 	constexpr float MIN_CAMERA_DIS = 30.0f;
 }
 
-Camera::Camera(void)
+Camera::Camera(CameraShake* shake)
 	:
 	follow_(nullptr),
 	lookTarget_(nullptr),
+	cameraShake_(shake),
 	mode_(MODE::NONE),
 	pos_(Math::VECTOR_ZERO),
 	targetPos_(Math::VECTOR_ZERO),
@@ -185,10 +187,20 @@ void Camera::DrawDebug(void)
 
 void Camera::SetBeforeDrawFollow(void)
 {
+	VECTOR currentPos = pos_;
+	VECTOR currentTargetPos = targetPos_;
+
+	if (cameraShake_ != nullptr)
+	{
+		VECTOR shakeOffset = cameraShake_->GetOffset();
+		currentPos = VAdd(pos_, shakeOffset);
+		currentTargetPos = VAdd(targetPos_, shakeOffset);
+	}
+
 	// カメラの設定(位置と注視点による制御)
 	SetCameraPositionAndTargetAndUpVec(
-		pos_,
-		targetPos_,
+		currentPos,
+		currentTargetPos,
 		Math::DIR_U
 	);
 }

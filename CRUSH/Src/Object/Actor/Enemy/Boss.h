@@ -17,6 +17,7 @@
 
 class Player;
 class HitStop;
+class CameraShake;
 
 class Boss : public ActorBase
 {
@@ -50,7 +51,7 @@ public:
 	};
 
 	// コンストラクタ
-	Boss(Player* player, HitStop* hitStop);
+	Boss(Player* player, HitStop* hitStop, CameraShake* shake);
 
 	// デストラクタ
 	~Boss(void) override;
@@ -171,6 +172,10 @@ public:
 
 	// 待機の待ち時間を飛ばすか（呼ぶと印は消える）
 	bool ConsumeSkipIdleWait(void);
+
+	// カメラシェイクの取得
+	CameraShake* GetCameraShake(void) const { return cameraShake_; }
+
 protected:
 
 	// リソースロード
@@ -195,6 +200,9 @@ private:
 
 	// ヒットストップ
 	HitStop* hitStop_;
+
+	// カメラシェイク
+	CameraShake* cameraShake_;
 
 	// ヘルス
 	Health health_;

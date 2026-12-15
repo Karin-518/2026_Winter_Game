@@ -10,6 +10,7 @@
 #include "../../Common/AnimationController/AnimationController.h"
 #include "../../Common/Attack/HitInfo.h"
 #include "../../Common/HitStop/HitStop.h"
+#include "../../Common/CameraShake/CameraShake.h"
 #include "../../Collider/Line/ColliderLine.h"
 #include "../../Collider/Capsule/ColliderCapsule.h"
 #include "State/PlayerIdleState.h"
@@ -122,10 +123,11 @@ namespace
 	constexpr float EXHAUSTED_RECOVER_RATE = 0.25f;
 }
 
-Player::Player(Camera* camera, HitStop* hitStop)
+Player::Player(Camera* camera, HitStop* hitStop, CameraShake* shake)
 	:
 	camera_(camera),
 	hitStop_(hitStop),
+	cameraShake_(shake),
 	health_(),
 	staminaGauge_(),
 	isExhausted_(false),

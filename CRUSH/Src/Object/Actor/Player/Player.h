@@ -14,6 +14,7 @@ class Camera;
 class PlayerHurtbox;
 class Hurtbox;
 class HitStop;
+class CameraShake;
 
 class Player : public ActorBase
 {
@@ -38,7 +39,7 @@ public:
 	};
 
 	// コンストラクタ
-	Player(Camera* camera, HitStop* hitStop);
+	Player(Camera* camera, HitStop* hitStop, CameraShake* shake);
 
 	// デストラクタ
 	~Player(void) override;
@@ -121,6 +122,9 @@ public:
 	// プレイヤーの武器の取得
 	const PlayerWeapon& GetWeapon(void) const { return weapon_; }
 
+	// カメラシェイクの取得
+	CameraShake* GetCameraShake(void) const { return cameraShake_; }
+
 protected:
 
 	// リソースロード
@@ -145,6 +149,9 @@ private:
 
 	// ヒットストップ
 	HitStop* hitStop_;
+
+	// カメラシェイク
+	CameraShake* cameraShake_;
 
 	// ヘルス
 	Health health_;

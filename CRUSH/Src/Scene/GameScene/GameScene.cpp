@@ -8,6 +8,7 @@
 #include "../../Object/Actor/Enemy/Boss.h"
 #include "../../Object/Actor/Stage/Stage.h"
 #include "../../Object/Common/HitStop/HitStop.h"
+#include "../../Object/Common/CameraShake/CameraShake.h"
 #include "../../Object/Actor/SkyDome/SkyDome.h"
 #include "../../Renderer/PostProcess.h"
 #include "../SceneManager.h"
@@ -32,6 +33,7 @@ GameScene::GameScene(void)
 	player_(nullptr),
 	boss_(nullptr),
 	hitStop_(nullptr),
+	cameraShake_(nullptr),
 	skyDome_(nullptr),
 	screen3D_(-1),
 	postProcess_(nullptr)
@@ -66,11 +68,12 @@ void GameScene::Load(void)
 	AudioManager::GetInstance()->LoadSceneSound(LoadScene::GAME);
 
 	// 生成処理
-	camera_ = new Camera();						// カメラの生成
+	cameraShake_ = new CameraShake();			// カメラシェイクの生成
+	camera_ = new Camera(cameraShake_);			// カメラの生成
 	hitStop_ = new HitStop();					// ヒットストップの生成
 	stage_ = new Stage();						// ステージの生成
-	player_ = new Player(camera_, hitStop_);	// プレイヤーの生成
-	boss_ = new Boss(player_, hitStop_);		// 敵の生成
+	player_ = new Player(camera_, hitStop_, cameraShake_);	// プレイヤーの生成
+	boss_ = new Boss(player_, hitStop_, cameraShake_);		// 敵の生成
 	skyDome_ = new SkyDome();					// スカイドームの生成
 
 	// カメラモード変更
@@ -227,6 +230,9 @@ void GameScene::Update(void)
 	bossHpBar_.Update(boss_->GetHealth().GetHpGauge().GetRate());
 	playerStaminaBar_.Update(player_->GetStaminaGauge().GetRate());
 
+	// カメラシェイクの更新
+	cameraShake_->Update();
+
 	// カメラの更新
 	camera_->Update();
 
@@ -269,6 +275,14 @@ void GameScene::Release(void)
 	stage_->Release();
 	delete stage_;
 	stage_ = nullptr;
+
+	// カメラシェイク
+	delete cameraShake_;
+	cameraShake_ = nullptr;
+
+	// ヒットストップの解放
+	delete hitStop_;
+	hitStop_ = nullptr;
 
 	// カメラの解放
 	camera_->Release();

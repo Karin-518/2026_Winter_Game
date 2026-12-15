@@ -8,6 +8,7 @@ class Stage;
 class Player;
 class Boss;
 class HitStop;
+class CameraShake;
 class SkyDome;
 class PostProcess;
 
@@ -64,6 +65,9 @@ private:
 
 	// ヒットストップ
 	HitStop* hitStop_;
+
+	// カメラシェイク
+	CameraShake* cameraShake_;
 
 	// スカイドーム
 	SkyDome* skyDome_;

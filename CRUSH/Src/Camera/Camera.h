@@ -4,6 +4,7 @@
 
 class ActorBase;
 class ColliderModel;
+class CameraShake;
 
 class Camera
 {
@@ -19,7 +20,7 @@ public:
 	};
 
 	// コンストラクタ
-	Camera(void);
+	Camera(CameraShake* shake);
 
 	// デストラクタ
 	~Camera(void);
@@ -70,6 +71,9 @@ private:
 
 	// リセットの向き先
 	ActorBase* lookTarget_;
+
+	// カメラシェイク
+	CameraShake* cameraShake_;
 
 	// ぶつかる相手
 	std::vector<const ColliderModel*> hitStages_;

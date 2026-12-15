@@ -10,6 +10,7 @@
 #include "../../Common/AnimationController/AnimationController.h"
 #include "../../Common/Attack/HitInfo.h"
 #include "../../Common/HitStop/HitStop.h"
+#include "../../Common/CameraShake/CameraShake.h"
 #include "../../Collider/Line/ColliderLine.h"
 #include "../../Collider/Capsule/ColliderCapsule.h"
 #include "../Player/Player.h"
@@ -143,10 +144,11 @@ namespace
 	constexpr float RAGE_CHAIN_RECOVERY_RATE = 0.25f;
 }
 
-Boss::Boss(Player* player, HitStop* hitStop)
+Boss::Boss(Player* player, HitStop* hitStop, CameraShake* shake)
 	:
 	player_(player),
 	hitStop_(hitStop),
+	cameraShake_(shake),
 	health_(),
 	state_(*this),
 	attackController_(),
