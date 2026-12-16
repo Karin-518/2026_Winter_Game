@@ -196,7 +196,7 @@
     <ClInclude Include="Src\Object\Actor\Stage\StageDecoration.h" />
   </ItemGroup>
   <ItemGroup>
-    <FxCompile Include="Src\Shader\Model\PlantPS.hlsl">
+    <FxCompile Include="Src\Shader\Model\ModelPS.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
@@ -210,7 +210,7 @@
       <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(ProjectDir)Data/Shader/%(Filename).pso</ObjectFileOutput>
       <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(ProjectDir)Data/Shader/%(Filename).pso</ObjectFileOutput>
     </FxCompile>
-    <FxCompile Include="Src\Shader\Model\PlantVS.hlsl">
+    <FxCompile Include="Src\Shader\Model\StaticMeshVS.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Vertex</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
@@ -297,6 +297,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Data\Shader\vignette.pso" />
+    <None Include="Src\Shader\Common\Pixel\Lighting.hlsli" />
     <None Include="Src\Shader\Common\Pixel\PixelShader2DHeader.hlsli" />
     <None Include="Src\Shader\Common\Pixel\PixelShader3DHeader.hlsli" />
     <None Include="Src\Shader\Common\VertexToPixelHeader.hlsli" />

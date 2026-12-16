@@ -276,6 +276,9 @@
     <ClCompile Include="Src\Renderer\PostProcess.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
+    <ClCompile Include="Src\Object\Common\CameraShake\CameraShake.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Src\Application.h">
@@ -560,11 +563,14 @@
     <ClInclude Include="Src\Renderer\PostProcess.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
+    <ClInclude Include="Src\Object\Common\CameraShake\CameraShake.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="Src\Shader\PostEffect\PostProcess.hlsl" />
-    <FxCompile Include="Src\Shader\Model\PlantVS.hlsl" />
-    <FxCompile Include="Src\Shader\Model\PlantPS.hlsl" />
+    <FxCompile Include="Src\Shader\Model\StaticMeshVS.hlsl" />
+    <FxCompile Include="Src\Shader\Model\ModelPS.hlsl" />
     <FxCompile Include="Src\Shader\Model\SkinMesh4FrameVS.hlsl" />
     <FxCompile Include="Src\Shader\Model\SkinMesh8FrameVS.hlsl" />
     <FxCompile Include="Src\Shader\Model\SkinMeshNmap4FrameVS.hlsl" />
@@ -580,5 +586,6 @@
     <None Include="Src\Shader\Common\Vertex\VertexShader3DHeader.hlsli" />
     <None Include="Src\Shader\Common\VertexToPixelHeader.hlsli" />
     <None Include="Src\Shader\Model\SkinMeshVS.hlsli" />
+    <None Include="Src\Shader\Common\Pixel\Lighting.hlsli" />
   </ItemGroup>
 </Project>

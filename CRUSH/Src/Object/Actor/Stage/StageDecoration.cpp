@@ -28,8 +28,8 @@ static const std::map<std::string, ResourceManager::SRC> MODEL_NAME_TO_SRC =
 namespace
 {
 	// シェーダーファイル名
-	const std::string PLANT_VS = "PlantVS.vso";
-	const std::string PLANT_PS = "PlantPS.pso";
+	const std::string PLANT_VS = "StaticMeshVS.vso";
+	const std::string PLANT_PS = "ModelPS.pso";
 }
 
 StageDecoration::StageDecoration(void)

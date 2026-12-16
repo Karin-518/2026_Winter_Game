@@ -29,7 +29,7 @@ namespace
 	const std::string SKIN_MESH_VS_NMAP_8FRAME = "SkinMeshNmap8FrameVS.vso";
 
 	// スキンメッシュ用のピクセルシェーダー
-	const std::string SKIN_MESH_PS = "PlantPS.pso";
+	const std::string SKIN_MESH_PS = "ModelPS.pso";
 
 	// 定数バッファを使わない
 	constexpr int NO_CONST_BUF = 0;
