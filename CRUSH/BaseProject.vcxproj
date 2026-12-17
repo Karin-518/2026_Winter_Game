@@ -19,6 +19,8 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Src\UI\DamageNumber\DamageNumberManager.cpp" />
+    <ClCompile Include="Src\UI\DamageNumber\DamageNumber.cpp" />
     <ClCompile Include="Src\Object\Common\CameraShake\CameraShake.cpp" />
     <ClCompile Include="Src\Renderer\PostProcess.cpp" />
     <ClCompile Include="Src\Renderer\RendererBase.cpp" />
@@ -99,6 +101,8 @@
     <ClCompile Include="Src\Object\Actor\Stage\StageDecoration.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Src\UI\DamageNumber\DamageNumberManager.h" />
+    <ClInclude Include="Src\UI\DamageNumber\DamageNumber.h" />
     <ClInclude Include="Src\Object\Common\CameraShake\CameraShake.h" />
     <ClInclude Include="Src\Renderer\PostProcess.h" />
     <ClInclude Include="Src\Renderer\RendererBase.h" />

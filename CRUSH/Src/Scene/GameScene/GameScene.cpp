@@ -12,6 +12,7 @@
 #include "../../Object/Common/CameraShake/CameraShake.h"
 #include "../../Object/Actor/SkyDome/SkyDome.h"
 #include "../../Renderer/PostProcess.h"
+#include "../../UI/DamageNumber/DamageNumberManager.h"
 #include "../SceneManager.h"
 #include "../PauseScene/PauseScene.h"
 #include "../TitleScene/TitleScene.h"
@@ -46,7 +47,8 @@ GameScene::GameScene(void)
 	postProcess_(nullptr),
 	guideKeyImg_(-1),
 	guidePadImg_(-1),
-	currentGuide_(-1)
+	currentGuide_(-1),
+	damageNumbers_(nullptr)
 {
 }
 
@@ -87,8 +89,9 @@ void GameScene::Load(void)
 	camera_ = new Camera(cameraShake_);			// カメラの生成
 	hitStop_ = new HitStop();					// ヒットストップの生成
 	stage_ = new Stage();						// ステージの生成
-	player_ = new Player(camera_, hitStop_, cameraShake_);	// プレイヤーの生成
-	boss_ = new Boss(player_, hitStop_, cameraShake_);		// 敵の生成
+	player_ = new Player(camera_, hitStop_, cameraShake_);	// プレイヤーの生成]
+	damageNumbers_ = new DamageNumberManager();				// ダメージの数字の生成
+	boss_ = new Boss(player_, hitStop_, cameraShake_, damageNumbers_);		// 敵の生成
 	skyDome_ = new SkyDome();					// スカイドームの生成
 
 	// カメラモード変更
@@ -125,6 +128,9 @@ void GameScene::LoadEnd(void)
 
 	// ボス初期化
 	boss_->LoadEnd();
+
+	// ダメージの数字の初期化
+	damageNumbers_->Init();
 
 	// ボスのHPバーの設定
 	GaugeBarParam bossHpBarParam;
@@ -251,6 +257,9 @@ void GameScene::Update(void)
 	// 攻撃の命中
 	collisionManager_.Update();
 
+	// ダメージの数字の更新
+	damageNumbers_->Update();
+
 	// UIの更新
 	playerHpBar_.Update(player_->GetHealth().GetHpGauge().GetRate());
 	bossHpBar_.Update(boss_->GetHealth().GetHpGauge().GetRate());
@@ -288,6 +297,11 @@ void GameScene::Release(void)
 
 	// 登録を外してから、アクターを消す
 	collisionManager_.Clear();
+
+	// ダメージの数字の解放
+	damageNumbers_->Release();
+	delete damageNumbers_;
+	damageNumbers_ = nullptr;
 
 	// ボス解放
 	boss_->Release();
@@ -365,6 +379,12 @@ void GameScene::Draw3D(void)
 
 void GameScene::DrawUI(void)
 {
+	// カメラをもう一度設定
+	camera_->SetBeforeDraw();
+
+	// ダメージの数字
+	damageNumbers_->Draw();
+
 	playerHpBar_.Draw();
 	playerStaminaBar_.Draw();
 	bossHpBar_.Draw();

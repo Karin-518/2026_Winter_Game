@@ -11,6 +11,7 @@ class HitStop;
 class CameraShake;
 class SkyDome;
 class PostProcess;
+class DamageNumberManager;
 
 class GameScene : public SceneBase
 {
@@ -84,6 +85,9 @@ private:
 	int guideKeyImg_;
 	int guidePadImg_;
 	int currentGuide_;
+
+	// ボスのダメージの数字
+	DamageNumberManager* damageNumbers_;
 
 	// 3Dを描く
 	void Draw3D(void);

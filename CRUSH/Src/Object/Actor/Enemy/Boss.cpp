@@ -7,6 +7,7 @@
 #include "../../../Effect/EffectManager.h"
 #include "../../../Common/Math/Math.h"
 #include "../../../Common/Math/MatrixUtility.h"
+#include "../../../UI/DamageNumber/DamageNumberManager.h"
 #include "../../Common/AnimationController/AnimationController.h"
 #include "../../Common/Attack/HitInfo.h"
 #include "../../Common/HitStop/HitStop.h"
@@ -144,11 +145,12 @@ namespace
 	constexpr float RAGE_CHAIN_RECOVERY_RATE = 0.25f;
 }
 
-Boss::Boss(Player* player, HitStop* hitStop, CameraShake* shake)
+Boss::Boss(Player* player, HitStop* hitStop, CameraShake* shake, DamageNumberManager* damage)
 	:
 	player_(player),
 	hitStop_(hitStop),
 	cameraShake_(shake),
+	damageNumbers_(damage),
 	health_(),
 	state_(*this),
 	attackController_(),
@@ -349,14 +351,25 @@ bool Boss::OnHit(const HitInfo& hitInfo)
 	// 傷口に当たったら、ダメージを上げる
 	// （この攻撃で傷口になった場合は上げない。ゲージ処理より先に見る）
 	int damage = hitInfo.damage;
+
+	// 傷口に当たったか
+	bool isWoundHit = false;
+
 	if (part != nullptr && part->IsWound())
 	{
 		damage = static_cast<int>(std::round(damage * WOUND_DAMAGE_RATE));
+		isWoundHit = true;
 	}
 
 	// ダメージが通らなければ、何もしない
 	bool isDamaged = health_.Damage(damage);
 	if (!isDamaged) return false;
+
+	// ダメージの数字を出す
+	if (damageNumbers_ != nullptr)
+	{
+		damageNumbers_ ->Spawn(hitInfo.hitPos, damage, isWoundHit);
+	}
 
 	// 死んでいなければ、ゲージ処理
 	if (!health_.IsDead())

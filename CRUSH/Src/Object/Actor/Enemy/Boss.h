@@ -18,6 +18,7 @@
 class Player;
 class HitStop;
 class CameraShake;
+class DamageNumberManager;
 
 class Boss : public ActorBase
 {
@@ -51,7 +52,7 @@ public:
 	};
 
 	// コンストラクタ
-	Boss(Player* player, HitStop* hitStop, CameraShake* shake);
+	Boss(Player* player, HitStop* hitStop, CameraShake* shake, DamageNumberManager* damage);
 
 	// デストラクタ
 	~Boss(void) override;
@@ -203,6 +204,9 @@ private:
 
 	// カメラシェイク
 	CameraShake* cameraShake_;
+
+	// ダメージの数字
+	DamageNumberManager* damageNumbers_;
 
 	// ヘルス
 	Health health_;
