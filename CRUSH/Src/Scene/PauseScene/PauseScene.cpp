@@ -26,6 +26,9 @@ namespace
 	// 無効なハンドル
 	constexpr int INVALID_HANDLE = -1;
 
+	// ポーズ画面の背景色の濃さ
+	constexpr int BACKGROUND_ALPHA = 150;
+
 	// デバッグ表示の色
 	constexpr unsigned int TEXT_COLOR = 0xffffff;
 	constexpr unsigned int SELECT_COLOR = 0xffffff;
@@ -101,10 +104,12 @@ void PauseScene::Update(void)
 
 void PauseScene::Draw(void)
 {
+	// 背景
+	SetDrawBlendMode(DX_BLENDMODE_ALPHA, BACKGROUND_ALPHA);
 	DrawBox(0, 0, Application::SCREEN_SIZE_X, Application::SCREEN_SIZE_Y, 0x000000, true);
-	DrawString(10, 10, "ポーズ画面", 0xffffff);
+	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 
-	// 項目の描画（画像ができるまでは枠と文字で表示）
+	// 項目の描画
 	for (const auto& button : menuButtons_)
 	{
 		DrawBox(button.rect_.left, button.rect_.top,

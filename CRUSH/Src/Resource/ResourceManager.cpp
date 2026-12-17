@@ -82,7 +82,7 @@ void ResourceManager::Init(void)
 	Register(SRC::SKYDOME, Resource::TYPE::MODEL, Application::PATH_MODEL + "Skydome/Skydome.mv1");
 
 	// タイトルロゴ
-	Register(SRC::TITLE_LOGO, Resource::TYPE::IMG, Application::PATH_IMAGE + "CRUSHLOGO.png");
+	Register(SRC::TITLE_LOGO, Resource::TYPE::IMG, Application::PATH_IMAGE + "Title/CRUSHLOGO.png");
 
 	// ゲージ系の画像
 	Register(SRC::GAUGE_FRAME, Resource::TYPE::IMG, Application::PATH_IMAGE + "GameScene/Gauge/frame.png");

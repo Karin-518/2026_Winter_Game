@@ -13,7 +13,8 @@ TitleScene::TitleScene(void)
 	:
 	handle_(-1),
 	alpha_(0.0f),
-	isIncreasing_(false)
+	isIncreasing_(false),
+	backGround_(-1)
 {
 }
 
@@ -31,6 +32,7 @@ void TitleScene::Load(void)
 {
 	AudioManager::GetInstance()->LoadSceneSound(LoadScene::TITLE);
 	handle_ = ResourceManager::GetInstance()->Load(ResourceManager::SRC::TITLE_LOGO).GetHandleId();
+	backGround_ = LoadGraph("Data/Image/Title/backGround.png", false);
 }
 
 void TitleScene::LoadEnd(void)
@@ -85,7 +87,12 @@ void TitleScene::Update(void)
 
 void TitleScene::Draw(void)
 {
-	DrawRotaGraph(Application::SCREEN_SIZE_X / 2, Application::SCREEN_SIZE_Y / 2 - 100, 2.0, 0.0, handle_, true);
+	DrawGraph(0, 0, backGround_, true);
+	SetDrawBlendMode(DX_BLENDMODE_ALPHA, 100);
+	DrawBox(0, 0, Application::SCREEN_SIZE_X, Application::SCREEN_SIZE_Y, 0x000000, true);
+	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+
+	DrawRotaGraph(Application::SCREEN_SIZE_X / 2, Application::SCREEN_SIZE_Y / 2 - 50, 2.0, 0.0, handle_, true);
 
 	SetDrawBlendMode(DX_BLENDMODE_ALPHA, static_cast<int>(alpha_));
 	DrawString(400, 500, "Press Space to Start", 0xffffff,true);
@@ -94,6 +101,7 @@ void TitleScene::Draw(void)
 
 void TitleScene::Release(void)
 {
+	DeleteGraph(backGround_);
 	DeleteGraph(handle_);
 
 	AudioManager::GetInstance()->DeleteSceneSound(LoadScene::TITLE);
