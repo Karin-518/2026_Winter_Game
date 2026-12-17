@@ -26,7 +26,7 @@ namespace
 	const std::string SKIN_MESH_VS_4FRAME = "SkinMesh4FrameVS.vso";
 	const std::string SKIN_MESH_VS_8FRAME = "SkinMesh8FrameVS.vso";
 	const std::string SKIN_MESH_VS_NMAP_4FRAME = "SkinMeshNmap4FrameVS.vso";
-	const std::string SKIN_MESH_VS_NMAP_8FRAME = "SkinMeshNmap8FrameVS.vso";
+	const std::string STATIC_MESH_VS = "SkinMeshNmap8FrameVS.vso";
 
 	// スキンメッシュ用のピクセルシェーダー
 	const std::string SKIN_MESH_PS = "ModelPS.pso";
@@ -391,7 +391,7 @@ void ActorBase::InitSkinMeshShader(void)
 	modelMaterial_->AddShaderVS(DX_MV1_VERTEX_TYPE_4FRAME, SKIN_MESH_VS_4FRAME);
 	modelMaterial_->AddShaderVS(DX_MV1_VERTEX_TYPE_8FRAME, SKIN_MESH_VS_8FRAME);
 	modelMaterial_->AddShaderVS(DX_MV1_VERTEX_TYPE_NMAP_4FRAME, SKIN_MESH_VS_NMAP_4FRAME);
-	modelMaterial_->AddShaderVS(DX_MV1_VERTEX_TYPE_NMAP_8FRAME, SKIN_MESH_VS_NMAP_8FRAME);
+	modelMaterial_->AddShaderVS(DX_MV1_VERTEX_TYPE_NMAP_8FRAME, STATIC_MESH_VS);
 
 	modelRenderer_ = std::make_unique<ModelRenderer>(*modelMaterial_);
 }

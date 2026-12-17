@@ -297,6 +297,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Data\Shader\vignette.pso" />
+    <None Include="Src\Shader\Common\Pixel\Fog.hlsli" />
     <None Include="Src\Shader\Common\Pixel\Lighting.hlsli" />
     <None Include="Src\Shader\Common\Pixel\PixelShader2DHeader.hlsli" />
     <None Include="Src\Shader\Common\Pixel\PixelShader3DHeader.hlsli" />

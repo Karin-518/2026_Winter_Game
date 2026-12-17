@@ -70,6 +70,11 @@ void GameScene::Init(void)
 
 	// スカイドームの初期化
 	skyDome_->Init();
+
+	SetLightDirection({ -0.5f, -0.9f, 0.5f });
+	SetLightDifColor({ 0.7f, 0.7f, 0.7f });
+	SetLightAmbColor({ 0.3f, 0.3f, 0.3f });
+	SetGlobalAmbientLight({ 0.1f, 0.1f, 0.1f });
 }
 
 void GameScene::Load(void)

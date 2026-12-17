@@ -587,5 +587,6 @@
     <None Include="Src\Shader\Common\VertexToPixelHeader.hlsli" />
     <None Include="Src\Shader\Model\SkinMeshVS.hlsli" />
     <None Include="Src\Shader\Common\Pixel\Lighting.hlsli" />
+    <None Include="Src\Shader\Common\Pixel\Fog.hlsli" />
   </ItemGroup>
 </Project>

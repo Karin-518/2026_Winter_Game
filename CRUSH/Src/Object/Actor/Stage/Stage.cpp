@@ -1,6 +1,8 @@
 ﻿#include <cmath>
 #include <algorithm>
 #include "../../../Resource/ResourceManager.h"
+#include "../../../Renderer/ModelMaterial.h"
+#include "../../../Renderer/ModelRenderer.h"
 #include "../../Collider/Model/ColliderModel.h"
 
 #include "Stage.h"
@@ -21,6 +23,15 @@ namespace
 
 	// デバッグ表示の色
 	constexpr unsigned int AREA_DEBUG_COLOR = 0x00ffff;
+
+	// 頂点シェーダー
+	const std::string STATIC_MESH_VS = "StaticMeshVS.vso";
+
+	// ピクセルシェーダー
+	const std::string STATIC_MESH_PS = "ModelPS.pso";
+
+	// 定数バッファを使わない
+	constexpr int NO_CONST_BUF = 0;
 }
 
 Stage::Stage(void)
@@ -59,6 +70,9 @@ void Stage::Init(void)
 
 	// 移動範囲の設定
 	InitArea();
+
+	// シェーダーの初期化
+	InitShader();
 }
 
 void Stage::InitArea(void)
@@ -86,6 +100,22 @@ void Stage::InitArea(void)
 float Stage::CalcInnerRadius(float bodyRadius) const
 {
 	return (std::max)(areaRadius_ - bodyRadius, 0.0f);
+}
+
+void Stage::InitShader(void)
+{
+	// もう準備してあれば作り直さない
+	if (modelRenderer_ != nullptr)
+	{
+		return;
+	}
+
+	// 頂点シェーダー
+	modelMaterial_ = std::make_unique<ModelMaterial>(
+		STATIC_MESH_VS, NO_CONST_BUF,
+		STATIC_MESH_PS, NO_CONST_BUF);
+
+	modelRenderer_ = std::make_unique<ModelRenderer>(*modelMaterial_);
 }
 
 VECTOR Stage::ClampToArea(const VECTOR& pos, float bodyRadius) const
@@ -160,10 +190,10 @@ void Stage::Update(void)
 
 void Stage::Draw(void)
 {
-	// ステージモデル描画
-	MV1DrawModel(modelId_);
-	MV1DrawModel(decorationModelId_);
 
+	// ステージモデル描画
+	modelRenderer_->Draw(modelId_);
+	modelRenderer_->Draw(decorationModelId_);
 
 	// 装飾の描画
 	//decoration_.Draw();
@@ -188,6 +218,7 @@ void Stage::Release(void)
 	collider_ = nullptr;
 
 	modelId_ = -1;
+	decorationModelId_ = -1;
 
 	MV1DeleteModel(decorationModelId_);
 

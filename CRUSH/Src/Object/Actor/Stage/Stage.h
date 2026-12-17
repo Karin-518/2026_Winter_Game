@@ -1,8 +1,11 @@
 ﻿#pragma once
+#include <memory>
 #include <DxLib.h>
 #include "StageDecoration.h"
 
 class ColliderModel;
+class ModelMaterial;
+class ModelRenderer;
 
 class Stage
 {
@@ -67,5 +70,13 @@ private:
 
 	// ステージの装飾
 	StageDecoration decoration_;
-};
 
+	// マテリアル
+	std::unique_ptr<ModelMaterial> modelMaterial_;
+
+	// レンダラー
+	std::unique_ptr<ModelRenderer> modelRenderer_;
+
+	// シェーダーの初期化
+	void InitShader(void);
+};
