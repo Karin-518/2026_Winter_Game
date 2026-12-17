@@ -9,7 +9,7 @@ namespace
 	constexpr float SCALE = 50.0f;
 
 	// モデルの回転
-	constexpr float ANGLE = 0.05f;
+	constexpr float ANGLE = 0.03f;
 }
 
 SkyDome::SkyDome(void)
