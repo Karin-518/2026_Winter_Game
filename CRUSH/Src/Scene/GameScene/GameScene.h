@@ -81,6 +81,9 @@ private:
 	// ポストエフェクト
 	PostProcess* postProcess_;
 
+	int guideKeyImg_;
+	int guidePadImg_;
+
 	// 3Dを描く
 	void Draw3D(void);
 

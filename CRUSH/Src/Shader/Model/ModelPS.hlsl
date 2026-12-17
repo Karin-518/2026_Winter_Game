@@ -4,7 +4,7 @@
 #include "../Common/Pixel/Lighting.hlsli"
 
 // ‚±‚ê‚æ‚è“§–¾‚ÈƒsƒNƒZƒ‹‚Í•`‚©‚È‚¢
-static const float ALPHA_CLIP_THRESHOLD = 0.3f;
+static const float ALPHA_CLIP_THRESHOLD = 0.8f;
 
 PS_OUTPUT main(PS_INPUT input) : SV_TARGET
 {

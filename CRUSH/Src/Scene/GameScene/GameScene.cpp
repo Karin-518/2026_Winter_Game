@@ -3,6 +3,7 @@
 #include "../../Audio/AudioManager.h"
 #include "../../Input/InputManager.h"
 #include "../../Effect/EffectManager.h"
+#include "../../Resource/ResourceManager.h"
 #include "../../Camera/Camera.h"
 #include "../../Object/Actor/Player/Player.h"
 #include "../../Object/Actor/Enemy/Boss.h"
@@ -24,6 +25,12 @@ namespace
 	// ビネットの強さ
 	constexpr float NORMAL_VIGNETTE_POWER = 0.0f;
 	constexpr float DAMAGE_VIGNETTE_POWER = 0.3f;
+
+	// 操作ガイドの画像サイズ
+	constexpr int GUIDE_SIZE_X = 190;
+
+	// 操作ガイドの表示位置のオフセット
+	constexpr int GUIDE_OFFSET = 10;
 }
 
 GameScene::GameScene(void)
@@ -36,7 +43,9 @@ GameScene::GameScene(void)
 	cameraShake_(nullptr),
 	skyDome_(nullptr),
 	screen3D_(-1),
-	postProcess_(nullptr)
+	postProcess_(nullptr),
+	guideKeyImg_(-1),
+	guidePadImg_(-1)
 {
 }
 
@@ -92,6 +101,9 @@ void GameScene::Load(void)
 
 	// スカイドームの読み込み
 	skyDome_->Load();
+
+	guideKeyImg_ = ResourceManager::GetInstance()->Load(ResourceManager::SRC::GUIDE_KEYBOARD).GetHandleId();
+	guidePadImg_ = ResourceManager::GetInstance()->Load(ResourceManager::SRC::GUIDE_PAD).GetHandleId();
 }
 
 void GameScene::LoadEnd(void)
@@ -303,6 +315,9 @@ void GameScene::Release(void)
 	DeleteGraph(screen3D_);
 	screen3D_ = -1;
 
+	guideKeyImg_ = -1;
+	guidePadImg_ = -1;
+
 	// 音の解放
 	AudioManager::GetInstance()->DeleteSceneSound(LoadScene::GAME);
 }
@@ -340,6 +355,17 @@ void GameScene::DrawUI(void)
 	playerStaminaBar_.Draw();
 	bossHpBar_.Draw();
 	DrawString(250, 570, "BOSS", 0xffffff);
+
+	int currentGuide = guidePadImg_;
+
+	if (InputManager::GetInstance()->GetActiveDevice() == InputManager::ActiveDevice::KEY_MOUSE)
+	{
+		currentGuide = guideKeyImg_;
+	}
+
+	int x = Application::SCREEN_SIZE_X - GUIDE_SIZE_X - GUIDE_OFFSET;
+	int y = GUIDE_OFFSET;
+	DrawGraph(x, y, currentGuide, true);
 }
 
 void GameScene::UpdateDamageVignette(void)
