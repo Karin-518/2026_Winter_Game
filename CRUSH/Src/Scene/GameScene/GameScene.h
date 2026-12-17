@@ -83,6 +83,7 @@ private:
 
 	int guideKeyImg_;
 	int guidePadImg_;
+	int currentGuide_;
 
 	// 3Dを描く
 	void Draw3D(void);

@@ -96,6 +96,7 @@ void FpsControl::CalcFrameRate(void)
 
 void FpsControl::DrawFrameRate(void)
 {
+#ifdef _DEBUG
 	// スクリーンの右端に来るように設定
 	DrawFormatString(
 		Application::SCREEN_SIZE_X - 90,
@@ -104,4 +105,5 @@ void FpsControl::DrawFrameRate(void)
 		"FPS[%.2f]",
 		frameRate_
 	);
+#endif //_DEBUG
 }

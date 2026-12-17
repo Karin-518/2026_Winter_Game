@@ -45,7 +45,8 @@ GameScene::GameScene(void)
 	screen3D_(-1),
 	postProcess_(nullptr),
 	guideKeyImg_(-1),
-	guidePadImg_(-1)
+	guidePadImg_(-1),
+	currentGuide_(-1)
 {
 }
 
@@ -201,18 +202,25 @@ void GameScene::Update(void)
 
 	if (CheckHitKey(KEY_INPUT_C))
 	{
-		// ポーズシーンへ
+		// ゲームクリア画面へ
 		SceneManager::GetInstance()->ChangeScene(std::make_shared<GameClear>());
 		return;
 	}
 
 	if (CheckHitKey(KEY_INPUT_O))
 	{
-		// ポーズシーンへ
+		// ゲームオーバー画面へ
 		SceneManager::GetInstance()->ChangeScene(std::make_shared<GameOver>());
 		return;
 	}
 #endif //_DEBUG
+
+	// 現在の操作ガイドがどちらか
+	currentGuide_ = guidePadImg_;
+	if (InputManager::GetInstance()->GetActiveDevice() == InputManager::ActiveDevice::KEY_MOUSE)
+	{
+		currentGuide_ = guideKeyImg_;
+	}
 
 	// ステージ更新
 	stage_->Update();
@@ -317,6 +325,7 @@ void GameScene::Release(void)
 
 	guideKeyImg_ = -1;
 	guidePadImg_ = -1;
+	currentGuide_ = -1;
 
 	// 音の解放
 	AudioManager::GetInstance()->DeleteSceneSound(LoadScene::GAME);
@@ -356,16 +365,9 @@ void GameScene::DrawUI(void)
 	bossHpBar_.Draw();
 	DrawString(250, 570, "BOSS", 0xffffff);
 
-	int currentGuide = guidePadImg_;
-
-	if (InputManager::GetInstance()->GetActiveDevice() == InputManager::ActiveDevice::KEY_MOUSE)
-	{
-		currentGuide = guideKeyImg_;
-	}
-
 	int x = Application::SCREEN_SIZE_X - GUIDE_SIZE_X - GUIDE_OFFSET;
 	int y = GUIDE_OFFSET;
-	DrawGraph(x, y, currentGuide, true);
+	DrawGraph(x, y, currentGuide_, true);
 }
 
 void GameScene::UpdateDamageVignette(void)
