@@ -575,6 +575,7 @@
     <FxCompile Include="Src\Shader\Model\SkinMesh8FrameVS.hlsl" />
     <FxCompile Include="Src\Shader\Model\SkinMeshNmap4FrameVS.hlsl" />
     <FxCompile Include="Src\Shader\Model\SkinMeshNmap8FrameVS.hlsl" />
+    <FxCompile Include="Src\Shader\Model\ForestPS.hlsl" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Data\Shader\vignette.pso" />

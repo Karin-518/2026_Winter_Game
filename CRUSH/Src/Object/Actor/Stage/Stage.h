@@ -73,9 +73,11 @@ private:
 
 	// マテリアル
 	std::unique_ptr<ModelMaterial> modelMaterial_;
+	std::unique_ptr<ModelMaterial> forestMaterial_;
 
 	// レンダラー
 	std::unique_ptr<ModelRenderer> modelRenderer_;
+	std::unique_ptr<ModelRenderer> forestRenderer_;
 
 	// シェーダーの初期化
 	void InitShader(void);

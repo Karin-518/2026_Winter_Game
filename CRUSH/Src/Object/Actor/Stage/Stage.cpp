@@ -29,6 +29,7 @@ namespace
 
 	// ピクセルシェーダー
 	const std::string STATIC_MESH_PS = "ModelPS.pso";
+	const std::string FOREST_PS = "ForestPS.pso";
 
 	// 定数バッファを使わない
 	constexpr int NO_CONST_BUF = 0;
@@ -110,12 +111,19 @@ void Stage::InitShader(void)
 		return;
 	}
 
-	// 頂点シェーダー
+	// 床用のシェーダーを準備
 	modelMaterial_ = std::make_unique<ModelMaterial>(
 		STATIC_MESH_VS, NO_CONST_BUF,
 		STATIC_MESH_PS, NO_CONST_BUF);
 
 	modelRenderer_ = std::make_unique<ModelRenderer>(*modelMaterial_);
+
+	// 森用のシェーダーを準備
+	forestMaterial_ = std::make_unique<ModelMaterial>(
+		STATIC_MESH_VS, NO_CONST_BUF,
+		FOREST_PS, NO_CONST_BUF);
+
+	forestRenderer_ = std::make_unique<ModelRenderer>(*forestMaterial_);
 }
 
 VECTOR Stage::ClampToArea(const VECTOR& pos, float bodyRadius) const
@@ -193,7 +201,7 @@ void Stage::Draw(void)
 
 	// ステージモデル描画
 	modelRenderer_->Draw(modelId_);
-	modelRenderer_->Draw(decorationModelId_);
+	forestRenderer_->Draw(decorationModelId_);
 
 	// 装飾の描画
 	//decoration_.Draw();
@@ -218,9 +226,9 @@ void Stage::Release(void)
 	collider_ = nullptr;
 
 	modelId_ = -1;
-	decorationModelId_ = -1;
 
 	MV1DeleteModel(decorationModelId_);
+	decorationModelId_ = -1;
 
 	//decoration_.Release();
 }
