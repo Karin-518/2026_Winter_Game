@@ -27,7 +27,7 @@ namespace
 	constexpr int INVALID_HANDLE = -1;
 
 	// ポーズ画面の背景色の濃さ
-	constexpr int BACKGROUND_ALPHA = 200;
+	constexpr int BACKGROUND_ALPHA = 220;
 
 	// デバッグ表示の色
 	constexpr unsigned int TEXT_COLOR = 0xffffff;

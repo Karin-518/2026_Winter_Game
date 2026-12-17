@@ -100,7 +100,7 @@ void ConfirmScene::Update(void)
 
 void ConfirmScene::Draw(void)
 {
-	DrawBox(0, 0, Application::SCREEN_SIZE_X, Application::SCREEN_SIZE_Y, 0x000000, true);
+	DrawBox(200, 100, Application::SCREEN_SIZE_X - 200, Application::SCREEN_SIZE_Y - 100, 0x000000, true);
 	DrawString(MESSAGE_POS_X, MESSAGE_POS_Y, "ゲームを終了しますか？", TEXT_COLOR);
 
 	// 項目の描画（画像ができるまでは枠と文字で表示）
