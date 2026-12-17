@@ -62,7 +62,7 @@ void ResourceManager::Init(void)
 	Register(SRC::BOSS_ANIM_WALK, Resource::TYPE::MODEL, Application::PATH_MODEL + "Boss/Animations/Walk.mv1");
 
 	// ステージ系
-	Register(SRC::STAGE_GROUND, Resource::TYPE::MODEL, Application::PATH_MODEL + "Stage/StageGround.mv1");
+	Register(SRC::STAGE_GROUND, Resource::TYPE::MODEL, Application::PATH_MODEL + "Stage/Forest_Ground.mv1");
 	Register(SRC::STAGE_FERN_A, Resource::TYPE::MODEL, Application::PATH_MODEL + "Stage/Fern_A.mv1");
 	Register(SRC::STAGE_FERN_B, Resource::TYPE::MODEL, Application::PATH_MODEL + "Stage/Fern_B.mv1");
 	Register(SRC::STAGE_FERN_C, Resource::TYPE::MODEL, Application::PATH_MODEL + "Stage/Fern_C.mv1");

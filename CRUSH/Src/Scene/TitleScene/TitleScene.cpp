@@ -14,7 +14,9 @@ TitleScene::TitleScene(void)
 	handle_(-1),
 	alpha_(0.0f),
 	isIncreasing_(false),
-	backGround_(-1)
+	backGround_(-1),
+	pressKeyImg_(-1),
+	pressPadImg_(-1)
 {
 }
 
@@ -33,6 +35,8 @@ void TitleScene::Load(void)
 	AudioManager::GetInstance()->LoadSceneSound(LoadScene::TITLE);
 	handle_ = ResourceManager::GetInstance()->Load(ResourceManager::SRC::TITLE_LOGO).GetHandleId();
 	backGround_ = LoadGraph("Data/Image/Title/backGround.png", false);
+	pressKeyImg_ = LoadGraph("Data/Image/Title/pressStartKeyboard.png", false);
+	pressPadImg_ = LoadGraph("Data/Image/Title/pressStartPad.png", false);
 }
 
 void TitleScene::LoadEnd(void)
@@ -95,14 +99,24 @@ void TitleScene::Draw(void)
 	DrawRotaGraph(Application::SCREEN_SIZE_X / 2, Application::SCREEN_SIZE_Y / 2 - 50, 2.0, 0.0, handle_, true);
 
 	SetDrawBlendMode(DX_BLENDMODE_ALPHA, static_cast<int>(alpha_));
-	DrawString(400, 500, "Press Space to Start", 0xffffff,true);
+
+	int currentPress = pressPadImg_;
+
+	if (InputManager::GetInstance()->GetActiveDevice() == InputManager::ActiveDevice::KEY_MOUSE)
+	{
+		currentPress = pressKeyImg_;
+	}
+
+	DrawRotaGraph(Application::SCREEN_SIZE_X / 2, Application::SCREEN_SIZE_Y / 2 + 200, 1.0, 0.0, currentPress, true);
+
 	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 }
 
 void TitleScene::Release(void)
 {
+	DeleteGraph(pressKeyImg_);
+	DeleteGraph(pressPadImg_);
 	DeleteGraph(backGround_);
-	DeleteGraph(handle_);
 
 	AudioManager::GetInstance()->DeleteSceneSound(LoadScene::TITLE);
 }

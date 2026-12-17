@@ -1,5 +1,6 @@
 ﻿#include "../../Input/InputManager.h"
 #include "../../Audio/AudioManager.h"
+#include "../../Application.h"
 #include "../../Common/Collision/Collision.h"
 #include "../SceneManager.h"
 #include "../TitleScene/TitleScene.h"
@@ -10,7 +11,9 @@ GameClear::GameClear(void)
 	:
 	handle_(-1),
 	alpha_(0.0f),
-	isIncreasing_(false)
+	isIncreasing_(false),
+	pressKeyImg_(-1),
+	pressPadImg_(-1)
 {
 }
 
@@ -27,6 +30,8 @@ void GameClear::Init(void)
 void GameClear::Load(void)
 {
 	AudioManager::GetInstance()->LoadSceneSound(LoadScene::GAMECLEAR);
+	pressKeyImg_ = LoadGraph("Data/Image/pressTitleKeyboard.png", false);
+	pressPadImg_ = LoadGraph("Data/Image/pressTitlePad.png", false);
 }
 
 void GameClear::LoadEnd(void)
@@ -75,11 +80,23 @@ void GameClear::Draw(void)
 	DrawString(420, 200, "ゲームクリア", 0xffffff);
 
 	SetDrawBlendMode(DX_BLENDMODE_ALPHA, static_cast<int>(alpha_));
-	DrawString(400, 500, "Press Space to Title", 0xffffff, true);
+
+	int currentPress = pressPadImg_;
+
+	if (InputManager::GetInstance()->GetActiveDevice() == InputManager::ActiveDevice::KEY_MOUSE)
+	{
+		currentPress = pressKeyImg_;
+	}
+
+	DrawRotaGraph(Application::SCREEN_SIZE_X / 2, Application::SCREEN_SIZE_Y / 2 + 200, 1.0, 0.0, currentPress, true);
+
 	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 }
 
 void GameClear::Release(void)
 {
+	DeleteGraph(pressKeyImg_);
+	DeleteGraph(pressPadImg_);
+
 	AudioManager::GetInstance()->DeleteSceneSound(LoadScene::GAMECLEAR);
 }

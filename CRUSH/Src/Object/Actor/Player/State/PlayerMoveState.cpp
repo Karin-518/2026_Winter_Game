@@ -57,7 +57,7 @@ PLAYER_STATE PlayerMoveState::Update(Player& owner)
 		anim = Player::ANIM_TYPE::SPRINT;
 		pow = SPRINT_POW;
 		owner.ConsumeSprintStamina();
-		EffectManager::GetInstance()->Play(EFFECT_ID::PLAYER_DASH_DUST, owner.GetPos());
+		//EffectManager::GetInstance()->Play(EFFECT_ID::PLAYER_DASH_DUST, owner.GetPos());
 	}
 
 	// アニメーションの再生と移動

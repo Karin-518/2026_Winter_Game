@@ -51,6 +51,7 @@ private:
 
 	// ステージモデルのハンドルID
 	int modelId_;
+	int decorationModelId_;
 
 	// ステージモデルの位置
 	VECTOR pos_;

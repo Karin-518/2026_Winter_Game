@@ -41,4 +41,6 @@ private:
 	bool isIncreasing_;
 
 	int backGround_;
+	int pressKeyImg_;
+	int pressPadImg_;
 };

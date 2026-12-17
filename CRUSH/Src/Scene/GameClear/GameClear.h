@@ -39,5 +39,8 @@ private:
 
 	// 値が増幅しているか
 	bool isIncreasing_;
+
+	int pressKeyImg_;
+	int pressPadImg_;
 };
 
