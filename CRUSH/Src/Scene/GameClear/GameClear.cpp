@@ -13,7 +13,8 @@ GameClear::GameClear(void)
 	alpha_(0.0f),
 	isIncreasing_(false),
 	pressKeyImg_(-1),
-	pressPadImg_(-1)
+	pressPadImg_(-1),
+	gameClearImg_(-1)
 {
 }
 
@@ -30,8 +31,9 @@ void GameClear::Init(void)
 void GameClear::Load(void)
 {
 	AudioManager::GetInstance()->LoadSceneSound(LoadScene::GAMECLEAR);
-	pressKeyImg_ = LoadGraph("Data/Image/pressTitleKeyboard.png", false);
-	pressPadImg_ = LoadGraph("Data/Image/pressTitlePad.png", false);
+	pressKeyImg_ = LoadGraph("Data/Image/pressTitleKeyboard.png");
+	pressPadImg_ = LoadGraph("Data/Image/pressTitlePad.png");
+	gameClearImg_ = LoadGraph("Data/Image/GameClear/GameClear.png");
 }
 
 void GameClear::LoadEnd(void)
@@ -76,8 +78,11 @@ void GameClear::Update(void)
 
 void GameClear::Draw(void)
 {
-	DrawBox(0, 0, 1024, 640, 0x000000, true);
-	DrawString(420, 200, "ゲームクリア", 0xffffff);
+	DrawGraph(0, 0, gameClearImg_, true);
+	//SetDrawBlendMode(DX_BLENDMODE_ALPHA, 50);
+	//DrawBox(0, 0, Application::SCREEN_SIZE_X, Application::SCREEN_SIZE_Y, 0x000000, true);
+	//SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+
 
 	SetDrawBlendMode(DX_BLENDMODE_ALPHA, static_cast<int>(alpha_));
 
@@ -97,6 +102,7 @@ void GameClear::Release(void)
 {
 	DeleteGraph(pressKeyImg_);
 	DeleteGraph(pressPadImg_);
+	DeleteGraph(gameClearImg_);
 
 	AudioManager::GetInstance()->DeleteSceneSound(LoadScene::GAMECLEAR);
 }

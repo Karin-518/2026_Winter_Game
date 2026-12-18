@@ -85,6 +85,7 @@ private:
 	int guideKeyImg_;
 	int guidePadImg_;
 	int currentGuide_;
+	int bossNameImg_;
 
 	// ボスのダメージの数字
 	DamageNumberManager* damageNumbers_;

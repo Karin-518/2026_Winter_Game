@@ -42,4 +42,6 @@ private:
 
 	int pressKeyImg_;
 	int pressPadImg_;
+
+	int gameOverImg_;
 };

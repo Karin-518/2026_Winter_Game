@@ -48,6 +48,7 @@ GameScene::GameScene(void)
 	guideKeyImg_(-1),
 	guidePadImg_(-1),
 	currentGuide_(-1),
+	bossNameImg_(-1),
 	damageNumbers_(nullptr)
 {
 }
@@ -113,6 +114,7 @@ void GameScene::Load(void)
 
 	guideKeyImg_ = ResourceManager::GetInstance()->Load(ResourceManager::SRC::GUIDE_KEYBOARD).GetHandleId();
 	guidePadImg_ = ResourceManager::GetInstance()->Load(ResourceManager::SRC::GUIDE_PAD).GetHandleId();
+	bossNameImg_ = ResourceManager::GetInstance()->Load(ResourceManager::SRC::BOSS_NAME).GetHandleId();
 }
 
 void GameScene::LoadEnd(void)
@@ -345,6 +347,7 @@ void GameScene::Release(void)
 	guideKeyImg_ = -1;
 	guidePadImg_ = -1;
 	currentGuide_ = -1;
+	bossNameImg_ = -1;
 
 	// 音の解放
 	AudioManager::GetInstance()->DeleteSceneSound(LoadScene::GAME);
@@ -388,7 +391,7 @@ void GameScene::DrawUI(void)
 	playerHpBar_.Draw();
 	playerStaminaBar_.Draw();
 	bossHpBar_.Draw();
-	DrawString(250, 570, "BOSS", 0xffffff);
+	DrawGraph(255, 570, bossNameImg_, true);
 
 	int x = Application::SCREEN_SIZE_X - GUIDE_SIZE_X - GUIDE_OFFSET;
 	int y = GUIDE_OFFSET;

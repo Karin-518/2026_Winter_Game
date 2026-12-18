@@ -13,7 +13,8 @@ GameOver::GameOver(void)
 	alpha_(0.0f),
 	isIncreasing_(false),
 	pressKeyImg_(-1),
-	pressPadImg_(-1)
+	pressPadImg_(-1),
+	gameOverImg_(-1)
 {
 }
 
@@ -30,8 +31,9 @@ void GameOver::Init(void)
 void GameOver::Load(void)
 {
 	AudioManager::GetInstance()->LoadSceneSound(LoadScene::GAMEOVER);
-	pressKeyImg_ = LoadGraph("Data/Image/pressTitleKeyboard.png", false);
-	pressPadImg_ = LoadGraph("Data/Image/pressTitlePad.png", false);
+	pressKeyImg_ = LoadGraph("Data/Image/pressTitleKeyboard.png");
+	pressPadImg_ = LoadGraph("Data/Image/pressTitlePad.png");
+	gameOverImg_ = LoadGraph("Data/Image/GameOver/GameOver.png");
 }
 
 void GameOver::LoadEnd(void)
@@ -76,8 +78,10 @@ void GameOver::Update(void)
 
 void GameOver::Draw(void)
 {
-	DrawBox(0, 0, 1024, 640, 0x000000, true);
-	DrawString(420, 200, "ゲームオーバー", 0xffffff);
+	DrawGraph(0, 0, gameOverImg_, true);
+	SetDrawBlendMode(DX_BLENDMODE_ALPHA, 50);
+	DrawBox(0, 0, Application::SCREEN_SIZE_X, Application::SCREEN_SIZE_Y, 0x000000, true);
+	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 
 	SetDrawBlendMode(DX_BLENDMODE_ALPHA, static_cast<int>(alpha_));
 	int currentPress = pressPadImg_;

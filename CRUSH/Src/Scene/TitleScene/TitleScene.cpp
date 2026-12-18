@@ -28,6 +28,9 @@ void TitleScene::Init(void)
 {
 	alpha_ = 255.0f;
 	isIncreasing_ = false;
+
+	// ポーズ中はマウスカーソルを動かせるようにする
+	InputManager::GetInstance()->SetMouseLock(false);
 }
 
 void TitleScene::Load(void)

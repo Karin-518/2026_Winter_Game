@@ -7,10 +7,10 @@ namespace
 	const char* FONT_NAME = "Impact";
 
 	// •¶Žš‚Ì‘å‚«‚³
-	constexpr int FONT_SIZE = 20;
+	constexpr int FONT_SIZE = 16;
 
 	// •¶Žš‚Ì‘¾‚³
-	constexpr int FONT_THICK = 3;
+	constexpr int FONT_THICK = 2;
 
 	// ‚Ó‚¿‚Ì‘¾‚³
 	constexpr int FONT_EDGE_SIZE = 1;

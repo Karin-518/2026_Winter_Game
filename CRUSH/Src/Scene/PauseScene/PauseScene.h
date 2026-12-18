@@ -56,6 +56,13 @@ private:
 	// 選択項目ボタンの情報を格納
 	std::vector<MenuData> menuButtons_;
 
+	// ポーズ背景画像
+	int backGround_;
+
+	int continueImg_;
+	int quitImg_;
+	int frameImg_;
+
 	// ボタンを追加
 	void AddButton(MENU_TYPE type, int handle, const RECT& rect);
 

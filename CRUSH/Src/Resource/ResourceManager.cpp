@@ -91,6 +91,7 @@ void ResourceManager::Init(void)
 	Register(SRC::GAUGE_BAR_YELLOW, Resource::TYPE::IMG, Application::PATH_IMAGE + "GameScene/Gauge/yellowBar.png");
 	Register(SRC::GUIDE_KEYBOARD, Resource::TYPE::IMG, Application::PATH_IMAGE + "GameScene/Guide/controlGuide_Keyboard.png");
 	Register(SRC::GUIDE_PAD, Resource::TYPE::IMG, Application::PATH_IMAGE + "GameScene/Guide/controlGuide_Pad.png");
+	Register(SRC::BOSS_NAME, Resource::TYPE::IMG, Application::PATH_IMAGE + "GameScene/Gauge/bossName.png");
 
 	// エフェクト系
 	Register(SRC::EFFECT_HIT_SPARK, Resource::TYPE::EFFEKSEER, Application::PATH_EFFECT + "HitSpark.efkefc");

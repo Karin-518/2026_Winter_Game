@@ -77,6 +77,7 @@ public:
 		GAUGE_BAR_YELLOW,
 		GUIDE_KEYBOARD,
 		GUIDE_PAD,
+		BOSS_NAME,
 
 		// エフェクト系
 		EFFECT_HIT_SPARK,

@@ -53,4 +53,10 @@ private:
 
 	// 最低でもロード画面を表示する時間の範囲
 	int loadTimer_;
+
+	// ジャンプする点の画像
+	int dotHandle_;
+
+	// 点の動きの基準になる時刻
+	int startTime_;
 };
