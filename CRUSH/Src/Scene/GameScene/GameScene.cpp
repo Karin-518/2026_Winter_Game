@@ -74,8 +74,8 @@ void GameScene::Init(void)
 	skyDome_->Init();
 
 	SetLightDirection({ -0.5f, -0.9f, 0.5f });
-	SetLightDifColor({ 0.7f, 0.7f, 0.7f });
-	SetLightAmbColor({ 0.3f, 0.3f, 0.3f });
+	SetLightDifColor({ 0.6f, 0.6f, 0.6f });
+	SetLightAmbColor({ 0.2f, 0.2f, 0.2f });
 	SetGlobalAmbientLight({ 0.1f, 0.1f, 0.1f });
 }
 

@@ -11,7 +11,7 @@ static const float FOG_END_DISTANCE = 6000.0f;
 static const float FOG_MAX_STRENGTH = 0.85f;
 
 // フォグの色
-static const float3 FOG_COLOR = float3(150.0f / 255.0f, 160.0f / 255.0f, 170.0f / 255.0f);
+static const float3 FOG_COLOR = float3(110.0f / 255.0f, 120.0f / 255.0f, 130.0f / 255.0f);
 
 float3 ApplyFog(float3 objectColor, float3 viewPosition)
 {

@@ -11,7 +11,7 @@ static const float ALPHA_CLIP_THRESHOLD = 0.5f;
 static const float DITHER_START_DISTANCE = 150.0f;
 
 // カメラからこの距離より遠いと、透かさない
-static const float DITHER_END_DISTANCE = 500.0f;
+static const float DITHER_END_DISTANCE = 600.0f;
 
 // 網目の模様の大きさ(4x4ピクセルでくり返す)
 static const uint DITHER_SIZE = 4;
@@ -25,7 +25,7 @@ static const float DITHER_PATTERN[16] =
     15.0f, 7.0f, 13.0f, 5.0f
 };
 
-// 画面のピクセルの位置から、網目のしきい値(0?1)を取り出す
+// 画面のピクセルの位置から、網目のしきい値を取り出す
 float GetDitherThreshold(float2 pixelPosition)
 {
     // 4x4の中での位置
