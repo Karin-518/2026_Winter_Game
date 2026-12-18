@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include <vector>
-#include <DxLib.h>
+#include <array>
 #include "../SceneBase.h"
 
 class ConfirmScene : public SceneBase
@@ -19,9 +19,11 @@ public:
 	struct MenuData
 	{
 		MENU_TYPE menuType_;
-		int graphHandle_;
 		RECT rect_;
 	};
+
+	// 確認画像の枚数
+	static constexpr int IMAGE_COUNT = 3;
 
 	// コンストラクタ
 	ConfirmScene(void);
@@ -55,8 +57,11 @@ private:
 	// 選択項目ボタンの情報を格納
 	std::vector<MenuData> menuButtons_;
 
+	// 確認画像のハンドル
+	std::array<int, IMAGE_COUNT> imageHandles_;
+
 	// ボタンを追加
-	void AddButton(MENU_TYPE type, int handle, const RECT& rect);
+	void AddButton(MENU_TYPE type, const RECT& rect);
 
 	// デバイスごとの選択
 	void UpdateSelect(void);

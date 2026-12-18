@@ -1,4 +1,6 @@
-﻿#include "../../Application.h"
+﻿#include <DxLib.h>
+
+#include "../../Application.h"
 #include "../../Audio/AudioManager.h"
 #include "../../Input/InputManager.h"
 #include "../../Common/Collision/Collision.h"
@@ -8,11 +10,22 @@
 
 namespace
 {
-	// はい
-	constexpr RECT YES_RECT = { 250, 250, 500, 310 };
+	// 確認画面の画像（未選択・「はい」選択中・「いいえ」選択中の3コマが横に並んでいる）
+	constexpr const char* CONFIRM_IMAGE_PATH = "Data/Image/Confirm/exitConfirm.png";
 
-	// いいえ
-	constexpr RECT NO_RECT = { 250, 340, 500, 400 };
+	// 画像の横・縦のコマ数
+	constexpr int IMAGE_COUNT_X = 3;
+	constexpr int IMAGE_COUNT_Y = 1;
+
+	// 1コマの大きさ（画面サイズと同じ）
+	constexpr int IMAGE_WIDTH = 1024;
+	constexpr int IMAGE_HEIGHT = 640;
+
+	// はい（画像の選択枠の位置に合わせる）
+	constexpr RECT YES_RECT = { 306, 368, 462, 433 };
+
+	// いいえ（画像の選択枠の位置に合わせる）
+	constexpr RECT NO_RECT = { 562, 368, 718, 433 };
 
 	// 初期選択
 	constexpr int DEFAULT_SELECT_INDEX = 1;
@@ -22,37 +35,15 @@ namespace
 
 	// 無効なハンドル
 	constexpr int INVALID_HANDLE = -1;
-
-	// 確認メッセージの位置
-	constexpr int MESSAGE_POS_X = 250;
-	constexpr int MESSAGE_POS_Y = 180;
-
-	// デバッグ表示の色
-	constexpr unsigned int TEXT_COLOR = 0xffffff;
-	constexpr unsigned int SELECT_COLOR = 0xffffff;
-	constexpr unsigned int UNSELECT_COLOR = 0x808080;
-
-	// デバッグ表示の文字位置
-	constexpr int TEXT_OFFSET_X = 20;
-	constexpr int TEXT_OFFSET_Y = 15;
-
-	// デバッグ表示用の項目名
-	const char* GetMenuLabel(ConfirmScene::MENU_TYPE type)
-	{
-		switch (type)
-		{
-		case ConfirmScene::MENU_TYPE::YES:	return "はい";
-		case ConfirmScene::MENU_TYPE::NO:	return "いいえ";
-		default:								return "";
-		}
-	}
 }
 
 ConfirmScene::ConfirmScene(void)
 	:
 	selectIndex_(DEFAULT_SELECT_INDEX),
-	menuButtons_{}
+	menuButtons_{},
+	imageHandles_{}
 {
+	imageHandles_.fill(INVALID_HANDLE);
 }
 
 ConfirmScene::~ConfirmScene(void)
@@ -69,12 +60,19 @@ void ConfirmScene::Init(void)
 
 void ConfirmScene::Load(void)
 {
-	// 二重に読み込まれてもボタンが増えないようにする
-	menuButtons_.clear();
+	// 二重に読み込まれてもボタンや画像が増えないようにする
+	Release();
+
+	// 3コマに分けて読み込む
+	LoadDivGraph(
+		CONFIRM_IMAGE_PATH,
+		IMAGE_COUNT, IMAGE_COUNT_X, IMAGE_COUNT_Y,
+		IMAGE_WIDTH, IMAGE_HEIGHT,
+		imageHandles_.data());
 
 	// ボタンの追加（DEFAULT_SELECT_INDEX と順番を合わせる）
-	AddButton(MENU_TYPE::YES, INVALID_HANDLE, YES_RECT);
-	AddButton(MENU_TYPE::NO, INVALID_HANDLE, NO_RECT);
+	AddButton(MENU_TYPE::YES, YES_RECT);
+	AddButton(MENU_TYPE::NO, NO_RECT);
 }
 
 void ConfirmScene::LoadEnd(void)
@@ -100,39 +98,27 @@ void ConfirmScene::Update(void)
 
 void ConfirmScene::Draw(void)
 {
-	DrawBox(200, 100, Application::SCREEN_SIZE_X - 200, Application::SCREEN_SIZE_Y - 100, 0x000000, true);
-	DrawString(MESSAGE_POS_X, MESSAGE_POS_Y, "ゲームを終了しますか？", TEXT_COLOR);
+	// コマの並びは 未選択(0)・はい(1)・いいえ(2)
+	// selectIndex_ は 未選択(-1)・はい(0)・いいえ(1) なので、1つずらすと一致する
+	int imageIndex = selectIndex_ + 1;
 
-	// 項目の描画（画像ができるまでは枠と文字で表示）
-	for (const auto& button : menuButtons_)
-	{
-		DrawBox(button.rect_.left, button.rect_.top,
-			button.rect_.right, button.rect_.bottom,
-			UNSELECT_COLOR, FALSE);
-
-		DrawString(button.rect_.left + TEXT_OFFSET_X, button.rect_.top + TEXT_OFFSET_Y,
-			GetMenuLabel(button.menuType_), TEXT_COLOR);
-	}
-
-	if (menuButtons_.empty()) return;
-
-	if (selectIndex_ == NO_SELECT_INDEX) return;
-
-	// 選択中の項目の枠を白で上書きする
-	const RECT& selectRect = menuButtons_[selectIndex_].rect_;
-	DrawBox(selectRect.left, selectRect.top,
-		selectRect.right, selectRect.bottom,
-		SELECT_COLOR, FALSE);
+	DrawGraph(0, 0, imageHandles_[imageIndex], true);
 }
 
 void ConfirmScene::Release(void)
 {
 	menuButtons_.clear();
+
+	for (int& imageHandle : imageHandles_)
+	{
+		DeleteGraph(imageHandle);
+		imageHandle = INVALID_HANDLE;
+	}
 }
 
-void ConfirmScene::AddButton(MENU_TYPE type, int handle, const RECT& rect)
+void ConfirmScene::AddButton(MENU_TYPE type, const RECT& rect)
 {
-	menuButtons_.push_back({ type, handle, rect });
+	menuButtons_.push_back({ type, rect });
 }
 
 void ConfirmScene::UpdateSelect(void)
@@ -148,13 +134,13 @@ void ConfirmScene::SelectByAction(void)
 {
 	if (menuButtons_.empty()) return;
 
-	bool isUpPressed = InputManager::GetInstance()->IsActionDown(INPUT_INFO::ACTION::UI_MOVE_UP);
-	bool isDownPressed = InputManager::GetInstance()->IsActionDown(INPUT_INFO::ACTION::UI_MOVE_DOWN);
+	bool isLeftPressed = InputManager::GetInstance()->IsActionDown(INPUT_INFO::ACTION::UI_MOVE_LEFT);
+	bool isRightPressed = InputManager::GetInstance()->IsActionDown(INPUT_INFO::ACTION::UI_MOVE_RIGHT);
 
 	// 未選択のときは、キーを押したら初期位置を選ぶだけにする
 	if (selectIndex_ == NO_SELECT_INDEX)
 	{
-		if (!isUpPressed && !isDownPressed) return;
+		if (!isLeftPressed && !isRightPressed) return;
 
 		AudioManager::GetInstance()->PlaySE(SOUND_ID::SYS_SELECT);
 		selectIndex_ = DEFAULT_SELECT_INDEX;
@@ -163,15 +149,15 @@ void ConfirmScene::SelectByAction(void)
 
 	int buttonCount = static_cast<int>(menuButtons_.size());
 
-	// 下へ
-	if (isDownPressed && selectIndex_ < buttonCount - 1)
+	// 右へ（いいえ）
+	if (isRightPressed && selectIndex_ < buttonCount - 1)
 	{
 		AudioManager::GetInstance()->PlaySE(SOUND_ID::SYS_SELECT);
 		selectIndex_++;
 	}
 
-	// 上へ
-	if (isUpPressed && selectIndex_ > 0)
+	// 左へ（はい）
+	if (isLeftPressed && selectIndex_ > 0)
 	{
 		AudioManager::GetInstance()->PlaySE(SOUND_ID::SYS_SELECT);
 		selectIndex_--;
@@ -212,6 +198,9 @@ void ConfirmScene::Decide(void)
 
 bool ConfirmScene::IsDecidedByAction(void)
 {
+	// 左クリックは IsDecidedByMouse で判定するので、ここでは決定にしない
+	if (InputManager::GetInstance()->IsMouseUp(INPUT_INFO::MouseBtn::LEFT)) return false;
+
 	return InputManager::GetInstance()->IsActionUp(INPUT_INFO::ACTION::DECIDE);
 }
 

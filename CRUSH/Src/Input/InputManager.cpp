@@ -115,6 +115,10 @@ void InputManager::Init(void)
 
 	// システム
 	SetActionPadBtn(INPUT_INFO::ACTION::PAUSE, INPUT_INFO::JOYPAD_NO::PAD1, INPUT_INFO::PAD_BTN::START);
+
+	// 起動直後はマウスを固定せず、カーソルを表示
+	isMouseLock_ = false;
+	SetMouseDispFlag(TRUE);
 }
 
 void InputManager::Update(void)
